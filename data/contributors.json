@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T08:16:55.731309+00:00",
+  "updated_at": "2026-12-02T09:53:08.651401+00:00",
   "repos": {
     "JARVIS": {
       "name": "JARVIS",
@@ -25,9 +25,9 @@
     },
     "bounty-hunter": {
       "name": "bounty-hunter",
-      "stars": 12,
+      "stars": 13,
       "forks": 2,
-      "pushed_at": "2026-12-01T08:10:20Z",
+      "pushed_at": "2026-12-01T17:51:18Z",
       "description": "Autonomous AI bug-bounty & pentest agent \u2014 recon to exploit to report.",
       "html_url": "https://github.com/projecthellhound/bounty-hunter",
       "contributors": [
@@ -35,7 +35,7 @@
           "login": "l4zz3rj0d",
           "avatar_url": "https://avatars.githubusercontent.com/u/174024476?v=4",
           "html_url": "https://github.com/l4zz3rj0d",
-          "contributions": 484
+          "contributions": 492
         }
       ]
     },
@@ -129,7 +129,7 @@
       "name": "HellCorp",
       "stars": 1,
       "forks": 0,
-      "pushed_at": "2026-11-17T03:50:51Z",
+      "pushed_at": "2026-12-01T10:47:25Z",
       "description": "HELLCORP GLOBAL ENTERPRISE (HGE) INTENTIONALLY VULNERABLE WEB APPLICATION, DESIGNED FOR ENTERPRISE-FOCUSED SECURITY TRAINING AND TESTING.",
       "html_url": "https://github.com/projecthellhound/HellCorp",
       "contributors": [
@@ -137,7 +137,7 @@
           "login": "Abinav3ac",
           "avatar_url": "https://avatars.githubusercontent.com/u/180760229?v=4",
           "html_url": "https://github.com/Abinav3ac",
-          "contributions": 22
+          "contributions": 1
         }
       ]
     },
@@ -199,7 +199,7 @@
       "name": "projecthellhound.github.io",
       "stars": 0,
       "forks": 0,
-      "pushed_at": "2026-11-30T17:56:14Z",
+      "pushed_at": "2026-12-01T08:17:02Z",
       "description": null,
       "html_url": "https://github.com/projecthellhound/projecthellhound.github.io",
       "contributors": [
@@ -207,7 +207,7 @@
           "login": "github-actions[bot]",
           "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4",
           "html_url": "https://github.com/apps/github-actions",
-          "contributions": 25
+          "contributions": 26
         },
         {
           "login": "l4zz3rj0d",
