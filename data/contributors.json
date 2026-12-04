@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T09:26:12.256286+00:00",
+  "updated_at": "2026-12-04T20:09:32.223712+00:00",
   "repos": {
     "JARVIS": {
       "name": "JARVIS",
@@ -27,7 +27,7 @@
       "name": "bounty-hunter",
       "stars": 13,
       "forks": 2,
-      "pushed_at": "2026-12-04T08:35:06Z",
+      "pushed_at": "2026-12-04T13:24:49Z",
       "description": "Autonomous AI bug-bounty & pentest agent \u2014 recon to exploit to report.",
       "html_url": "https://github.com/projecthellhound/bounty-hunter",
       "contributors": [
@@ -35,7 +35,7 @@
           "login": "l4zz3rj0d",
           "avatar_url": "https://avatars.githubusercontent.com/u/174024476?v=4",
           "html_url": "https://github.com/l4zz3rj0d",
-          "contributions": 518
+          "contributions": 520
         }
       ]
     },
@@ -113,7 +113,7 @@
       "name": "GateForge",
       "stars": 1,
       "forks": 0,
-      "pushed_at": "2026-11-17T03:49:06Z",
+      "pushed_at": "2026-12-04T17:25:57Z",
       "description": "SEMI-AUTONOMOUS SSRF TESTING AGENT FOR ADVANCED VULNERABILITY DISCOVERY AND EXPLOITATION.",
       "html_url": "https://github.com/projecthellhound/GateForge",
       "contributors": [
@@ -121,7 +121,7 @@
           "login": "Abinav3ac",
           "avatar_url": "https://avatars.githubusercontent.com/u/180760229?v=4",
           "html_url": "https://github.com/Abinav3ac",
-          "contributions": 10
+          "contributions": 11
         }
       ]
     },
@@ -129,7 +129,7 @@
       "name": "HellCorp",
       "stars": 1,
       "forks": 0,
-      "pushed_at": "2026-12-04T03:21:57Z",
+      "pushed_at": "2026-12-04T17:24:12Z",
       "description": "HELLCORP GLOBAL ENTERPRISE (HGE) INTENTIONALLY VULNERABLE WEB APPLICATION, DESIGNED FOR ENTERPRISE-FOCUSED SECURITY TRAINING AND TESTING.",
       "html_url": "https://github.com/projecthellhound/HellCorp",
       "contributors": [
@@ -137,7 +137,7 @@
           "login": "Abinav3ac",
           "avatar_url": "https://avatars.githubusercontent.com/u/180760229?v=4",
           "html_url": "https://github.com/Abinav3ac",
-          "contributions": 1
+          "contributions": 3
         }
       ]
     },
@@ -145,7 +145,7 @@
       "name": "Spectre",
       "stars": 0,
       "forks": 0,
-      "pushed_at": "2026-11-17T03:48:16Z",
+      "pushed_at": "2026-12-04T17:26:39Z",
       "description": "SPECTRE \u2014 INTELLIGENT DNS THREAT DETECTION FOR TUNNELING, DATA EXFILTRATION, ANOMALOUS TRAFFIC, AND COVERT C2 COMMUNICATIONS.",
       "html_url": "https://github.com/projecthellhound/Spectre",
       "contributors": [
@@ -153,7 +153,7 @@
           "login": "Abinav3ac",
           "avatar_url": "https://avatars.githubusercontent.com/u/180760229?v=4",
           "html_url": "https://github.com/Abinav3ac",
-          "contributions": 13
+          "contributions": 14
         }
       ]
     },
@@ -177,7 +177,7 @@
       "name": "Constant",
       "stars": 1,
       "forks": 0,
-      "pushed_at": "2026-11-23T04:32:59Z",
+      "pushed_at": "2026-12-04T17:20:40Z",
       "description": "CONSTANT \u2013 SIMPLIFY YOUR LIFE, BUILD BETTER HABITS, STAY CONSISTENT, AND GROW SMARTER WITH AI-POWERED INSIGHTS.",
       "html_url": "https://github.com/projecthellhound/Constant",
       "contributors": [
@@ -185,7 +185,7 @@
           "login": "Abinav3ac",
           "avatar_url": "https://avatars.githubusercontent.com/u/180760229?v=4",
           "html_url": "https://github.com/Abinav3ac",
-          "contributions": 19
+          "contributions": 23
         },
         {
           "login": "l4zz3rj0d",
@@ -199,7 +199,7 @@
       "name": "projecthellhound.github.io",
       "stars": 0,
       "forks": 0,
-      "pushed_at": "2026-12-03T15:28:48Z",
+      "pushed_at": "2026-12-04T09:26:21Z",
       "description": null,
       "html_url": "https://github.com/projecthellhound/projecthellhound.github.io",
       "contributors": [
@@ -207,7 +207,7 @@
           "login": "github-actions[bot]",
           "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4",
           "html_url": "https://github.com/apps/github-actions",
-          "contributions": 28
+          "contributions": 29
         },
         {
           "login": "l4zz3rj0d",
@@ -236,6 +236,28 @@
           "avatar_url": "https://avatars.githubusercontent.com/u/174024476?v=4",
           "html_url": "https://github.com/l4zz3rj0d",
           "contributions": 2
+        }
+      ]
+    },
+    "CrossForge": {
+      "name": "CrossForge",
+      "stars": 0,
+      "forks": 0,
+      "pushed_at": "2026-12-04T17:19:45Z",
+      "description": "AUTONOMOUS CSRF TESTING AGENT FOR ADVANCED VULNERABILITY DISCOVERY, EXPLOITATION, AND SECURITY ASSESSMENT.",
+      "html_url": "https://github.com/projecthellhound/CrossForge",
+      "contributors": [
+        {
+          "login": "Abinav3ac",
+          "avatar_url": "https://avatars.githubusercontent.com/u/180760229?v=4",
+          "html_url": "https://github.com/Abinav3ac",
+          "contributions": 5
+        },
+        {
+          "login": "l4zz3rj0d",
+          "avatar_url": "https://avatars.githubusercontent.com/u/174024476?v=4",
+          "html_url": "https://github.com/l4zz3rj0d",
+          "contributions": 1
         }
       ]
     }
