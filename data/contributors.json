@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T06:01:52.648146+00:00",
+  "updated_at": "2026-12-08T22:52:23.184363+00:00",
   "repos": {
     "JARVIS": {
       "name": "JARVIS",
@@ -113,7 +113,7 @@
       "name": "GateForge",
       "stars": 1,
       "forks": 0,
-      "pushed_at": "2026-12-08T04:12:05Z",
+      "pushed_at": "2026-12-08T12:38:04Z",
       "description": "SEMI-AUTONOMOUS SSRF TESTING AGENT FOR ADVANCED VULNERABILITY DISCOVERY AND EXPLOITATION.",
       "html_url": "https://github.com/projecthellhound/GateForge",
       "contributors": [
@@ -121,7 +121,7 @@
           "login": "Abinav3ac",
           "avatar_url": "https://avatars.githubusercontent.com/u/180760229?v=4",
           "html_url": "https://github.com/Abinav3ac",
-          "contributions": 2
+          "contributions": 3
         }
       ]
     },
@@ -129,7 +129,7 @@
       "name": "HellCorp",
       "stars": 1,
       "forks": 0,
-      "pushed_at": "2026-12-05T14:01:20Z",
+      "pushed_at": "2026-12-08T12:54:15Z",
       "description": "HELLCORP GLOBAL ENTERPRISE (HGE) INTENTIONALLY VULNERABLE WEB APPLICATION, DESIGNED FOR ENTERPRISE-FOCUSED SECURITY TRAINING AND TESTING.",
       "html_url": "https://github.com/projecthellhound/HellCorp",
       "contributors": [
@@ -137,13 +137,13 @@
           "login": "Abinav3ac",
           "avatar_url": "https://avatars.githubusercontent.com/u/180760229?v=4",
           "html_url": "https://github.com/Abinav3ac",
-          "contributions": 2
+          "contributions": 4
         }
       ]
     },
     "Spectre": {
       "name": "Spectre",
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
       "pushed_at": "2026-12-05T14:04:20Z",
       "description": "SPECTRE \u2014 INTELLIGENT DNS THREAT DETECTION FOR TUNNELING, DATA EXFILTRATION, ANOMALOUS TRAFFIC, AND COVERT C2 COMMUNICATIONS.",
@@ -161,7 +161,7 @@
       "name": "JARVIS-Mobile",
       "stars": 2,
       "forks": 0,
-      "pushed_at": "2026-12-08T04:45:56Z",
+      "pushed_at": "2026-12-08T09:40:28Z",
       "description": null,
       "html_url": "https://github.com/projecthellhound/JARVIS-Mobile",
       "contributors": [
@@ -193,7 +193,7 @@
       "name": "projecthellhound.github.io",
       "stars": 0,
       "forks": 0,
-      "pushed_at": "2026-12-07T17:59:44Z",
+      "pushed_at": "2026-12-08T06:01:58Z",
       "description": null,
       "html_url": "https://github.com/projecthellhound/projecthellhound.github.io",
       "contributors": [
@@ -201,7 +201,7 @@
           "login": "github-actions[bot]",
           "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4",
           "html_url": "https://github.com/apps/github-actions",
-          "contributions": 38
+          "contributions": 39
         },
         {
           "login": "l4zz3rj0d",
@@ -235,7 +235,7 @@
     },
     "CrossForge": {
       "name": "CrossForge",
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
       "pushed_at": "2026-12-08T04:17:29Z",
       "description": "AUTONOMOUS CSRF TESTING AGENT FOR ADVANCED VULNERABILITY DISCOVERY, EXPLOITATION, AND SECURITY ASSESSMENT.",
@@ -251,6 +251,22 @@
           "login": "l4zz3rj0d",
           "avatar_url": "https://avatars.githubusercontent.com/u/174024476?v=4",
           "html_url": "https://github.com/l4zz3rj0d",
+          "contributions": 1
+        }
+      ]
+    },
+    "Agent389": {
+      "name": "Agent389",
+      "stars": 1,
+      "forks": 0,
+      "pushed_at": "2026-12-08T13:32:28Z",
+      "description": "AUTONOMOUS LDAP SECURITY TOOLKIT FOR ADVANCED VULNERABILITY DISCOVERY AND EXPLOITATION.",
+      "html_url": "https://github.com/projecthellhound/Agent389",
+      "contributors": [
+        {
+          "login": "Abinav3ac",
+          "avatar_url": "https://avatars.githubusercontent.com/u/180760229?v=4",
+          "html_url": "https://github.com/Abinav3ac",
           "contributions": 1
         }
       ]
