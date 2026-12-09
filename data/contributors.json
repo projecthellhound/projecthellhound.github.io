@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-08T22:52:23.184363+00:00",
+  "updated_at": "2026-12-09T08:49:25.584440+00:00",
   "repos": {
     "JARVIS": {
       "name": "JARVIS",
       "stars": 7,
       "forks": 2,
-      "pushed_at": "2026-12-03T09:55:27Z",
+      "pushed_at": "2026-12-09T08:43:40Z",
       "description": "AUTONOMOUS TACTICAL OSINT SPECIALIST & INTELLIGENCE SYSTEM",
       "html_url": "https://github.com/projecthellhound/JARVIS",
       "contributors": [
@@ -13,7 +13,7 @@
           "login": "l4zz3rj0d",
           "avatar_url": "https://avatars.githubusercontent.com/u/174024476?v=4",
           "html_url": "https://github.com/l4zz3rj0d",
-          "contributions": 216
+          "contributions": 221
         },
         {
           "login": "H3xiee",
@@ -109,22 +109,6 @@
         }
       ]
     },
-    "GateForge": {
-      "name": "GateForge",
-      "stars": 1,
-      "forks": 0,
-      "pushed_at": "2026-12-08T12:38:04Z",
-      "description": "SEMI-AUTONOMOUS SSRF TESTING AGENT FOR ADVANCED VULNERABILITY DISCOVERY AND EXPLOITATION.",
-      "html_url": "https://github.com/projecthellhound/GateForge",
-      "contributors": [
-        {
-          "login": "Abinav3ac",
-          "avatar_url": "https://avatars.githubusercontent.com/u/180760229?v=4",
-          "html_url": "https://github.com/Abinav3ac",
-          "contributions": 3
-        }
-      ]
-    },
     "HellCorp": {
       "name": "HellCorp",
       "stars": 1,
@@ -177,7 +161,7 @@
       "name": "Constant",
       "stars": 1,
       "forks": 0,
-      "pushed_at": "2026-12-06T05:48:44Z",
+      "pushed_at": "2026-12-09T05:17:47Z",
       "description": "CONSTANT \u2013 SIMPLIFY YOUR LIFE, BUILD BETTER HABITS, STAY CONSISTENT, AND GROW SMARTER WITH AI-POWERED INSIGHTS.",
       "html_url": "https://github.com/projecthellhound/Constant",
       "contributors": [
@@ -193,7 +177,7 @@
       "name": "projecthellhound.github.io",
       "stars": 0,
       "forks": 0,
-      "pushed_at": "2026-12-08T06:01:58Z",
+      "pushed_at": "2026-12-08T22:52:30Z",
       "description": null,
       "html_url": "https://github.com/projecthellhound/projecthellhound.github.io",
       "contributors": [
@@ -201,7 +185,7 @@
           "login": "github-actions[bot]",
           "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4",
           "html_url": "https://github.com/apps/github-actions",
-          "contributions": 39
+          "contributions": 40
         },
         {
           "login": "l4zz3rj0d",
@@ -259,7 +243,7 @@
       "name": "Agent389",
       "stars": 1,
       "forks": 0,
-      "pushed_at": "2026-12-08T13:32:28Z",
+      "pushed_at": "2026-12-09T08:28:40Z",
       "description": "AUTONOMOUS LDAP SECURITY TOOLKIT FOR ADVANCED VULNERABILITY DISCOVERY AND EXPLOITATION.",
       "html_url": "https://github.com/projecthellhound/Agent389",
       "contributors": [
