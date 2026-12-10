@@ -60,53 +60,65 @@ if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matc
           <div>
             <div class="mega-col-title">Recon &amp; Discovery</div>
             <div class="mega-list">
-              <a class="mega-item" href="#dossier-Hellhound-Spider" onclick="openDossier('Hellhound-Spider');closeAllNavMenus();">
+              <a class="mega-item" href="#dossier-Hellhound-Spider" onclick="openDossier('Hellhound-Spider');closeAllNavMenus();return false;">
                 <span class="mega-item-name">Hellhound Spider</span>
                 <span class="mega-item-desc">Headless Chromium SPA DOM rehydration &amp; concurrent crawler</span>
               </a>
-              <a class="mega-item" href="#dossier-JARVIS" onclick="openDossier('JARVIS');closeAllNavMenus();">
-                <span class="mega-item-name">JARVIS</span>
-                <span class="mega-item-desc">Autonomous OSINT infrastructure &amp; DNS reconnaissance engine</span>
-              </a>
-              <a class="mega-item" href="#dossier-Spectre" onclick="openDossier('Spectre');closeAllNavMenus();">
-                <span class="mega-item-name">Spectre</span>
-                <span class="mega-item-desc">Covert DNS tunneling detection &amp; threat channel analyzer</span>
-              </a>
-            </div>
-          </div>
-
-          <div>
-            <div class="mega-col-title">Protocol Fuzzers &amp; Apps</div>
-            <div class="mega-list">
-              <a class="mega-item" href="#dossier-X5Sentry" onclick="openDossier('X5Sentry');closeAllNavMenus();">
-                <span class="mega-item-name">X5Sentry</span>
-                <span class="mega-item-desc">AI-driven XSS filter classification &amp; headless proof</span>
-              </a>
-              <a class="mega-item" href="#dossier-Agent389" onclick="openDossier('Agent389');closeAllNavMenus();">
-                <span class="mega-item-name">Agent389</span>
-                <span class="mega-item-desc">Active Directory LDAP search injection &amp; filter tampering</span>
-              </a>
-              <a class="mega-item" href="#dossier-cmdmap" onclick="openDossier('cmdmap');closeAllNavMenus();">
-                <span class="mega-item-name">CMDMap</span>
-                <span class="mega-item-desc">OS command injection boundary evasion &amp; AST validation</span>
-              </a>
-            </div>
-          </div>
-
-          <div>
-            <div class="mega-col-title">Private R&amp;D &amp; Suites</div>
-            <div class="mega-list">
-              <a class="mega-item" href="#dossier-bounty-hunter" onclick="openDossier('bounty-hunter');closeAllNavMenus();">
+              <a class="mega-item" href="#dossier-bounty-hunter" onclick="openDossier('bounty-hunter');closeAllNavMenus();return false;">
                 <span class="mega-item-name">Bounty Hunter</span>
                 <span class="mega-item-desc">Autonomous multi-turn agent for verified exploit triage</span>
               </a>
-              <a class="mega-item" href="projects.html?cat=Private" onclick="closeAllNavMenus();">
-                <span class="mega-item-name">Roxz &amp; Roxzy</span>
-                <span class="mega-item-desc">Geospatial OSINT desktop platform &amp; offline voice assistant</span>
+              <a class="mega-item" href="#dossier-cmdmap" onclick="openDossier('cmdmap');closeAllNavMenus();return false;">
+                <span class="mega-item-name">CMDMap</span>
+                <span class="mega-item-desc">OS command injection boundary evasion &amp; AST validation</span>
               </a>
-              <a class="mega-item" href="projects.html?cat=Private" onclick="closeAllNavMenus();">
-                <span class="mega-item-name">Oryn, Ghost &amp; Sentinal</span>
-                <span class="mega-item-desc">Private autonomous engineering, ASM &amp; cloud SSRF modules</span>
+              <a class="mega-item" href="#dossier-JARVIS" onclick="openDossier('JARVIS');closeAllNavMenus();return false;">
+                <span class="mega-item-name">JARVIS</span>
+                <span class="mega-item-desc">Autonomous OSINT infrastructure &amp; DNS reconnaissance engine</span>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <div class="mega-col-title">Fuzzers, Apps &amp; Labs</div>
+            <div class="mega-list">
+              <a class="mega-item" href="#dossier-X5Sentry" onclick="openDossier('X5Sentry');closeAllNavMenus();return false;">
+                <span class="mega-item-name">X5Sentry</span>
+                <span class="mega-item-desc">AI-driven XSS filter classification &amp; headless proof</span>
+              </a>
+              <a class="mega-item" href="#dossier-Agent389" onclick="openDossier('Agent389');closeAllNavMenus();return false;">
+                <span class="mega-item-name">Agent389</span>
+                <span class="mega-item-desc">Active Directory LDAP search injection &amp; filter tampering</span>
+              </a>
+              <a class="mega-item" href="#dossier-CrossForge" onclick="openDossier('CrossForge');closeAllNavMenus();return false;">
+                <span class="mega-item-name">CrossForge</span>
+                <span class="mega-item-desc">7-stage CSRF token audit &amp; cross-origin browser validation</span>
+              </a>
+              <a class="mega-item" href="#dossier-Spectre" onclick="openDossier('Spectre');closeAllNavMenus();return false;">
+                <span class="mega-item-name">Spectre &amp; HellCorp</span>
+                <span class="mega-item-desc">Covert DNS tunneling detection &amp; enterprise proving ground</span>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <div class="mega-col-title">Private R&amp;D</div>
+            <div class="mega-list">
+              <a class="mega-item" href="#dossier-Oryn" onclick="openDossier('Oryn');closeAllNavMenus();return false;">
+                <span class="mega-item-name">Oryn</span>
+                <span class="mega-item-desc">Autonomous coding &amp; test-verified engineering system</span>
+              </a>
+              <a class="mega-item" href="#dossier-Ghost" onclick="openDossier('Ghost');closeAllNavMenus();return false;">
+                <span class="mega-item-name">Ghost ASM</span>
+                <span class="mega-item-desc">Continuous perimeter &amp; shadow IT exposure platform</span>
+              </a>
+              <a class="mega-item" href="#dossier-Roxz" onclick="openDossier('Roxz');closeAllNavMenus();return false;">
+                <span class="mega-item-name">Roxz</span>
+                <span class="mega-item-desc">Geospatial OSINT desktop platform &amp; Admiralty grading</span>
+              </a>
+              <a class="mega-item" href="#dossier-Sentinal" onclick="openDossier('Sentinal');closeAllNavMenus();return false;">
+                <span class="mega-item-name">Sentinel</span>
+                <span class="mega-item-desc">Cloud IMDSv1/v2 SSRF &amp; protocol smuggling engine</span>
               </a>
             </div>
           </div>
@@ -115,7 +127,7 @@ if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matc
             <div>
               <div class="mega-proof-tag">3D ARSENAL GLOBE</div>
               <div class="mega-proof-title">Interactive Tool Showcase</div>
-              <p class="mega-proof-desc">Spin the full-screen 3D logo globe to browse every public project and launch interactive technical dossiers.</p>
+              <p class="mega-proof-desc">Spin the full-screen 3D logo globe to browse every public and private project dossier.</p>
             </div>
             <a class="mega-proof-btn" href="projects.html" onclick="closeAllNavMenus();">
               <span>Open Projects Globe</span> &rarr;
@@ -124,32 +136,32 @@ if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matc
         </div>
       </div>
 
-      <!-- 2. Pipeline Dropdown -->
+      <!-- 2. Architecture Dropdown -->
       <div class="nav-dropdown-wrap" data-menu="mega-menu-pipeline">
-        <a class="nav-dropdown-btn current" href="index.html#pipeline" role="button" aria-expanded="false">
-          <span>Pipeline</span>
+        <a class="nav-dropdown-btn" href="index.html#capabilities" role="button" aria-expanded="false">
+          <span>Architecture</span>
           <svg class="nav-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
         </a>
         <div class="nav-sub-panel" id="mega-menu-pipeline">
           <div>
-            <div class="mega-col-title">Attack Chain Automation</div>
+            <div class="mega-col-title">Autonomous Offense</div>
             <div class="mega-list">
-              <a class="mega-item" href="index.html#pipeline" onclick="closeAllNavMenus();">
-                <span class="mega-item-name">Target Ingestion &amp; Mapping</span>
-                <span class="mega-item-desc">Transitioning from passive intelligence to perimeter discovery</span>
+              <a class="mega-item" href="index.html#capabilities" onclick="closeAllNavMenus();">
+                <span class="mega-item-name">Deterministic Exploit Proofs</span>
+                <span class="mega-item-desc">Real browser DOM, shell AST, cloud SSRF &amp; LDAP gates</span>
               </a>
-              <a class="mega-item" href="index.html#pipeline" onclick="closeAllNavMenus();">
-                <span class="mega-item-name">Dynamic Client-Side Parsing</span>
-                <span class="mega-item-desc">Capturing route state, WebSockets &amp; GraphQL parameters</span>
+              <a class="mega-item" href="index.html#domains" onclick="closeAllNavMenus();">
+                <span class="mega-item-name">Core Engineering Domains</span>
+                <span class="mega-item-desc">Web SPA crawling, exploit chaining &amp; protocol fuzzing</span>
               </a>
-              <a class="mega-item" href="index.html#pipeline" onclick="closeAllNavMenus();">
-                <span class="mega-item-name">Protocol Boundary Testing</span>
-                <span class="mega-item-desc">Cloud SSRF harvesting &amp; Active Directory filter probing</span>
+              <a class="mega-item" href="projects.html" onclick="closeAllNavMenus();">
+                <span class="mega-item-name">3D Tool Ecosystem</span>
+                <span class="mega-item-desc">11 open-source utilities &amp; 4 private R&amp;D systems</span>
               </a>
             </div>
           </div>
           <div>
-            <div class="mega-col-title">Execution Architecture</div>
+            <div class="mega-col-title">Execution Standards</div>
             <div class="mega-list">
               <a class="mega-item" href="about.html#doctrine" onclick="closeAllNavMenus();">
                 <span class="mega-item-name">Standard I/O Stdin/Stdout</span>
@@ -159,7 +171,7 @@ if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matc
                 <span class="mega-item-name">Headless Browser Pools</span>
                 <span class="mega-item-desc">Playwright worker pools with proxy rotation and rate pacing</span>
               </a>
-              <a class="mega-item" href="about.html#why" onclick="closeAllNavMenus();">
+              <a class="mega-item" href="about.html#doctrine" onclick="closeAllNavMenus();">
                 <span class="mega-item-name">Zero Triage Burnout</span>
                 <span class="mega-item-desc">Verified exploit execution proofs instead of speculative alerts</span>
               </a>
@@ -167,12 +179,12 @@ if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matc
           </div>
           <div class="mega-proof-card">
             <div>
-              <div class="mega-proof-tag">RECON AUTOMATION</div>
-              <div class="mega-proof-title">End-to-End Attack Flows</div>
-              <p class="mega-proof-desc">Inspect how each Hellhound tool chains together from recon to deterministic verification.</p>
+              <div class="mega-proof-tag">AUTONOMOUS CORE</div>
+              <div class="mega-proof-title">Built to Prove Impact</div>
+              <p class="mega-proof-desc">Explore how Project Hellhound combines deterministic tooling with enterprise-grade validation.</p>
             </div>
-            <a class="mega-proof-btn" href="index.html#pipeline" onclick="closeAllNavMenus();">
-              <span>View Pipeline Dial</span> &rarr;
+            <a class="mega-proof-btn" href="index.html#capabilities" onclick="closeAllNavMenus();">
+              <span>Explore Capabilities</span> &rarr;
             </a>
           </div>
         </div>
@@ -274,11 +286,11 @@ if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matc
         </a>
         <a class="mobile-nav-link" href="projects.html?cat=Private" onclick="closeMobileNav();">
           <span class="mobile-nav-link-title">Private R&amp;D Systems</span>
-          <span class="mobile-nav-link-desc">Oryn, Ghost, Roxz (+ Roxzy), and Sentinal</span>
+          <span class="mobile-nav-link-desc">Oryn, Ghost ASM, Roxz &amp; Sentinel</span>
         </a>
-        <a class="mobile-nav-link" href="index.html#pipeline" onclick="closeMobileNav();">
-          <span class="mobile-nav-link-title">Attack Lifecycle Dial</span>
-          <span class="mobile-nav-link-desc">Orchestrated recon to exploit topology</span>
+        <a class="mobile-nav-link" href="index.html#capabilities" onclick="closeMobileNav();">
+          <span class="mobile-nav-link-title">Capabilities &amp; Domains</span>
+          <span class="mobile-nav-link-desc">Autonomous offense, verification &amp; research tracks</span>
         </a>
       </div>
     </div>
@@ -335,469 +347,164 @@ if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matc
   </div>
 </div>
 
-<!-- XBOW-Inspired Autonomous Attack Surface & Research Marquee -->
-<div class="xbow-ticker-wrap reveal" aria-label="Core Tools and Strategic Partners">
-  <div class="xbow-ticker-track">
-    <!-- Set 1 -->
-    <div class="xbow-ticker-content">
-      <a class="xbow-card" href="#dossier-Hellhound-Spider" onclick="openDossier('Hellhound-Spider')" aria-label="Inspect Hellhound Spider">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M4.93 19.07l14.14-14.14"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg>
-        <span class="xbow-card-name">Hellhound Spider</span>
+<!-- Motion-Primitives InfiniteSlider (Reverse Open Logo Stream over #bg) -->
+<div class="infinite-slider-wrap reveal" aria-label="Core Tools and Strategic Partners">
+  <div class="infinite-slider-track">
+    <div class="infinite-slider-group">
+      <a class="infinite-slider-item" href="#dossier-Hellhound-Spider" onclick="openDossier('Hellhound-Spider', this);return false;" aria-label="Inspect Hellhound Spider">
+        <img class="infinite-slider-logo" src="assets/tools/spider.png" alt="" loading="lazy">
+        <span class="infinite-slider-name">Hellhound Spider</span>
       </a>
-      <a class="xbow-card" href="https://triopsecurity.com/" target="_blank" rel="noopener" aria-label="TriOps Security Portal">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 22h20L12 2z"/><circle cx="12" cy="15" r="2" fill="currentColor"/></svg>
-        <span class="xbow-card-name">TriOps Security</span>
+      <a class="infinite-slider-item" href="#dossier-bounty-hunter" onclick="openDossier('bounty-hunter', this);return false;" aria-label="Inspect Bounty Hunter">
+        <img class="infinite-slider-logo" src="assets/tools/bounty-hunter.png" alt="" loading="lazy">
+        <span class="infinite-slider-name">Bounty Hunter</span>
       </a>
-      <a class="xbow-card" href="#dossier-bounty-hunter" onclick="openDossier('bounty-hunter')" aria-label="Inspect Bounty Hunter">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
-        <span class="xbow-card-name">Bounty Hunter</span>
+      <a class="infinite-slider-item" href="#dossier-JARVIS" onclick="openDossier('JARVIS', this);return false;" aria-label="Inspect JARVIS">
+        <img class="infinite-slider-logo" src="assets/tools/jarvis.png" alt="" loading="lazy">
+        <span class="infinite-slider-name">JARVIS</span>
       </a>
-      <a class="xbow-card" href="about.html#triops" aria-label="Ghost ASM Platform">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="xbow-card-name">Ghost ASM</span>
+      <a class="infinite-slider-item" href="#dossier-cmdmap" onclick="openDossier('cmdmap', this);return false;" aria-label="Inspect CMDMap">
+        <img class="infinite-slider-logo" src="assets/tools/cmdmap.png" alt="" loading="lazy">
+        <span class="infinite-slider-name">CMDMap</span>
       </a>
-      <a class="xbow-card" href="#dossier-X5Sentry" onclick="openDossier('X5Sentry')" aria-label="Inspect X5Sentry">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 11 12 14 15 11"/></svg>
-        <span class="xbow-card-name">X5Sentry</span>
+      <a class="infinite-slider-item" href="#dossier-X5Sentry" onclick="openDossier('X5Sentry', this);return false;" aria-label="Inspect X5Sentry">
+        <img class="infinite-slider-logo" src="assets/tools/x5sentry.png" alt="" loading="lazy">
+        <span class="infinite-slider-name">X5Sentry</span>
       </a>
-      <a class="xbow-card" href="#dossier-Agent389" onclick="openDossier('Agent389')" aria-label="Inspect Agent389">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
-        <span class="xbow-card-name">Agent389</span>
+      <a class="infinite-slider-item" href="#dossier-Agent389" onclick="openDossier('Agent389', this);return false;" aria-label="Inspect Agent389">
+        <img class="infinite-slider-logo" src="assets/tools/agent389.png" alt="" loading="lazy">
+        <span class="infinite-slider-name">Agent389</span>
       </a>
-      <a class="xbow-card" href="#dossier-CMDMap" onclick="openDossier('CMDMap')" aria-label="Inspect CMDMap">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-        <span class="xbow-card-name">CMDMap</span>
+      <a class="infinite-slider-item" href="#dossier-CrossForge" onclick="openDossier('CrossForge', this);return false;" aria-label="Inspect CrossForge">
+        <img class="infinite-slider-logo" src="assets/tools/crossforge.png" alt="" loading="lazy">
+        <span class="infinite-slider-name">CrossForge</span>
       </a>
-      <a class="xbow-card" href="#dossier-JARVIS-Mobile" onclick="openDossier('JARVIS-Mobile')" aria-label="Inspect JARVIS Mobile">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-        <span class="xbow-card-name">JARVIS Mobile</span>
+      <a class="infinite-slider-item" href="#dossier-Spectre" onclick="openDossier('Spectre', this);return false;" aria-label="Inspect Spectre">
+        <img class="infinite-slider-logo" src="assets/tools/spectre.png" alt="" loading="lazy">
+        <span class="infinite-slider-name">Spectre</span>
       </a>
-      <a class="xbow-card" href="#dossier-Spectre" onclick="openDossier('Spectre')" aria-label="Inspect Spectre">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h2l3-6 4 12 4-8 3 5 4-3h2"/></svg>
-        <span class="xbow-card-name">Spectre</span>
+      <a class="infinite-slider-item" href="#dossier-HellCorp" onclick="openDossier('HellCorp', this);return false;" aria-label="Inspect HellCorp">
+        <img class="infinite-slider-logo" src="assets/tools/hellcorp.png" alt="" loading="lazy">
+        <span class="infinite-slider-name">HellCorp Range</span>
       </a>
-      <a class="xbow-card" href="about.html#triops" aria-label="HellCorp Cyber Range">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
-        <span class="xbow-card-name">HellCorp Range</span>
+      <a class="infinite-slider-item" href="#dossier-Constant" onclick="openDossier('Constant', this);return false;" aria-label="Inspect Constant">
+        <img class="infinite-slider-logo" src="assets/tools/constant.png" alt="" loading="lazy">
+        <span class="infinite-slider-name">Constant</span>
       </a>
-      <a class="xbow-card" href="#dossier-Constant" onclick="openDossier('Constant')" aria-label="Inspect Constant">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-        <span class="xbow-card-name">Constant</span>
+      <a class="infinite-slider-item" href="#dossier-Ghost" onclick="openDossier('Ghost', this);return false;" aria-label="Inspect Ghost ASM">
+        <img class="infinite-slider-logo" src="assets/tools/ghost.png" alt="" loading="lazy">
+        <span class="infinite-slider-name">Ghost ASM</span>
       </a>
-      <a class="xbow-card" href="projects.html?cat=Private" aria-label="Inspect Oryn">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8.66 5v10L12 22l-8.66-5V7L12 2z"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
-        <span class="xbow-card-name">Oryn</span>
+      <a class="infinite-slider-item" href="#dossier-Oryn" onclick="openDossier('Oryn', this);return false;" aria-label="Inspect Oryn">
+        <img class="infinite-slider-logo" src="assets/tools/oryn.png" alt="" loading="lazy">
+        <span class="infinite-slider-name">Oryn</span>
+      </a>
+      <a class="infinite-slider-item" href="#dossier-Roxz" onclick="openDossier('Roxz', this);return false;" aria-label="Inspect Roxz">
+        <img class="infinite-slider-logo" src="assets/tools/roxz.png" alt="" loading="lazy">
+        <span class="infinite-slider-name">Roxz</span>
+      </a>
+      <a class="infinite-slider-item" href="#dossier-Sentinal" onclick="openDossier('Sentinal', this);return false;" aria-label="Inspect Sentinel">
+        <img class="infinite-slider-logo" src="assets/tools/sentinal.png" alt="" loading="lazy">
+        <span class="infinite-slider-name">Sentinel</span>
+      </a>
+      <a class="infinite-slider-item" href="https://triopsecurity.com/" target="_blank" rel="noopener" aria-label="TriOps Security Portal">
+        <img class="infinite-slider-logo triops-slider-logo" src="assets/triops-security.jpg" alt="TriOps Security logo" loading="lazy">
+        <span class="infinite-slider-name">TriOps Security</span>
       </a>
     </div>
 
-    <!-- Set 2 (Identical for seamless infinite scroll) -->
-    <div class="xbow-ticker-content" aria-hidden="true">
-      <a class="xbow-card" href="#dossier-Hellhound-Spider" onclick="openDossier('Hellhound-Spider')" tabindex="-1">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M4.93 19.07l14.14-14.14"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg>
-        <span class="xbow-card-name">Hellhound Spider</span>
+    <div class="infinite-slider-group" aria-hidden="true">
+      <a class="infinite-slider-item" href="#dossier-Hellhound-Spider" onclick="openDossier('Hellhound-Spider', this);return false;" tabindex="-1">
+        <img class="infinite-slider-logo" src="assets/tools/spider.png" alt="" loading="lazy">
+        <span class="infinite-slider-name">Hellhound Spider</span>
       </a>
-      <a class="xbow-card" href="https://triopsecurity.com/" target="_blank" rel="noopener" tabindex="-1">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 22h20L12 2z"/><circle cx="12" cy="15" r="2" fill="currentColor"/></svg>
-        <span class="xbow-card-name">TriOps Security</span>
+      <a class="infinite-slider-item" href="#dossier-bounty-hunter" onclick="openDossier('bounty-hunter', this);return false;" tabindex="-1">
+        <img class="infinite-slider-logo" src="assets/tools/bounty-hunter.png" alt="" loading="lazy">
+        <span class="infinite-slider-name">Bounty Hunter</span>
       </a>
-      <a class="xbow-card" href="#dossier-bounty-hunter" onclick="openDossier('bounty-hunter')" tabindex="-1">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
-        <span class="xbow-card-name">Bounty Hunter</span>
+      <a class="infinite-slider-item" href="#dossier-JARVIS" onclick="openDossier('JARVIS', this);return false;" tabindex="-1">
+        <img class="infinite-slider-logo" src="assets/tools/jarvis.png" alt="" loading="lazy">
+        <span class="infinite-slider-name">JARVIS</span>
       </a>
-      <a class="xbow-card" href="about.html#triops" tabindex="-1">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="xbow-card-name">Ghost ASM</span>
+      <a class="infinite-slider-item" href="#dossier-cmdmap" onclick="openDossier('cmdmap', this);return false;" tabindex="-1">
+        <img class="infinite-slider-logo" src="assets/tools/cmdmap.png" alt="" loading="lazy">
+        <span class="infinite-slider-name">CMDMap</span>
       </a>
-      <a class="xbow-card" href="#dossier-X5Sentry" onclick="openDossier('X5Sentry')" tabindex="-1">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 11 12 14 15 11"/></svg>
-        <span class="xbow-card-name">X5Sentry</span>
+      <a class="infinite-slider-item" href="#dossier-X5Sentry" onclick="openDossier('X5Sentry', this);return false;" tabindex="-1">
+        <img class="infinite-slider-logo" src="assets/tools/x5sentry.png" alt="" loading="lazy">
+        <span class="infinite-slider-name">X5Sentry</span>
       </a>
-      <a class="xbow-card" href="#dossier-Agent389" onclick="openDossier('Agent389')" tabindex="-1">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
-        <span class="xbow-card-name">Agent389</span>
+      <a class="infinite-slider-item" href="#dossier-Agent389" onclick="openDossier('Agent389', this);return false;" tabindex="-1">
+        <img class="infinite-slider-logo" src="assets/tools/agent389.png" alt="" loading="lazy">
+        <span class="infinite-slider-name">Agent389</span>
       </a>
-      <a class="xbow-card" href="#dossier-CMDMap" onclick="openDossier('CMDMap')" tabindex="-1">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-        <span class="xbow-card-name">CMDMap</span>
+      <a class="infinite-slider-item" href="#dossier-CrossForge" onclick="openDossier('CrossForge', this);return false;" tabindex="-1">
+        <img class="infinite-slider-logo" src="assets/tools/crossforge.png" alt="" loading="lazy">
+        <span class="infinite-slider-name">CrossForge</span>
       </a>
-      <a class="xbow-card" href="#dossier-JARVIS-Mobile" onclick="openDossier('JARVIS-Mobile')" tabindex="-1">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-        <span class="xbow-card-name">JARVIS Mobile</span>
+      <a class="infinite-slider-item" href="#dossier-Spectre" onclick="openDossier('Spectre', this);return false;" tabindex="-1">
+        <img class="infinite-slider-logo" src="assets/tools/spectre.png" alt="" loading="lazy">
+        <span class="infinite-slider-name">Spectre</span>
       </a>
-      <a class="xbow-card" href="#dossier-Spectre" onclick="openDossier('Spectre')" tabindex="-1">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h2l3-6 4 12 4-8 3 5 4-3h2"/></svg>
-        <span class="xbow-card-name">Spectre</span>
+      <a class="infinite-slider-item" href="#dossier-HellCorp" onclick="openDossier('HellCorp', this);return false;" tabindex="-1">
+        <img class="infinite-slider-logo" src="assets/tools/hellcorp.png" alt="" loading="lazy">
+        <span class="infinite-slider-name">HellCorp Range</span>
       </a>
-      <a class="xbow-card" href="about.html#triops" tabindex="-1">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
-        <span class="xbow-card-name">HellCorp Range</span>
+      <a class="infinite-slider-item" href="#dossier-Constant" onclick="openDossier('Constant', this);return false;" tabindex="-1">
+        <img class="infinite-slider-logo" src="assets/tools/constant.png" alt="" loading="lazy">
+        <span class="infinite-slider-name">Constant</span>
       </a>
-      <a class="xbow-card" href="#dossier-Constant" onclick="openDossier('Constant')" tabindex="-1">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-        <span class="xbow-card-name">Constant</span>
+      <a class="infinite-slider-item" href="#dossier-Ghost" onclick="openDossier('Ghost', this);return false;" tabindex="-1">
+        <img class="infinite-slider-logo" src="assets/tools/ghost.png" alt="" loading="lazy">
+        <span class="infinite-slider-name">Ghost ASM</span>
       </a>
-      <a class="xbow-card" href="projects.html?cat=Private" tabindex="-1">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8.66 5v10L12 22l-8.66-5V7L12 2z"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
-        <span class="xbow-card-name">Oryn</span>
+      <a class="infinite-slider-item" href="#dossier-Oryn" onclick="openDossier('Oryn', this);return false;" tabindex="-1">
+        <img class="infinite-slider-logo" src="assets/tools/oryn.png" alt="" loading="lazy">
+        <span class="infinite-slider-name">Oryn</span>
+      </a>
+      <a class="infinite-slider-item" href="#dossier-Roxz" onclick="openDossier('Roxz', this);return false;" tabindex="-1">
+        <img class="infinite-slider-logo" src="assets/tools/roxz.png" alt="" loading="lazy">
+        <span class="infinite-slider-name">Roxz</span>
+      </a>
+      <a class="infinite-slider-item" href="#dossier-Sentinal" onclick="openDossier('Sentinal', this);return false;" tabindex="-1">
+        <img class="infinite-slider-logo" src="assets/tools/sentinal.png" alt="" loading="lazy">
+        <span class="infinite-slider-name">Sentinel</span>
+      </a>
+      <a class="infinite-slider-item" href="https://triopsecurity.com/" target="_blank" rel="noopener" tabindex="-1">
+        <img class="infinite-slider-logo triops-slider-logo" src="assets/triops-security.jpg" alt="" loading="lazy">
+        <span class="infinite-slider-name">TriOps Security</span>
       </a>
     </div>
   </div>
 </div>
 
-<!-- Offensive Tool Pipeline (Interactive Attack Lifecycle & Topology) -->
-<section id="pipeline" class="pipeline-section">
+<!-- Autonomous Offensive Architecture (MagicBento) -->
+<section id="capabilities" class="xbow-band">
   <div class="wrap">
-    <h2 class="reveal">Offensive Attack Lifecycle</h2>
-    <p class="reveal pipeline-subheading">
-      An orchestrated, autonomous attack chain progressing from perimeter reconnaissance to automated exploit verification.
-    </p>
-
-    <!-- Interactive Visual Pipeline Topology -->
-    <div class="pipeline-flow-wrap reveal">
-      <div class="pipeline-dial-card">
-        <div class="dial-card-header">
-          <div class="dial-header-title">
-            <span>Attack Surface Topology</span>
-          </div>
-          <span class="dial-header-hint">Click any node to inspect tool</span>
-        </div>
-
-        <div class="dial-svg-wrap">
-          <svg class="pipeline-dial-svg" viewBox="0 0 1020 440" preserveAspectRatio="xMidYMid meet">
-            <!-- Concentric Dial Radar Range Rings -->
-            <circle cx="510" cy="220" r="110" class="dial-radar-ring" />
-            <circle cx="510" cy="220" r="210" class="dial-radar-ring" />
-            <circle cx="510" cy="220" r="320" class="dial-radar-ring" />
-            <circle cx="510" cy="220" r="430" class="dial-radar-ring" />
-
-            <!-- Beast Brain Calibrated Compass Ring (48 Ticks & 8 Azimuths) -->
-            <g class="dial-compass-ring">
-              <line x1="510.0" y1="24.0" x2="510.0" y2="12.0" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" />
-              <text x="510.0" y="39.0" class="dial-azimuth" text-anchor="middle">000°</text>
-              <line x1="536.4" y1="19.7" x2="537.1" y2="13.8" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="562.3" y1="24.9" x2="563.8" y2="19.1" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="587.3" y1="33.4" x2="589.6" y2="27.8" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="611.0" y1="45.1" x2="614.0" y2="39.9" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="633.0" y1="59.7" x2="636.6" y2="55.0" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="648.6" y1="81.4" x2="657.1" y2="72.9" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" />
-              <text x="640.1" y="92.9" class="dial-azimuth" text-anchor="middle">045°</text>
-              <line x1="670.3" y1="97.0" x2="675.0" y2="93.4" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="684.9" y1="119.0" x2="690.1" y2="116.0" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="696.6" y1="142.7" x2="702.2" y2="140.4" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="705.1" y1="167.7" x2="710.9" y2="166.2" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="710.3" y1="193.6" x2="716.2" y2="192.9" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="706.0" y1="220.0" x2="718.0" y2="220.0" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" />
-              <text x="694.0" y="223.0" class="dial-azimuth" text-anchor="middle">090°</text>
-              <line x1="710.3" y1="246.4" x2="716.2" y2="247.1" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="705.1" y1="272.3" x2="710.9" y2="273.8" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="696.6" y1="297.3" x2="702.2" y2="299.6" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="684.9" y1="321.0" x2="690.1" y2="324.0" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="670.3" y1="343.0" x2="675.0" y2="346.6" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="648.6" y1="358.6" x2="657.1" y2="367.1" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" />
-              <text x="640.1" y="353.1" class="dial-azimuth" text-anchor="middle">135°</text>
-              <line x1="633.0" y1="380.3" x2="636.6" y2="385.0" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="611.0" y1="394.9" x2="614.0" y2="400.1" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="587.3" y1="406.6" x2="589.6" y2="412.2" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="562.3" y1="415.1" x2="563.8" y2="420.9" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="536.4" y1="420.3" x2="537.1" y2="426.2" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="510.0" y1="416.0" x2="510.0" y2="428.0" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" />
-              <text x="510.0" y="438.0" class="dial-azimuth" text-anchor="middle">180°</text>
-              <line x1="483.6" y1="420.3" x2="482.9" y2="426.2" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="457.7" y1="415.1" x2="456.2" y2="420.9" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="432.7" y1="406.6" x2="430.4" y2="412.2" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="409.0" y1="394.9" x2="406.0" y2="400.1" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="387.0" y1="380.3" x2="383.4" y2="385.0" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="371.4" y1="358.6" x2="362.9" y2="367.1" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" />
-              <text x="379.9" y="353.1" class="dial-azimuth" text-anchor="middle">225°</text>
-              <line x1="349.7" y1="343.0" x2="345.0" y2="346.6" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="335.1" y1="321.0" x2="329.9" y2="324.0" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="323.4" y1="297.3" x2="317.8" y2="299.6" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="314.9" y1="272.3" x2="309.1" y2="273.8" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="309.7" y1="246.4" x2="303.8" y2="247.1" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="314.0" y1="220.0" x2="302.0" y2="220.0" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" />
-              <text x="326.0" y="223.0" class="dial-azimuth" text-anchor="middle">270°</text>
-              <line x1="309.7" y1="193.6" x2="303.8" y2="192.9" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="314.9" y1="167.7" x2="309.1" y2="166.2" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="323.4" y1="142.7" x2="317.8" y2="140.4" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="335.1" y1="119.0" x2="329.9" y2="116.0" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="349.7" y1="97.0" x2="345.0" y2="93.4" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="371.4" y1="81.4" x2="362.9" y2="72.9" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" />
-              <text x="379.9" y="92.9" class="dial-azimuth" text-anchor="middle">315°</text>
-              <line x1="387.0" y1="59.7" x2="383.4" y2="55.0" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="409.0" y1="45.1" x2="406.0" y2="39.9" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="432.7" y1="33.4" x2="430.4" y2="27.8" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="457.7" y1="24.9" x2="456.2" y2="19.1" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-              <line x1="483.6" y1="19.7" x2="482.9" y2="13.8" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-            </g>
-
-            <!-- Degree Radial Axis Marks -->
-            <line x1="80" y1="220" x2="940" y2="220" stroke="rgba(255,255,255,0.04)" stroke-width="1" />
-            <line x1="510" y1="20" x2="510" y2="420" stroke="rgba(255,255,255,0.04)" stroke-width="1" />
-
-            <!-- Sweeping Radar Cone -->
-            <g class="dial-radar-sweep">
-              <path d="M 510 220 L 720 220 A 210 210 0 0 1 700 280 Z" fill="url(#sweep-grad)" opacity="0.3" />
-            </g>
-
-            <defs>
-              <linearGradient id="sweep-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="rgba(255,75,43,0)" />
-                <stop offset="100%" stop-color="rgba(255,75,43,0.3)" />
-              </linearGradient>
-              <radialGradient id="node-grad-default" cx="35%" cy="30%" r="75%">
-                <stop offset="0%" stop-color="#171d29" />
-                <stop offset="100%" stop-color="#090c12" />
-              </radialGradient>
-              <radialGradient id="node-grad-active" cx="35%" cy="30%" r="75%">
-                <stop offset="0%" stop-color="#2e1510" />
-                <stop offset="100%" stop-color="#140907" />
-              </radialGradient>
-              <radialGradient id="node-grad-scope" cx="35%" cy="30%" r="75%">
-                <stop offset="0%" stop-color="#132233" />
-                <stop offset="100%" stop-color="#091019" />
-              </radialGradient>
-              <radialGradient id="node-grad-exploit" cx="35%" cy="30%" r="75%">
-                <stop offset="0%" stop-color="#0d261c" />
-                <stop offset="100%" stop-color="#07130e" />
-              </radialGradient>
-            </defs>
-
-            <!-- Attack Vector Connection Chords -->
-            <g class="topo-chords" id="topo-chords-layer">
-              <!-- Tier 0 Target to Tier 1 Recon -->
-              <path id="chord-target-spider" class="topo-chord active" d="M 90 220 C 180 220, 190 140, 280 140" />
-              <path id="chord-target-ghost" class="topo-chord" d="M 90 220 C 180 220, 190 300, 280 300" />
-
-              <!-- Tier 1 Hellhound Spider to Tier 2 Vulnerability Engines -->
-              <path id="chord-spider-cmdmap" class="topo-chord active" d="M 280 140 C 400 140, 440 75, 560 75" />
-              <path id="chord-spider-sentinal" class="topo-chord active" d="M 280 140 C 400 140, 440 170, 560 170" />
-              <path id="chord-spider-agent389" class="topo-chord active" d="M 280 140 C 400 140, 440 265, 560 265" />
-              <path id="chord-spider-x5sentry" class="topo-chord active" d="M 280 140 C 400 140, 440 360, 560 360" />
-
-              <!-- Tier 2 Vulnerability Engines to Tier 3 Bounty Hunter -->
-              <path id="chord-cmdmap-bounty" class="topo-chord active" d="M 560 75 C 680 75, 740 220, 860 220" />
-              <path id="chord-sentinal-bounty" class="topo-chord active" d="M 560 170 C 680 170, 740 220, 860 220" />
-              <path id="chord-agent389-bounty" class="topo-chord active" d="M 560 265 C 680 265, 740 220, 860 220" />
-              <path id="chord-x5sentry-bounty" class="topo-chord active" d="M 560 360 C 680 360, 740 220, 860 220" />
-            </g>
-
-            <!-- Beast Brain Signal Traveling Pulse Packets -->
-            <g class="topo-pulse-layer" id="topo-pulse-layer">
-              <circle r="3.5" class="topo-pulse-dot active" id="pulse-target-spider">
-                <animateMotion dur="2.4s" repeatCount="indefinite" path="M 90 220 C 180 220, 190 140, 280 140" />
-              </circle>
-              <circle r="3.5" class="topo-pulse-dot" id="pulse-target-ghost">
-                <animateMotion dur="2.4s" repeatCount="indefinite" path="M 90 220 C 180 220, 190 300, 280 300" />
-              </circle>
-              <circle r="3.5" class="topo-pulse-dot active" id="pulse-spider-cmdmap">
-                <animateMotion dur="2.4s" repeatCount="indefinite" path="M 280 140 C 400 140, 440 75, 560 75" />
-              </circle>
-              <circle r="3.5" class="topo-pulse-dot active" id="pulse-spider-sentinal">
-                <animateMotion dur="2.4s" repeatCount="indefinite" path="M 280 140 C 400 140, 440 170, 560 170" />
-              </circle>
-              <circle r="3.5" class="topo-pulse-dot active" id="pulse-spider-agent389">
-                <animateMotion dur="2.4s" repeatCount="indefinite" path="M 280 140 C 400 140, 440 265, 560 265" />
-              </circle>
-              <circle r="3.5" class="topo-pulse-dot active" id="pulse-spider-x5sentry">
-                <animateMotion dur="2.4s" repeatCount="indefinite" path="M 280 140 C 400 140, 440 360, 560 360" />
-              </circle>
-              <circle r="4" class="topo-pulse-dot active pulse-exploit" id="pulse-cmdmap-bounty">
-                <animateMotion dur="2.4s" repeatCount="indefinite" path="M 560 75 C 680 75, 740 220, 860 220" />
-              </circle>
-              <circle r="4" class="topo-pulse-dot active pulse-exploit" id="pulse-sentinal-bounty">
-                <animateMotion dur="2.4s" repeatCount="indefinite" path="M 560 170 C 680 170, 740 220, 860 220" />
-              </circle>
-              <circle r="4" class="topo-pulse-dot active pulse-exploit" id="pulse-agent389-bounty">
-                <animateMotion dur="2.4s" repeatCount="indefinite" path="M 560 265 C 680 265, 740 220, 860 220" />
-              </circle>
-              <circle r="4" class="topo-pulse-dot active pulse-exploit" id="pulse-x5sentry-bounty">
-                <animateMotion dur="2.4s" repeatCount="indefinite" path="M 560 360 C 680 360, 740 220, 860 220" />
-              </circle>
-            </g>
-
-            <!-- Node Tier 0: Target Scope Asset -->
-            <g class="topo-node-group" id="node-target" onclick="manualSelectNode('spider')" tabindex="0" role="button" aria-label="Target Scope Node">
-              <circle cx="90" cy="220" r="38" fill="transparent" pointer-events="all"></circle>
-              <circle cx="90" cy="220" r="32" class="node-halo"></circle>
-              <line x1="117.0" y1="220.0" x2="121.0" y2="220.0" class="node-burst-tick" />
-              <line x1="109.1" y1="239.1" x2="111.9" y2="241.9" class="node-burst-tick" />
-              <line x1="90.0" y1="247.0" x2="90.0" y2="251.0" class="node-burst-tick" />
-              <line x1="70.9" y1="239.1" x2="68.1" y2="241.9" class="node-burst-tick" />
-              <line x1="63.0" y1="220.0" x2="59.0" y2="220.0" class="node-burst-tick" />
-              <line x1="70.9" y1="200.9" x2="68.1" y2="198.1" class="node-burst-tick" />
-              <line x1="90.0" y1="193.0" x2="90.0" y2="189.0" class="node-burst-tick" />
-              <line x1="109.1" y1="200.9" x2="111.9" y2="198.1" class="node-burst-tick" />
-              <circle cx="90" cy="220" r="22" class="node-disc node-scope"></circle>
-              <circle cx="90" cy="220" r="6" class="node-pulse"></circle>
-              <text x="90" y="262" class="node-label" text-anchor="middle">TARGET SCOPE</text>
-              <text x="90" y="276" class="node-sublabel" text-anchor="middle">*.target-org.com</text>
-            </g>
-
-            <!-- Node Tier 1: Recon & Discovery -->
-            <!-- Hellhound Spider -->
-            <g class="topo-node-group active" id="node-spider" onclick="manualSelectNode('spider')" tabindex="0" role="button" aria-label="Hellhound Spider Node">
-              <circle cx="280" cy="140" r="36" fill="transparent" pointer-events="all"></circle>
-              <circle cx="280" cy="140" r="28" class="node-halo"></circle>
-              <line x1="305.0" y1="140.0" x2="309.0" y2="140.0" class="node-burst-tick" />
-              <line x1="297.7" y1="157.7" x2="300.5" y2="160.5" class="node-burst-tick" />
-              <line x1="280.0" y1="165.0" x2="280.0" y2="169.0" class="node-burst-tick" />
-              <line x1="262.3" y1="157.7" x2="259.5" y2="160.5" class="node-burst-tick" />
-              <line x1="255.0" y1="140.0" x2="251.0" y2="140.0" class="node-burst-tick" />
-              <line x1="262.3" y1="122.3" x2="259.5" y2="119.5" class="node-burst-tick" />
-              <line x1="280.0" y1="115.0" x2="280.0" y2="111.0" class="node-burst-tick" />
-              <line x1="297.7" y1="122.3" x2="300.5" y2="119.5" class="node-burst-tick" />
-              <circle cx="280" cy="140" r="20" class="node-disc"></circle>
-              <text x="280" y="145" class="node-glyph" text-anchor="middle">HS</text>
-              <text x="280" y="180" class="node-label" text-anchor="middle">Hellhound Spider</text>
-              <text x="280" y="193" class="node-sublabel" text-anchor="middle">SPA DOM Recon &amp; Crawl</text>
-            </g>
-
-            <!-- Ghost ASM -->
-            <g class="topo-node-group" id="node-ghost" onclick="manualSelectNode('ghost')" tabindex="0" role="button" aria-label="Ghost ASM Node">
-              <circle cx="280" cy="300" r="36" fill="transparent" pointer-events="all"></circle>
-              <circle cx="280" cy="300" r="26" class="node-halo"></circle>
-              <line x1="304.0" y1="300.0" x2="308.0" y2="300.0" class="node-burst-tick" />
-              <line x1="297.0" y1="317.0" x2="299.8" y2="319.8" class="node-burst-tick" />
-              <line x1="280.0" y1="324.0" x2="280.0" y2="328.0" class="node-burst-tick" />
-              <line x1="263.0" y1="317.0" x2="260.2" y2="319.8" class="node-burst-tick" />
-              <line x1="256.0" y1="300.0" x2="252.0" y2="300.0" class="node-burst-tick" />
-              <line x1="263.0" y1="283.0" x2="260.2" y2="280.2" class="node-burst-tick" />
-              <line x1="280.0" y1="276.0" x2="280.0" y2="272.0" class="node-burst-tick" />
-              <line x1="297.0" y1="283.0" x2="299.8" y2="280.2" class="node-burst-tick" />
-              <circle cx="280" cy="300" r="19" class="node-disc"></circle>
-              <text x="280" y="305" class="node-glyph" text-anchor="middle">GH</text>
-              <text x="280" y="338" class="node-label" text-anchor="middle">Ghost ASM</text>
-              <text x="280" y="351" class="node-sublabel" text-anchor="middle">Shadow IT Radar</text>
-            </g>
-
-            <!-- Node Tier 2: Vulnerability Probing Engines -->
-            <!-- CMDMap -->
-            <g class="topo-node-group" id="node-cmdmap" onclick="manualSelectNode('cmdmap')" tabindex="0" role="button" aria-label="CMDMap Node">
-              <circle cx="560" cy="75" r="36" fill="transparent" pointer-events="all"></circle>
-              <circle cx="560" cy="75" r="26" class="node-halo"></circle>
-              <line x1="583.0" y1="75.0" x2="587.0" y2="75.0" class="node-burst-tick" />
-              <line x1="576.3" y1="91.3" x2="579.1" y2="94.1" class="node-burst-tick" />
-              <line x1="560.0" y1="98.0" x2="560.0" y2="102.0" class="node-burst-tick" />
-              <line x1="543.7" y1="91.3" x2="540.9" y2="94.1" class="node-burst-tick" />
-              <line x1="537.0" y1="75.0" x2="533.0" y2="75.0" class="node-burst-tick" />
-              <line x1="543.7" y1="58.7" x2="540.9" y2="55.9" class="node-burst-tick" />
-              <line x1="560.0" y1="52.0" x2="560.0" y2="48.0" class="node-burst-tick" />
-              <line x1="576.3" y1="58.7" x2="579.1" y2="55.9" class="node-burst-tick" />
-              <circle cx="560" cy="75" r="18" class="node-disc"></circle>
-              <text x="560" y="80" class="node-glyph" text-anchor="middle">CM</text>
-              <text x="560" y="110" class="node-label" text-anchor="middle">CMDMap</text>
-              <text x="560" y="122" class="node-sublabel" text-anchor="middle">CWE-78 Command Inj</text>
-            </g>
-
-            <!-- Sentinal -->
-            <g class="topo-node-group" id="node-sentinal" onclick="manualSelectNode('sentinal')" tabindex="0" role="button" aria-label="Sentinal Node">
-              <circle cx="560" cy="170" r="36" fill="transparent" pointer-events="all"></circle>
-              <circle cx="560" cy="170" r="26" class="node-halo"></circle>
-              <line x1="583.0" y1="170.0" x2="587.0" y2="170.0" class="node-burst-tick" />
-              <line x1="576.3" y1="186.3" x2="579.1" y2="189.1" class="node-burst-tick" />
-              <line x1="560.0" y1="193.0" x2="560.0" y2="197.0" class="node-burst-tick" />
-              <line x1="543.7" y1="186.3" x2="540.9" y2="189.1" class="node-burst-tick" />
-              <line x1="537.0" y1="170.0" x2="533.0" y2="170.0" class="node-burst-tick" />
-              <line x1="543.7" y1="153.7" x2="540.9" y2="150.9" class="node-burst-tick" />
-              <line x1="560.0" y1="147.0" x2="560.0" y2="143.0" class="node-burst-tick" />
-              <line x1="576.3" y1="153.7" x2="579.1" y2="150.9" class="node-burst-tick" />
-              <circle cx="560" cy="170" r="18" class="node-disc"></circle>
-              <text x="560" y="175" class="node-glyph" text-anchor="middle">SN</text>
-              <text x="560" y="205" class="node-label" text-anchor="middle">Sentinal</text>
-              <text x="560" y="217" class="node-sublabel" text-anchor="middle">CWE-918 Cloud SSRF</text>
-            </g>
-
-            <!-- Agent389 -->
-            <g class="topo-node-group" id="node-agent389" onclick="manualSelectNode('agent389')" tabindex="0" role="button" aria-label="Agent389 Node">
-              <circle cx="560" cy="265" r="36" fill="transparent" pointer-events="all"></circle>
-              <circle cx="560" cy="265" r="26" class="node-halo"></circle>
-              <line x1="583.0" y1="265.0" x2="587.0" y2="265.0" class="node-burst-tick" />
-              <line x1="576.3" y1="281.3" x2="579.1" y2="284.1" class="node-burst-tick" />
-              <line x1="560.0" y1="288.0" x2="560.0" y2="292.0" class="node-burst-tick" />
-              <line x1="543.7" y1="281.3" x2="540.9" y2="284.1" class="node-burst-tick" />
-              <line x1="537.0" y1="265.0" x2="533.0" y2="265.0" class="node-burst-tick" />
-              <line x1="543.7" y1="248.7" x2="540.9" y2="245.9" class="node-burst-tick" />
-              <line x1="560.0" y1="242.0" x2="560.0" y2="238.0" class="node-burst-tick" />
-              <line x1="576.3" y1="248.7" x2="579.1" y2="245.9" class="node-burst-tick" />
-              <circle cx="560" cy="265" r="18" class="node-disc"></circle>
-              <text x="560" y="270" class="node-glyph" text-anchor="middle">389</text>
-              <text x="560" y="300" class="node-label" text-anchor="middle">Agent389</text>
-              <text x="560" y="312" class="node-sublabel" text-anchor="middle">CWE-90 LDAP Filter</text>
-            </g>
-
-            <!-- X5Sentry -->
-            <g class="topo-node-group" id="node-x5sentry" onclick="manualSelectNode('x5sentry')" tabindex="0" role="button" aria-label="X5Sentry Node">
-              <circle cx="560" cy="360" r="36" fill="transparent" pointer-events="all"></circle>
-              <circle cx="560" cy="360" r="26" class="node-halo"></circle>
-              <line x1="583.0" y1="360.0" x2="587.0" y2="360.0" class="node-burst-tick" />
-              <line x1="576.3" y1="376.3" x2="579.1" y2="379.1" class="node-burst-tick" />
-              <line x1="560.0" y1="383.0" x2="560.0" y2="387.0" class="node-burst-tick" />
-              <line x1="543.7" y1="376.3" x2="540.9" y2="379.1" class="node-burst-tick" />
-              <line x1="537.0" y1="360.0" x2="533.0" y2="360.0" class="node-burst-tick" />
-              <line x1="543.7" y1="343.7" x2="540.9" y2="340.9" class="node-burst-tick" />
-              <line x1="560.0" y1="337.0" x2="560.0" y2="333.0" class="node-burst-tick" />
-              <line x1="576.3" y1="343.7" x2="579.1" y2="340.9" class="node-burst-tick" />
-              <circle cx="560" cy="360" r="18" class="node-disc"></circle>
-              <text x="560" y="365" class="node-glyph" text-anchor="middle">X5</text>
-              <text x="560" y="395" class="node-label" text-anchor="middle">X5Sentry</text>
-              <text x="560" y="407" class="node-sublabel" text-anchor="middle">CWE-79 XSS Reduction</text>
-            </g>
-
-            <!-- Node Tier 3: Exploit Validation & Triage -->
-            <!-- Bounty Hunter -->
-            <g class="topo-node-group" id="node-bounty" onclick="manualSelectNode('bounty')" tabindex="0" role="button" aria-label="Bounty Hunter Node">
-              <circle cx="860" cy="220" r="40" fill="transparent" pointer-events="all"></circle>
-              <circle cx="860" cy="220" r="32" class="node-halo"></circle>
-              <line x1="889.0" y1="220.0" x2="893.0" y2="220.0" class="node-burst-tick" />
-              <line x1="880.5" y1="240.5" x2="883.3" y2="243.3" class="node-burst-tick" />
-              <line x1="860.0" y1="249.0" x2="860.0" y2="253.0" class="node-burst-tick" />
-              <line x1="839.5" y1="240.5" x2="836.7" y2="243.3" class="node-burst-tick" />
-              <line x1="831.0" y1="220.0" x2="827.0" y2="220.0" class="node-burst-tick" />
-              <line x1="839.5" y1="199.5" x2="836.7" y2="196.7" class="node-burst-tick" />
-              <line x1="860.0" y1="191.0" x2="860.0" y2="187.0" class="node-burst-tick" />
-              <line x1="880.5" y1="199.5" x2="883.3" y2="196.7" class="node-burst-tick" />
-              <circle cx="860" cy="220" r="24" class="node-disc node-exploit"></circle>
-              <text x="860" y="225" class="node-glyph" text-anchor="middle">BH</text>
-              <text x="860" y="265" class="node-label" text-anchor="middle">Bounty Hunter</text>
-              <text x="860" y="278" class="node-sublabel" text-anchor="middle">Zero-FP Exploit Proof</text>
-            </g>
-          </svg>
-        </div>
-
-        <div class="pipeline-mobile-tabs" role="tablist" aria-label="Select pipeline tool">
-          <button type="button" class="pipeline-mobile-tab active" data-node="spider" onclick="manualSelectNode('spider')">Hellhound Spider</button>
-          <button type="button" class="pipeline-mobile-tab" data-node="ghost" onclick="manualSelectNode('ghost')">Ghost ASM</button>
-          <button type="button" class="pipeline-mobile-tab" data-node="cmdmap" onclick="manualSelectNode('cmdmap')">CMDMap</button>
-          <button type="button" class="pipeline-mobile-tab" data-node="sentinal" onclick="manualSelectNode('sentinal')">Sentinal</button>
-          <button type="button" class="pipeline-mobile-tab" data-node="agent389" onclick="manualSelectNode('agent389')">Agent389</button>
-          <button type="button" class="pipeline-mobile-tab" data-node="x5sentry" onclick="manualSelectNode('x5sentry')">X5Sentry</button>
-          <button type="button" class="pipeline-mobile-tab" data-node="bounty" onclick="manualSelectNode('bounty')">Bounty Hunter</button>
-        </div>
-      </div>
-
-      <!-- Grounded Tool Inspection Dock -->
-      <div class="pipeline-tool-dock" id="pipeline-hud">
-        <div class="tool-dock-info">
-          <div class="tool-dock-header">
-            <h3 class="tool-dock-title" id="hud-title">Hellhound Spider</h3>
-            <span class="tool-dock-role" id="hud-role">SPA DOM Rehydration &amp; Dynamic Route Discovery</span>
-          </div>
-          <p class="tool-dock-desc" id="hud-desc">
-            Autonomous high-concurrency crawler mapping Single-Page Application endpoints, hidden parameters, and forms with zero blind spots.
-          </p>
-        </div>
-        <div class="tool-dock-actions">
-          <button class="hud-dossier-btn" id="hud-dossier-btn" type="button" onclick="openDossier('Hellhound-Spider')">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-            <span>Inspect Tool Dossier</span>
-          </button>
-          <a class="hud-gh-link" id="hud-gh-link" href="https://github.com/projecthellhound/Hellhound-Spider" target="_blank" rel="noopener">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-            <span>GitHub</span>
-          </a>
-        </div>
-      </div>
+    <div class="xbow-band-head reveal">
+      <div class="section-idx">Autonomous Offense</div>
+      <h2>Security Testing Built on Proof, Not Alerts</h2>
+      <p class="xbow-band-lead">
+        Modern targets ship JavaScript-heavy client routes, microservices, and strict WAF layers that blind legacy signature scanners. Project Hellhound builds autonomous agents and Unix-composable security tools that execute, validate, and prove exploitability end to end.
+      </p>
     </div>
+
+    <div id="magic-bento-offense"></div>
+  </div>
+</section>
+
+<!-- Core Engineering Domains (MagicBento) -->
+<section id="domains" class="xbow-band">
+  <div class="wrap">
+    <div class="xbow-band-head reveal">
+      <div class="section-idx">Capabilities &amp; Arsenal</div>
+      <h2>Purpose-Built Tooling Across the Attack Surface</h2>
+      <p class="xbow-band-lead">
+        Click any tool pill below to expand its technical dossier, architecture specs, and deployment commands, or explore the full 3D globe on the Projects page.
+      </p>
+    </div>
+
+    <div id="magic-bento-domains"></div>
   </div>
 </section>
 
@@ -809,7 +516,7 @@ if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matc
       <a class="portal-card" href="projects.html">
         <span class="portal-tag">OPEN-SOURCE ARSENAL &amp; R&amp;D</span>
         <h3>3D Arsenal Globe &amp; Tools</h3>
-        <p>Spin the full-viewport 3D globe of Project Hellhound tools, filter by discipline, open technical dossiers, and inspect private R&amp;D platforms (Oryn, Ghost, Roxz &amp; Sentinal).</p>
+        <p>Spin the full-viewport 3D globe of Project Hellhound tools, open technical dossiers, and explore private R&amp;D platforms (Oryn, Ghost ASM, Roxz &amp; Sentinel).</p>
         <span class="portal-cta">Open Projects Page &rarr;</span>
       </a>
       <a class="portal-card" href="about.html">
@@ -887,11 +594,11 @@ if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matc
       <div class="pd-footer-col">
         <h4 class="pd-footer-heading">Solutions</h4>
         <ul class="pd-footer-links">
-          <li><a href="index.html#pipeline">Autonomous Exploit Chaining</a></li>
-          <li><a href="index.html#pipeline">Dynamic SPA Reconnaissance</a></li>
-          <li><a href="index.html#pipeline">Cloud Metadata &amp; SSRF Fuzzing</a></li>
-          <li><a href="index.html#pipeline">WAF Tamper Boundary Bypass</a></li>
-          <li><a href="index.html#pipeline">Active Directory &amp; LDAP Injection</a></li>
+          <li><a href="index.html#capabilities">Deterministic Exploit Verification</a></li>
+          <li><a href="index.html#domains">Dynamic SPA Reconnaissance</a></li>
+          <li><a href="index.html#domains">Cloud Metadata &amp; SSRF Fuzzing</a></li>
+          <li><a href="index.html#domains">WAF Tamper Boundary Bypass</a></li>
+          <li><a href="index.html#domains">Active Directory &amp; LDAP Injection</a></li>
         </ul>
       </div>
 
@@ -912,7 +619,7 @@ if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matc
         <h4 class="pd-footer-heading">Doctrine &amp; Specs</h4>
         <ul class="pd-footer-links">
           <li><a href="about.html#doctrine">Why Project Hellhound</a></li>
-          <li><a href="index.html#pipeline">Attack Topology Pipeline</a></li>
+          <li><a href="index.html#capabilities">Autonomous Architecture</a></li>
           <li><a href="about.html#why">How We Work Principles</a></li>
           <li><a href="https://github.com/projecthellhound" target="_blank" rel="noopener">Security Disclosures</a></li>
         </ul>
@@ -922,9 +629,9 @@ if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matc
         <h4 class="pd-footer-heading">Enterprise &amp; Labs</h4>
         <ul class="pd-footer-links">
           <li><a href="https://triopsecurity.com/" target="_blank" rel="noopener">TriOps Security</a></li>
-          <li><a href="projects.html?cat=Private">Ghost ASM Platform</a></li>
-          <li><a href="projects.html?cat=Private">Roxz &amp; Roxzy</a></li>
-          <li><a href="projects.html?cat=Private">Sentinal &amp; Oryn</a></li>
+          <li><a href="#dossier-Ghost" onclick="openDossier('Ghost');return false;">Ghost ASM</a></li>
+          <li><a href="#dossier-Roxz" onclick="openDossier('Roxz');return false;">Roxz</a></li>
+          <li><a href="#dossier-Oryn" onclick="openDossier('Oryn');return false;">Oryn &amp; Sentinel</a></li>
         </ul>
       </div>
 
@@ -971,6 +678,145 @@ if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matc
   </div>
 </footer>
 <script src="assets/anime.umd.min.js"></script>
+<script src="assets/magic-bento.js"></script>
 <script src="assets/site.js"></script>
+<script>
+  if (typeof window.createMagicBento === 'function') {
+    window.createMagicBento(document.getElementById('magic-bento-offense'), {
+      columns: 4,
+      rowHeight: 200,
+      gap: 12,
+      radius: 20,
+      glowColor: '#ff4b2b',
+      enableBorderGlow: true,
+      enableSpotlight: true,
+      spotlightRadius: 300,
+      enableTilt: true,
+      reverseTilt: true,
+      clickEffect: true,
+      textAutoHide: true,
+      intro: true,
+      items: [
+        {
+          label: 'DISCLOSURE GROUNDING',
+          title: 'Trained on Disclosed Reality',
+          description: '15,000+ disclosed reports inform real exploit paths instead of naive heuristics.',
+          visual: 'analytics'
+        },
+        {
+          label: 'FULL STACK',
+          title: 'Active Tool Telemetry',
+          description: 'Open-source engines plus private R&D platforms covering web, cloud & AD.',
+          visual: 'dashboard'
+        },
+        {
+          label: 'PERSISTENT STATE',
+          title: 'Target Blackboard Correlation',
+          description: 'Dual async crawlers and autonomous exploit engines share live discovered surface state across targets.',
+          visual: 'collaboration',
+          colSpan: 2,
+          rowSpan: 2
+        },
+        {
+          label: 'EXECUTION PIPELINE',
+          title: 'Composable Unix Workflow',
+          description: 'Headless utilities stream cleanly via stdin and stdout from DOM discovery to isolated sandbox proof.',
+          visual: 'automation',
+          colSpan: 2,
+          rowSpan: 2
+        },
+        {
+          label: 'INTEROPERABILITY',
+          title: 'Unified Tool Mesh',
+          description: 'Chain Spider, CMDMap, X5Sentry and Agent389 directly into existing pipelines.',
+          visual: 'integration'
+        },
+        {
+          label: 'GUARDRAILS',
+          title: 'Sandbox Safety',
+          description: 'Deterministic Playwright and AST proof checks with zero telemetry lock-in.',
+          visual: 'security'
+        }
+      ]
+    });
+
+    window.createMagicBento(document.getElementById('magic-bento-domains'), {
+      columns: 4,
+      rowHeight: 225,
+      gap: 12,
+      radius: 20,
+      glowColor: '#ff4b2b',
+      enableBorderGlow: true,
+      enableSpotlight: true,
+      spotlightRadius: 320,
+      enableTilt: true,
+      reverseTilt: true,
+      clickEffect: true,
+      textAutoHide: false,
+      intro: true,
+      items: [
+        {
+          colSpan: 2,
+          rowSpan: 1,
+          customHtml: `
+            <div class="mb-domain-kicker"><span>DISCOVERY &amp; OSINT</span><span>OPEN SOURCE</span></div>
+            <h3 class="mb-domain-title">Web Crawling &amp; Threat Telemetry</h3>
+            <p class="mb-domain-desc">Rehydrate modern Single-Page Applications, walk API hierarchies, correlate 300+ OSINT sources, and inspect covert DNS traffic.</p>
+            <div class="xbow-domain-tools mb-domain-pills">
+              <button type="button" class="xbow-tool-pill" onclick="openDossier('Hellhound-Spider', this)"><img src="assets/tools/spider.png" alt="">Hellhound Spider</button>
+              <button type="button" class="xbow-tool-pill" onclick="openDossier('JARVIS', this)"><img src="assets/tools/jarvis.png" alt="">JARVIS</button>
+              <button type="button" class="xbow-tool-pill" onclick="openDossier('JARVIS-Mobile', this)"><img src="assets/tools/jarvis-mobile.png" alt="">JARVIS Mobile</button>
+              <button type="button" class="xbow-tool-pill" onclick="openDossier('Spectre', this)"><img src="assets/tools/spectre.png" alt="">Spectre</button>
+            </div>
+          `
+        },
+        {
+          colSpan: 2,
+          rowSpan: 1,
+          customHtml: `
+            <div class="mb-domain-kicker"><span>EXPLOIT VALIDATION</span><span>OPEN SOURCE</span></div>
+            <h3 class="mb-domain-title">Autonomous Exploitation Agents</h3>
+            <p class="mb-domain-desc">Chain recon outputs into headless browser verification, filter classification state machines, and cross-origin CSRF exploit validation.</p>
+            <div class="xbow-domain-tools mb-domain-pills">
+              <button type="button" class="xbow-tool-pill" onclick="openDossier('bounty-hunter', this)"><img src="assets/tools/bounty-hunter.png" alt="">Bounty Hunter</button>
+              <button type="button" class="xbow-tool-pill" onclick="openDossier('X5Sentry', this)"><img src="assets/tools/x5sentry.png" alt="">X5Sentry</button>
+              <button type="button" class="xbow-tool-pill" onclick="openDossier('CrossForge', this)"><img src="assets/tools/crossforge.png" alt="">CrossForge</button>
+            </div>
+          `
+        },
+        {
+          colSpan: 2,
+          rowSpan: 1,
+          customHtml: `
+            <div class="mb-domain-kicker"><span>BOUNDARY FUZZING &amp; LABS</span><span>OPEN SOURCE</span></div>
+            <h3 class="mb-domain-title">Execution, Directory &amp; Training Ranges</h3>
+            <p class="mb-domain-desc">Audit host command boundaries with AST verification, fuzz Active Directory LDAP filters, and test chains against multi-tier corporate labs.</p>
+            <div class="xbow-domain-tools mb-domain-pills">
+              <button type="button" class="xbow-tool-pill" onclick="openDossier('cmdmap', this)"><img src="assets/tools/cmdmap.png" alt="">CMDMap</button>
+              <button type="button" class="xbow-tool-pill" onclick="openDossier('Agent389', this)"><img src="assets/tools/agent389.png" alt="">Agent389</button>
+              <button type="button" class="xbow-tool-pill" onclick="openDossier('HellCorp', this)"><img src="assets/tools/hellcorp.png" alt="">HellCorp</button>
+              <button type="button" class="xbow-tool-pill" onclick="openDossier('Constant', this)"><img src="assets/tools/constant.png" alt="">Constant</button>
+            </div>
+          `
+        },
+        {
+          colSpan: 2,
+          rowSpan: 1,
+          customHtml: `
+            <div class="mb-domain-kicker"><span>PRIVATE R&amp;D PLATFORMS</span><span>4 SYSTEMS</span></div>
+            <h3 class="mb-domain-title">Next-Gen Autonomous Systems</h3>
+            <p class="mb-domain-desc">Active internal platforms uniting deterministic code engineering, external attack surface mapping, geospatial intelligence, and cloud SSRF research.</p>
+            <div class="xbow-domain-tools mb-domain-pills">
+              <button type="button" class="xbow-tool-pill" onclick="openDossier('Oryn', this)"><img src="assets/tools/oryn.png" alt="">Oryn</button>
+              <button type="button" class="xbow-tool-pill" onclick="openDossier('Ghost', this)"><img src="assets/tools/ghost.png" alt="">Ghost ASM</button>
+              <button type="button" class="xbow-tool-pill" onclick="openDossier('Roxz', this)"><img src="assets/tools/roxz.png" alt="">Roxz</button>
+              <button type="button" class="xbow-tool-pill" onclick="openDossier('Sentinal', this)"><img src="assets/tools/sentinal.png" alt="">Sentinel</button>
+            </div>
+          `
+        }
+      ]
+    });
+  }
+</script>
 </body>
 </html>

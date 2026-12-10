@@ -15,8 +15,8 @@ const projects = [
     repo: "Hellhound-Spider",
     name: "Hellhound Spider",
     glyph: "HS",
-    logo: "assets/tools/hellhound-spider.jpg",
-    fit: "cover",
+    logo: "assets/tools/spider.png",
+    fit: "contain",
     cat: "Offensive security",
     creator: "l4zz3rj0d",
     tagline: "High-speed dual-engine crawler mapping SPA endpoints, hidden parameters, and forms with zero blind spots.",
@@ -87,7 +87,7 @@ const projects = [
     repo: "cmdmap",
     name: "CMDMap",
     glyph: "CM",
-    logo: "assets/tools/cmdmap.jpeg",
+    logo: "assets/tools/cmdmap.png",
     fit: "contain",
     cat: "Offensive security",
     creator: "l4zz3rj0d",
@@ -313,19 +313,19 @@ const projects = [
     cat: "Private & In Dev",
     creator: "l4zz3rj0d",
     status: "Private / Active Dev",
-    tagline: "Geospatial & OSINT Intelligence Platform paired with Roxzy — an offline streaming voice assistant.",
+    tagline: "Geospatial & OSINT intelligence platform uniting linked 3D terrain, entity graphs, and Admiralty grading.",
     stats: [
       { label: "Workspace", val: "3D Cesium + Graph + Timeline" },
       { label: "Intelligence", val: "Admiralty A-F x 1-6" },
-      { label: "Voice Copilot", val: "Roxzy (Kokoro + Whisper)" }
+      { label: "Availability", val: "Private Repository" }
     ],
-    overview: "A desktop geospatial and OSINT intelligence workspace tracking aircraft, vessels, satellites, geo-events, and digital infrastructure side by side across a linked 3D Cesium globe, entity graph, and timeline. Preserves every source claim with payload provenance and Admiralty A-F x 1-6 grading, paired with Roxzy — an offline streaming voice assistant powered by Kokoro ONNX and Whisper.",
-    why: "Analysts need strict provenance tracking and offline operational voice control across multi-domain geospatial and cyber telemetry.",
-    caps: ["3D Cesium Intelligence Globe", "Linked Entity Graph & Timeline", "Payload Provenance & Grading", "Roxzy Offline Voice (Kokoro + Whisper)", "Private Repository"]
+    overview: "A desktop geospatial and OSINT intelligence workspace tracking aircraft, vessels, satellites, geo-events, and digital infrastructure side by side across a linked 3D Cesium globe, entity graph, and timeline. Preserves every source claim with payload provenance, Admiralty A-F x 1-6 grading, and offline streaming voice control.",
+    why: "Analysts need strict provenance tracking and offline operational control across multi-domain geospatial and cyber telemetry.",
+    caps: ["3D Cesium Intelligence Globe", "Linked Entity Graph & Timeline", "Payload Provenance & Grading", "Offline Voice Workspace", "Private Repository"]
   },
   {
     repo: "Sentinal",
-    name: "Sentinal",
+    name: "Sentinel",
     glyph: "SN",
     logo: "assets/tools/sentinal.png",
     fit: "contain",
@@ -339,7 +339,7 @@ const projects = [
       { label: "Vectors", val: "AWS / GCP / Azure / K8s etcd" },
       { label: "Availability", val: "Private Repository" }
     ],
-    overview: "Sentinal is under active private development. It systematically probes parameters, headers, and API endpoints for internal network routing — specializing in cloud metadata service enumeration (AWS IMDSv1/v2, GCP, Azure, Kubernetes etcd), protocol smuggling (gopher/dict), and DNS rebinding attacks.",
+    overview: "Sentinel is under active private development. It systematically probes parameters, headers, and API endpoints for internal network routing — specializing in cloud metadata service enumeration (AWS IMDSv1/v2, GCP, Azure, Kubernetes etcd), protocol smuggling (gopher/dict), and DNS rebinding attacks.",
     why: "Cloud SSRF flaws frequently unlock high-privilege IAM credentials and internal clusters when tested past naive perimeter IP filters.",
     caps: ["AWS IMDSv1/v2 Token Extraction", "GCP & Azure Metadata Probing", "Gopher/Dict Protocol Smuggling", "DNS Rebinding Engine", "Private R&D"]
   }
@@ -747,17 +747,87 @@ function copyActiveDossierCmd() {
   }).catch(() => {});
 }
 
-function closeDossier() {
-  if (!dossierOverlay) return;
-  dossierOverlay.classList.remove("active");
-  dossierOverlay.setAttribute("aria-hidden", "true");
-  document.body.style.overflow = "";
-  AudioHUD.modalClose();
+let lastMorphTrigger = null;
+
+function morphOpenModal(modalEl, triggerEl) {
+  if (!modalEl) return;
+  if (!ANIME || reduce || !triggerEl) {
+    modalEl.style.transform = "";
+    modalEl.style.opacity = "";
+    return;
+  }
+  const srcRect = triggerEl.getBoundingClientRect();
+  modalEl.style.transform = "none";
+  modalEl.style.opacity = "1";
+  const dstRect = modalEl.getBoundingClientRect();
+  if (!srcRect.width || !dstRect.width) return;
+
+  const dx = (srcRect.left + srcRect.width / 2) - (dstRect.left + dstRect.width / 2);
+  const dy = (srcRect.top + srcRect.height / 2) - (dstRect.top + dstRect.height / 2);
+  const sx = Math.max(0.28, Math.min(0.95, srcRect.width / dstRect.width));
+  const sy = Math.max(0.22, Math.min(0.95, srcRect.height / dstRect.height));
+  const s = Math.max(sx, sy);
+
+  const spring = ANIME.createSpring({ stiffness: 200, damping: 24 });
+  ANIME.set(modalEl, { x: dx, y: dy, scale: s, opacity: 0.72 });
+  ANIME.animate(modalEl, {
+    x: [dx, 0],
+    y: [dy, 0],
+    scale: [s, 1],
+    opacity: [0.72, 1],
+    ease: spring,
+    onComplete: () => {
+      modalEl.style.transform = "";
+      modalEl.style.opacity = "";
+    }
+  });
 }
 
-function openDossier(repo) {
+function closeDossier() {
+  if (!dossierOverlay) return;
+  const finishClose = () => {
+    dossierOverlay.classList.remove("active");
+    dossierOverlay.setAttribute("aria-hidden", "true");
+    if (dossierModalContent) {
+      dossierModalContent.style.transform = "";
+      dossierModalContent.style.opacity = "";
+    }
+    document.body.style.overflow = "";
+    lastMorphTrigger = null;
+  };
+  AudioHUD.modalClose();
+  if (ANIME && !reduce && dossierModalContent && lastMorphTrigger && document.contains(lastMorphTrigger)) {
+    const srcRect = lastMorphTrigger.getBoundingClientRect();
+    const dstRect = dossierModalContent.getBoundingClientRect();
+    if (srcRect.width && dstRect.width) {
+      const dx = (srcRect.left + srcRect.width / 2) - (dstRect.left + dstRect.width / 2);
+      const dy = (srcRect.top + srcRect.height / 2) - (dstRect.top + dstRect.height / 2);
+      const s = Math.max(0.32, Math.min(0.85, Math.max(srcRect.width / dstRect.width, srcRect.height / dstRect.height)));
+      ANIME.animate(dossierModalContent, {
+        x: [0, dx * 0.45],
+        y: [0, dy * 0.45],
+        scale: [1, s],
+        opacity: [1, 0],
+        duration: 210,
+        ease: "outCubic",
+        onComplete: finishClose
+      });
+      return;
+    }
+  }
+  finishClose();
+}
+
+function openDossier(repo, triggerEl = null) {
   const p = projects.find(item => item.repo === repo);
   if (!p || !dossierModalContent) return;
+  if (!triggerEl && typeof window.event !== "undefined" && window.event?.currentTarget instanceof Element) {
+    triggerEl = window.event.currentTarget;
+  }
+  if (!triggerEl) {
+    triggerEl = document.querySelector(".infinite-slider-item:hover, .xbow-tool-pill:hover, .infinite-menu__action") || null;
+  }
+  lastMorphTrigger = triggerEl;
   currentDossierRepo = repo;
 
   const methods = getInstallMethods(p);
@@ -786,9 +856,7 @@ function openDossier(repo) {
   const contributorsHtml = (!p.isPrivate && conts.length > 0) ? `
     <div class="dossier-contributors-box">
       <div class="dossier-contrib-header">
-        <span class="dossier-contrib-title">
-          <span class="card-live-dot"></span> Active Contributors &amp; Maintainers
-        </span>
+        <span class="dossier-contrib-title">Active Contributors &amp; Maintainers</span>
         <div class="dossier-contrib-meta">
           <span class="card-live-star" title="${liveStars} Stars on GitHub">&#9733; ${liveStars}</span>
           ${relTime ? `<span>Updated ${relTime}</span>` : ""}
@@ -858,46 +926,129 @@ function openDossier(repo) {
   ` : "";
 
   dossierModalContent.innerHTML = `
-    <span class="dossier-corner-tag">${p.cat.toUpperCase()} DOSSIER</span>
-    <button class="dossier-close" type="button" onclick="closeDossier()" aria-label="Close dossier">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> <span>ESC</span>
+    <button class="morph-close-btn" type="button" onclick="closeDossier()" aria-label="Close dialog">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
     </button>
 
-    <div class="dossier-header">
-      <div class="dossier-glyph">${p.glyph || p.name.slice(0, 2).toUpperCase()}</div>
-      <div class="dossier-title-box">
+    <div class="morph-dialog-scroll">
+      <div class="morph-dialog-media">
+        ${p.logo
+          ? `<img class="morph-hero-img" src="${p.logo}" alt="${p.name}">`
+          : `<div class="dossier-glyph">${p.glyph || p.name.slice(0, 2).toUpperCase()}</div>`}
+      </div>
+
+      <div class="morph-dialog-head">
+        <span class="morph-dialog-tag">${p.cat.toUpperCase()} DOSSIER</span>
         <div class="dossier-title-row">
           <h3 class="dossier-title">${p.name}</h3>
           ${p.status ? `<span class="status live"><span>${p.status}</span></span>` : ""}
         </div>
-        <div class="dossier-repo-path">${p.isPrivate ? "Private · In Development" : `projecthellhound/${p.repo}`}</div>
+        <div class="dossier-repo-path">${p.isPrivate ? "Private — In Development" : `projecthellhound/${p.repo}`}</div>
+      </div>
+
+      <div class="dossier-desc-box">
+        <p>${p.overview || p.what}</p>
+        ${p.why ? `<div class="dossier-desc-why"><strong>Why it exists:</strong> ${p.why}</div>` : ""}
+      </div>
+
+      ${statsHtml}
+
+      ${deployOrPrivateHtml}
+
+      ${capsHtml}
+
+      ${contributorsHtml}
+
+      <div class="dossier-actions">
+        <div style="display:flex;align-items:center;gap:.75rem;">
+          <span style="font-family:var(--mono);font-size:.78rem;color:var(--muted)">${p.isPrivate ? "STATUS:" : "REPOSITORY:"}</span>
+          <span style="font-family:var(--mono);font-size:.82rem;color:var(--ink)">${p.isPrivate ? "Private / Under Development" : `projecthellhound/${p.repo}`}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:.75rem;">
+          ${p.isPrivate
+            ? `<a class="dossier-gh-btn" href="index.html#contact"><span>Inquire Private Access</span> <span>&rarr;</span></a>`
+            : `<a class="dossier-gh-btn" href="${ORG + p.repo}" target="_blank" rel="noopener"><span>View on GitHub</span> <span>↗</span></a>`
+          }
+          <button class="dossier-dismiss-btn" type="button" onclick="closeDossier()">Close</button>
+        </div>
       </div>
     </div>
+  `;
 
-    <div class="dossier-desc-box">
-      <p>${p.overview || p.what}</p>
-      ${p.why ? `<div class="dossier-desc-why"><strong>Why it exists:</strong> ${p.why}</div>` : ""}
-    </div>
+  dossierOverlay.classList.add("active");
+  dossierOverlay.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  AudioHUD.modalOpen();
+  morphOpenModal(dossierModalContent, triggerEl);
+}
 
-    ${statsHtml}
+const DOCTRINE_DIALOGS = {
+  build: {
+    tag: "RESEARCH PHILOSOPHY",
+    title: "Build First, Prove in Public",
+    subtitle: "Independent offensive systems built by practitioners and stress-tested openly.",
+    paragraphs: [
+      "An offensive theory only matters when translated into an automated, repeatable tool. Every Project Hellhound utility starts from a concrete blocker encountered in live bug bounty or enterprise assessments.",
+      "We prototype rapidly, measure behavior against hardened modern targets — client-rendered SPAs, aggressive edge WAFs, and stateful APIs — and publish open code on GitHub so practitioners can inspect, extend, and verify every claim."
+    ],
+    specs: ["Async HTTP + Headless Chromium", "Public GitHub Iteration", "Direct Practitioner Feedback"]
+  },
+  verify: {
+    tag: "VERIFICATION DOCTRINE",
+    title: "Real-Target Verification & Sandbox Safety",
+    subtitle: "Deterministic proof execution instead of heuristic alert fatigue.",
+    paragraphs: [
+      "Security tools that pass only in synthetic unit tests fail in production. We harden our scanners against real rate-limiters, Cloudflare bot telemetry, and complex internal corporate topologies.",
+      "Every finding reported by Bounty Hunter, X5Sentry, CrossForge, CMDMap, Agent389, and Sentinel requires deterministic execution confirmation inside an isolated target sandbox or our open-source HellCorp enterprise range before reaching a researcher."
+    ],
+    specs: ["Playwright Execution Proof", "AST Shell Confirmation", "HellCorp Proving Ground"]
+  },
+  open: {
+    tag: "OPEN CORE BY DEFAULT",
+    title: "Composable Unix Philosophy & Zero Lock-In",
+    subtitle: "Transparent offensive engineering built for standard I/O pipelines.",
+    paragraphs: [
+      "Proprietary security scanners hide shallow heuristics behind black-box marketing and rigid enterprise licensing. We reject closed monoliths and per-target paywalls for foundational security tooling.",
+      "Every open-source Hellhound utility reads and streams clean stdin/stdout lines, composes directly with httpx, ffuf, and nuclei, and sends zero unauthorized telemetry back to third parties."
+    ],
+    specs: ["Stdin/Stdout Composable", "Zero Telemetry Lock-In", "Peer-Reviewed Open Core"]
+  }
+};
 
-    ${deployOrPrivateHtml}
+function openDoctrineDialog(key, triggerEl = null) {
+  const item = DOCTRINE_DIALOGS[key];
+  if (!item || !dossierModalContent || !dossierOverlay) return;
+  if (!triggerEl && typeof window.event !== "undefined" && window.event?.currentTarget instanceof Element) {
+    triggerEl = window.event.currentTarget;
+  }
+  lastMorphTrigger = triggerEl;
+  currentDossierRepo = null;
 
-    ${capsHtml}
+  dossierModalContent.innerHTML = `
+    <button class="morph-close-btn" type="button" onclick="closeDossier()" aria-label="Close dialog">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
 
-    <!-- Live Real-Time Contributors & Maintainers -->
-    ${contributorsHtml}
-
-    <div class="dossier-actions">
-      <div style="display:flex;align-items:center;gap:.75rem;">
-        <span style="font-family:var(--mono);font-size:.78rem;color:var(--muted)">${p.isPrivate ? "STATUS:" : "REPOSITORY:"}</span>
-        <span style="font-family:var(--mono);font-size:.82rem;color:var(--ink)">${p.isPrivate ? "Private / Under Development" : `projecthellhound/${p.repo}`}</span>
+    <div class="morph-dialog-scroll">
+      <div class="morph-dialog-head">
+        <span class="morph-dialog-tag">${item.tag}</span>
+        <h3 class="dossier-title">${item.title}</h3>
+        <div class="dossier-repo-path">${item.subtitle}</div>
       </div>
-      <div style="display:flex;align-items:center;gap:.75rem;">
-        ${p.isPrivate
-          ? `<a class="dossier-gh-btn" href="index.html#contact"><span>Inquire Private Access</span> <span>&rarr;</span></a>`
-          : `<a class="dossier-gh-btn" href="${ORG + p.repo}" target="_blank" rel="noopener"><span>View on GitHub</span> <span>↗</span></a>`
-        }
+
+      <div class="dossier-desc-box">
+        ${item.paragraphs.map(p => `<p>${p}</p>`).join("")}
+      </div>
+
+      <div class="dossier-caps-wrap">
+        <span class="dossier-caps-label">Core Standards</span>
+        <div class="dossier-caps-list">
+          ${item.specs.map(s => `<span class="dossier-cap-pill">${s}</span>`).join("")}
+        </div>
+      </div>
+
+      <div class="dossier-actions">
+        <a class="dossier-gh-btn" href="projects.html"><span>Explore 3D Arsenal</span> <span>&rarr;</span></a>
         <button class="dossier-dismiss-btn" type="button" onclick="closeDossier()">Close</button>
       </div>
     </div>
@@ -907,18 +1058,7 @@ function openDossier(repo) {
   dossierOverlay.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
   AudioHUD.modalOpen();
-  if (ANIME && !reduce) {
-    ANIME.animate("#dossier-modal-content .dossier-header, #dossier-modal-content .dossier-desc-box, #dossier-modal-content .dossier-stat-card, #dossier-modal-content .dossier-install-section, #dossier-modal-content .dossier-cap-pill, #dossier-modal-content .dossier-contrib-card", {
-      translateY: [10, 0],
-      opacity: [0, 1],
-      duration: 360,
-      delay: ANIME.stagger(26),
-      ease: "outCubic",
-      onComplete: (anim) => {
-        if (anim && anim.targets) anim.targets.forEach(t => { t.style.transform = ""; t.style.opacity = ""; });
-      }
-    });
-  }
+  morphOpenModal(dossierModalContent, triggerEl);
 }
 
 if (dossierOverlay) {
@@ -949,24 +1089,23 @@ function getCmdItems() {
     });
   });
 
-  // Pipeline stages
+  // Architecture sections
   const stages = [
-    { num: 1, title: "Recon & Surface Discovery", desc: "Hellhound Spider & Ghost ASM perimeter intelligence" },
-    { num: 2, title: "Targeted Vulnerability Probing", desc: "CMDMap, Sentinal (SSRF), Agent389 (LDAP), X5Sentry" },
-    { num: 3, title: "Autonomous Exploit Validation", desc: "Bounty Hunter deterministic proof validation" }
+    { code: "ARCH", title: "Deterministic Exploit Verification", desc: "Real browser DOM, shell AST, cloud SSRF & LDAP proof gates", id: "capabilities" },
+    { code: "DOM", title: "Core Engineering Domains", desc: "Web SPA crawling, exploit chaining, protocol fuzzing & labs", id: "domains" }
   ];
   stages.forEach(st => {
     items.push({
-      type: "PIPELINE",
-      glyph: `0${st.num}`,
+      type: "ARCHITECTURE",
+      glyph: st.code,
       title: st.title,
       desc: st.desc,
-      badge: "Pipeline",
+      badge: "Overview",
       action: () => {
         closeCmdPalette();
-        const el = document.getElementById("pipeline");
+        const el = document.getElementById(st.id);
         if (el) el.scrollIntoView({ behavior: "smooth" });
-        else window.location.href = "index.html#pipeline";
+        else window.location.href = `index.html#${st.id}`;
       }
     });
   });
@@ -1002,18 +1141,12 @@ function getCmdItems() {
     {
       type: "SECTION",
       glyph: "PRV",
-      title: "Private R&D (Oryn, Roxz, Sentinal)",
-      desc: "Autonomous engineering, geospatial OSINT (Roxzy), and Cloud SSRF",
+      title: "Private R&D (Oryn, Ghost, Roxz, Sentinel)",
+      desc: "Autonomous engineering, ASM, geospatial OSINT, and Cloud SSRF",
       badge: "Research",
       action: () => {
         closeCmdPalette();
-        if (globeHost) {
-          const prvChip = Array.from(document.querySelectorAll("#chips .chip")).find(c => c.textContent === "Private & In Dev");
-          if (prvChip) prvChip.click();
-          globeHost.scrollIntoView({ behavior: "smooth" });
-        } else {
-          window.location.href = "projects.html?cat=Private";
-        }
+        window.location.href = "projects.html?cat=Private";
       }
     },
     {
@@ -2128,112 +2261,119 @@ if (tEl) {
       float xNorm = u * 2.0 - 1.0;
       float centerY = res.y * 0.52;
       float isMobile = step(res.x, 640.0);
-      float glyphPx = mix(15.0, 12.0, isMobile);
-      float stepPx = glyphPx * 0.96;
+      float glyphPxBase = mix(13.0, 11.0, isMobile);
 
-      // Smooth intro & periodic bell wave
-      float intro = smoothstep(0.0, 1.4, u_time);
-      float bell = pow(max(0.0, cos(u_time * (6.2831853 / 6.0))), 10.0);
-      float burst = clamp(bell * 0.35 + u_burst, 0.0, 1.0);
+      // Smooth intro & periodic 6s burst wave (burstEvery = 6)
+      float intro = smoothstep(0.0, 1.35, u_time);
+      float bell = pow(max(0.0, cos(u_time * (6.2831853 / 6.0))), 12.0);
+      float burst = clamp(bell * 0.4 + u_burst, 0.0, 1.0);
 
-      // Ambient central focal glow
-      vec2 dCenter = vec2((px.x - res.x * 0.5) / max(res.x * 0.55, 1.0), (px.y - centerY) / max(res.y * 0.42, 1.0));
-      float focalGlow = exp(-dot(dCenter, dCenter) * 1.6);
-      vec3 col = vec3(1.0, 0.14, 0.02) * focalGlow * (0.24 + burst * 0.12) * intro;
+      // Clean #0a0a0a base with right-biased beam flare (colors: #ff1c00 -> #ff0800)
+      vec3 cInner = vec3(1.0, 0.11, 0.0);
+      vec3 cOuter = vec3(1.0, 0.031, 0.0);
+      vec3 col = vec3(0.0);
 
-      // 7 symmetric funnel streams (3 upper, 3 lower, 1 blazing center)
-      float norms[7] = float[7](-1.0, -0.62, -0.28, 0.0, 0.28, 0.62, 1.0);
-      float basePinch = pow(0.016, 0.96);
-      float flare = pow(xNorm * xNorm + 0.016, 0.96) - basePinch;
-      float dFlare = 0.96 * pow(xNorm * xNorm + 0.016, -0.04) * 2.0 * xNorm;
-      float pinch = 0.012 + flare * 1.12;
+      // 7 streams: 6 curved funnel streams (streams=6) + 1 central horizontal beam (beam=1)
+      float norms[7] = float[7](-1.0, -0.62, -0.29, 0.0, 0.29, 0.62, 1.0);
+      float basePinch = pow(0.018, 1.08);
+      float flareCurve = pow(xNorm * xNorm + 0.018, 1.08) - basePinch;
+      float dFlare = 1.08 * pow(xNorm * xNorm + 0.018, 0.08) * 2.0 * xNorm;
+      float curveAmt = 1.1;
+      float skewAmt = 0.12;
+      float pinch = 0.01 + flareCurve * curveAmt;
 
       for (int i = 0; i < 7; i++) {
         float norm = norms[i];
         bool isCenter = (i == 3);
-        float spd = isCenter ? 1.15 : (0.72 + (1.0 - abs(norm)) * 0.32);
+        float rowVariance = 1.0 + (hash21(vec2(float(i), 7.0)) - 0.5) * 0.3;
+        float spd = isCenter ? 1.05 : (0.72 + (1.0 - abs(norm)) * 0.32) * rowVariance;
 
-        float skewY = xNorm * res.y * 0.024 * sign(norm);
+        // skew = 0.12 bows one side more than the other
+        float skewFactor = 1.0 + sign(norm) * skewAmt;
         float yStream = isCenter
-          ? centerY + sin(xNorm * 2.4 - u_time * 0.6) * 1.2
-          : centerY + norm * (res.y * 0.54) * pinch + skewY;
+          ? centerY
+          : centerY + norm * (res.y * 0.55) * pinch * skewFactor;
 
         float slope = isCenter
           ? 0.0
-          : (norm * (res.y * 0.54) * 1.12 * dFlare + res.y * 0.024 * sign(norm)) * (2.0 / res.x);
+          : (norm * (res.y * 0.55) * curveAmt * skewFactor * dFlare) * (2.0 / res.x);
 
         float invLen = inversesqrt(1.0 + slope * slope);
         float perp = (px.y - yStream) * invLen;
         float absPerp = abs(perp);
 
-        // Skip distant pixels quickly
-        float maxBand = isCenter ? 78.0 : 52.0;
+        float maxBand = isCenter ? 54.0 : 40.0;
         if (absPerp > maxBand) continue;
 
-        float pulsePos = fract(u_time * 0.17 * spd + float(i) * 0.18) * 1.45 - 0.22;
-        float pulseFlare = exp(-pow((u - pulsePos) / 0.13, 2.0));
-        float centerHeat = exp(-pow(xNorm / 0.42, 2.0));
-        float edgeFade = sin(clamp(u, 0.0, 1.0) * 3.14159265);
-        float energy = (0.45 + centerHeat * 0.55 + pulseFlare * 0.95 + burst * 0.4) * (0.35 + 0.65 * edgeFade) * intro;
+        float pulsePos = fract(u_time * 0.16 * spd + float(i) * 0.19) * 1.45 - 0.22;
+        float pulseFlare = exp(-pow((u - pulsePos) / 0.14, 2.0));
+        float centerHeat = exp(-pow(xNorm / 0.36, 2.0));
+        // Warm flare where beam exits right frame (flare = 1)
+        float rightFlare = isCenter ? exp(-pow((1.0 - u) / 0.22, 2.0)) : 0.0;
+        float beamBoost = isCenter ? (0.48 + centerHeat * 0.52 + rightFlare * 1.15) : (0.36 + centerHeat * 0.35);
 
-        // Multi-layer smooth glowing light ribbons
-        float auraW = isCenter ? 28.0 : 17.0;
-        float midW = isCenter ? 8.5 : 5.2;
-        float coreW = isCenter ? 1.8 : 1.15;
+        // Cursor proximity ignition (ignite = 1)
+        float igniteBoost = 0.0;
+        if (u_mouse.x > 0.0) {
+          vec2 mPos = vec2(u_mouse.x, res.y - u_mouse.y);
+          float mDist = length(px - mPos);
+          igniteBoost = exp(-(mDist * mDist) / (2.0 * 95.0 * 95.0)) * 0.45;
+        }
 
-        float aura = exp(-(perp * perp) / (2.0 * auraW * auraW));
+        float energy = (beamBoost + pulseFlare * 0.72 + burst * 0.35 + igniteBoost) * intro;
+
+        // Silky sheets (sheen = 1) + razor-fine laser filaments (lines = 1)
+        float sheenW = isCenter ? 22.0 : 14.0;
+        float midW = isCenter ? 5.2 : 3.2;
+        float coreW = isCenter ? 1.15 : 0.85;
+
+        float sheen = exp(-(perp * perp) / (2.0 * sheenW * sheenW));
         float mid = exp(-(perp * perp) / (2.0 * midW * midW));
         float core = exp(-(perp * perp) / (2.0 * coreW * coreW));
 
-        vec3 ribbonCol = vec3(1.0, 0.09, 0.01) * aura * (isCenter ? 0.34 : 0.18) * energy;
-        ribbonCol += vec3(1.0, 0.28, 0.07) * mid * (isCenter ? 0.55 : 0.30) * energy;
-        ribbonCol += vec3(1.0, 0.88, 0.78) * core * (isCenter ? 0.85 : 0.45) * (0.55 + pulseFlare * 0.85 + centerHeat * 0.45) * intro;
+        vec3 streamCol = mix(cInner, cOuter, abs(norm));
+        vec3 ribbonCol = streamCol * sheen * (isCenter ? 0.16 : 0.12) * energy;
+        ribbonCol += mix(streamCol, vec3(1.0, 0.35, 0.12), 0.35) * mid * (isCenter ? 0.38 : 0.26) * energy;
+        vec3 lineCoreCol = mix(vec3(1.0, 0.72, 0.56), vec3(1.0, 0.96, 0.88), clamp(rightFlare + pulseFlare * 0.5, 0.0, 1.0));
+        ribbonCol += lineCoreCol * core * (isCenter ? 0.88 : 0.52) * (0.55 + pulseFlare * 0.6 + rightFlare * 0.85 + burst * 0.25) * intro;
 
-        // Flowing ASCII character lanes mapped continuously along curve
-        float rows = isCenter ? 3.0 : mix(2.0, 1.0, isMobile);
-        float rowH = glyphPx * 1.06;
+        // Subtle crisp ASCII characters (size = 13, spacing = 1.2, rows = 3) riding neatly along light ribbons
+        float rows = isCenter ? 3.0 : mix(3.0, 2.0, isMobile);
+        float glyphSize = isCenter ? glyphPxBase : glyphPxBase * (0.95 + abs(xNorm) * 0.32);
+        float rowH = glyphSize * 1.05;
+        float stepPx = glyphSize * 0.72 * 1.2;
         float rLocal = (perp / rowH) + rows * 0.5;
         if (rLocal >= 0.0 && rLocal < rows) {
           float rIdx = floor(rLocal);
           float cellV = 1.0 - fract(rLocal);
-          float flow = (px.x / stepPx) - u_time * (3.0 * spd);
+          float rowSpd = spd * (1.0 + (hash21(vec2(rIdx, float(i) * 13.0)) - 0.5) * 0.3);
+          float flow = (px.x / stepPx) - u_time * (3.0 * rowSpd);
           float colIdx = floor(flow);
           float cellU = fract(flow);
 
-          // Steady glyphs (only 8% gently cycle)
+          // scramble = 0.08, shuffle = 0.4/s
           float scrambler = step(0.92, hash21(vec2(colIdx, rIdx + float(i) * 19.0)));
-          float tSlot = scrambler * floor(u_time * 4.5);
+          float tSlot = scrambler * floor(u_time * 0.4 * 6.0);
           float charIdx = floor(hash21(vec2(colIdx, rIdx + float(i) * 31.0 + tSlot)) * 17.0);
 
-          vec2 atlasUV = vec2((charIdx + mix(0.1, 0.9, cellU)) / 17.0, mix(0.1, 0.9, cellV));
+          vec2 atlasUV = vec2((charIdx + mix(0.08, 0.92, cellU)) / 17.0, mix(0.08, 0.92, cellV));
           float glyphMask = texture(u_atlas, atlasUV).a;
 
-          float gHeat = clamp(pulseFlare * 0.85 + centerHeat * 0.5 + burst * 0.3, 0.0, 1.0);
-          vec3 glyphCol = mix(vec3(1.0, 0.14, 0.02), vec3(1.0, 0.86, 0.76), gHeat);
-          ribbonCol += glyphCol * glyphMask * (0.28 + energy * 0.55);
+          float gHeat = clamp(pulseFlare * 0.75 + rightFlare * 0.85 + centerHeat * 0.35 + burst * 0.25 + igniteBoost, 0.0, 1.0);
+          vec3 glyphCol = mix(streamCol * 0.95, vec3(1.0, 0.84, 0.72), gHeat);
+          float glyphAlpha = glyphMask * (isCenter ? (0.14 + energy * 0.24) : (0.11 + sheen * energy * 0.26));
+          ribbonCol += glyphCol * glyphAlpha;
         }
 
         col += ribbonCol;
       }
 
-      // Interactive cursor spotlight & glow ignition
-      if (u_mouse.x > 0.0) {
-        vec2 mPos = vec2(u_mouse.x, res.y - u_mouse.y);
-        float mDist = length(px - mPos);
-        float mSpot = exp(-(mDist * mDist) / (2.0 * 140.0 * 140.0));
-        col += vec3(1.0, 0.22, 0.06) * mSpot * 0.22 * intro;
-      }
-
-      // Subtle hero left-side contrast veil for copy legibility
-      vec2 dHero = vec2((px.x - res.x * 0.24) / max(res.x * 0.38, 1.0), (px.y - res.y * 0.62) / max(res.y * 0.36, 1.0));
-      float heroVeil = exp(-dot(dHero, dHero) * 1.4);
-      col *= (1.0 - heroVeil * 0.38);
-
-      // Subtle film grain
-      float n = (hash21(gl_FragCoord.xy + fract(u_time) * 100.0) - 0.5) * 0.022;
+      // Film grain over lit areas only (grain = 0.2 -> subtle noise proportional to light intensity)
+      float litLum = max(col.r, max(col.g, col.b));
+      float n = (hash21(gl_FragCoord.xy + fract(u_time) * 100.0) - 0.5) * 0.055 * smoothstep(0.02, 0.35, litLum);
       col = max(vec3(0.0), col + n);
 
-      outColor = vec4(col, clamp(max(col.r, max(col.g, col.b)) * 1.15, 0.0, 1.0));
+      outColor = vec4(col, clamp(litLum * 1.15, 0.0, 1.0));
     }
   `;
 
@@ -2321,292 +2461,35 @@ if (tEl) {
   addEventListener("pointerdown", () => { burstAmp = 0.7; });
 })();
 
-/* HexBrain-Inspired Interactive Attack Lifecycle Controller */
-const PIPELINE_NODES = {
-  spider: {
-    stageKey: "recon",
-    stageTag: "Phase 01: Recon & Discovery",
-    statusText: "Headless Chromium Active",
-    name: "Hellhound Spider",
-    role: "SPA DOM Rehydration & Dynamic Route Discovery",
-    repo: "Hellhound-Spider",
-    tagline: "Autonomous high-concurrency crawler mapping Single-Page Application endpoints, hidden parameters, and forms with zero blind spots.",
-    cwe: "CWE-200: Route & Parameter Exposure",
-    severity: "Attack Surface",
-    severityClass: "sev-medium",
-    vector: "Client-Side SPA Routing & REST/GraphQL APIs",
-    controls: ["Headless Chromium DOM", "Shadow DOM Forms", "Cloudflare Bot Evasion", "Hierarchical Path Walking", "XHR/Fetch Body Intercept"],
-    gauge1: { val: "100%", label: "Coverage", title: "SPA DOM Depth", offset: 0 },
-    gauge2: { val: "450+", label: "Discovery", title: "Mapped Routes", offset: 12 },
-    ghUrl: "https://github.com/projecthellhound/Hellhound-Spider",
-    activeChords: ["chord-target-spider", "chord-spider-cmdmap", "chord-spider-sentinal", "chord-spider-agent389", "chord-spider-x5sentry"]
-  },
-  ghost: {
-    stageKey: "recon",
-    stageTag: "Phase 01: Recon & Discovery",
-    statusText: "Perimeter Radar Active",
-    name: "Ghost ASM",
-    role: "Attack Surface Management & Shadow IT Intelligence",
-    repo: "ghost",
-    tagline: "Autonomous perimeter intelligence engine correlating DNS records, certificate transparency, and unmapped cloud assets.",
-    cwe: "CWE-16: Configuration & Perimeter Exposure",
-    severity: "High 8.4",
-    severityClass: "sev-high",
-    vector: "External DNS, Multi-Cloud Ingress & Subdomain Infrastructure",
-    controls: ["Cloud Tenant Isolation", "Multi-Cloud DNS Correlation", "Subdomain Wildcard Enumeration", "CDN Origin Discovery"],
-    gauge1: { val: "99.4%", label: "Perimeter", title: "Asset Resolution", offset: 6 },
-    gauge2: { val: "1.8k", label: "Inventory", title: "Correlated Nodes", offset: 16 },
-    ghUrl: "https://github.com/projecthellhound",
-    activeChords: ["chord-target-ghost"]
-  },
-  cmdmap: {
-    stageKey: "probe",
-    stageTag: "Phase 02: Vulnerability Probing",
-    statusText: "AST Verification Active",
-    name: "CMDMap",
-    role: "OS Command Injection Boundary Evasion",
-    repo: "cmdmap",
-    tagline: "Specialized command injection detection engine engineered with behavioral timing, out-of-band echo callbacks, and AST response analysis.",
-    cwe: "CWE-78: OS Command Injection",
-    severity: "Critical 9.8",
-    severityClass: "sev-critical",
-    vector: "POSIX Shell & Windows CMD Execution Boundaries",
-    controls: ["WAF Space/Pipe Filters", "Base64 & $IFS Quoting Contexts", "Out-of-Band Callbacks", "Zero False-Positive Gate"],
-    gauge1: { val: "0ms", label: "Latency", title: "AST Response Verification", offset: 0 },
-    gauge2: { val: "42", label: "Mutations", title: "Payload Synthesizers", offset: 15 },
-    ghUrl: "https://github.com/projecthellhound/cmdmap",
-    activeChords: ["chord-target-spider", "chord-spider-cmdmap", "chord-cmdmap-bounty"]
-  },
-  sentinal: {
-    stageKey: "probe",
-    stageTag: "Phase 02: Vulnerability Probing",
-    statusText: "Private R&D / Cloud SSRF",
-    name: "Sentinal",
-    role: "Cloud IMDSv1/v2 SSRF Extraction (Private / In Dev)",
-    repo: "Sentinal",
-    tagline: "Advanced SSRF weaponization engine automating AWS, GCP, and Azure instance metadata extraction through defensive egress controls.",
-    cwe: "CWE-918: Server-Side Request Forgery",
-    severity: "High 8.6",
-    severityClass: "sev-high",
-    vector: "Cloud Provider Instance Metadata Services (169.254.169.254)",
-    controls: ["IMDSv2 Session Token Headers", "Private IP Egress Whitelists", "Octal/Hex IP Obfuscation", "Dual-Stack IPv6 Egress"],
-    gauge1: { val: "88%", label: "Bypass Rate", title: "IMDSv2 Token Negotiation", offset: 14 },
-    gauge2: { val: "14", label: "Providers", title: "Cloud Target Engines", offset: 25 },
-    ghUrl: "https://github.com/projecthellhound/Sentinal",
-    activeChords: ["chord-target-spider", "chord-spider-sentinal", "chord-sentinal-bounty"]
-  },
-  agent389: {
-    stageKey: "probe",
-    stageTag: "Phase 02: Vulnerability Probing",
-    statusText: "LDAP Filter Fuzzer Active",
-    name: "Agent389",
-    role: "Active Directory LDAP Filter Tampering",
-    repo: "Agent389",
-    tagline: "Directory exploitation engine targeting LDAP injection flaws to bypass authentication and extract Active Directory attributes via blind queries.",
-    cwe: "CWE-90: LDAP Injection",
-    severity: "High 8.8",
-    severityClass: "sev-high",
-    vector: "Active Directory Domain Services & RFC 4515 LDAP Filters",
-    controls: ["LDAP Attribute Whitelists", "Blind Boolean Timing Filters", "Active Directory Forest ACLs", "Authentication Bypass"],
-    gauge1: { val: "95%", label: "Precision", title: "Blind Query Accuracy", offset: 6 },
-    gauge2: { val: "64", label: "Heuristics", title: "Filter Syntax Probes", offset: 20 },
-    ghUrl: "https://github.com/projecthellhound/Agent389",
-    activeChords: ["chord-target-spider", "chord-spider-agent389", "chord-agent389-bounty"]
-  },
-  x5sentry: {
-    stageKey: "probe",
-    stageTag: "Phase 02: Vulnerability Probing",
-    statusText: "Filter Reduction Active",
-    name: "X5Sentry",
-    role: "XSS Attack Surface Reduction & Verification",
-    repo: "X5Sentry",
-    tagline: "Autonomous XSS surface analyzer classifying DOM contexts, reducing filter matrices, and verifying execution in headless browser environments.",
-    cwe: "CWE-79: Cross-Site Scripting",
-    severity: "High 8.2",
-    severityClass: "sev-high",
-    vector: "Client-Side Document Object Model & Reflection Contexts",
-    controls: ["DOMPurify Sanitization", "CSP Nonce Isolation", "Contextual Attribute Evasion", "HTML Entity Normalization"],
-    gauge1: { val: "100%", label: "Accuracy", title: "Context Classification", offset: 0 },
-    gauge2: { val: "32", label: "Reductions", title: "Filter Matrices", offset: 18 },
-    ghUrl: "https://github.com/projecthellhound/X5Sentry",
-    activeChords: ["chord-target-spider", "chord-spider-x5sentry", "chord-x5sentry-bounty"]
-  },
-  bounty: {
-    stageKey: "exploit",
-    stageTag: "Phase 03: Exploit Validation",
-    statusText: "Isolated Sandbox Confirmed",
-    name: "Bounty Hunter",
-    role: "Multi-Turn Exploit Chaining & Deterministic Proof",
-    repo: "bounty-hunter",
-    tagline: "Autonomous offensive engine chaining discovered primitives into verified proof-of-concept exploits, executed in isolated sandboxes with zero false positives.",
-    cwe: "Multi-Stage Autonomous Exploit Chaining",
-    severity: "Deterministic PoC",
-    severityClass: "sev-critical",
-    vector: "End-to-End Vulnerability Chaining & Headless Verification",
-    controls: ["Zero False-Positive Gate", "Multi-Turn Autonomous State", "Headless Browser Alert Proof", "Target Blackboard (~/.beast/)"],
-    gauge1: { val: "100%", label: "Precision", title: "Verified Proof-of-Concept", offset: 0 },
-    gauge2: { val: "0", label: "False Positives", title: "Deterministic Validation", offset: 113 },
-    ghUrl: "https://github.com/projecthellhound/bounty-hunter",
-    activeChords: ["chord-cmdmap-bounty", "chord-sentinal-bounty", "chord-agent389-bounty", "chord-x5sentry-bounty"]
-  }
-};
-
-let currentPipelineNode = "spider";
-const PIPELINE_KEYS = ["spider", "cmdmap", "sentinal", "agent389", "x5sentry", "bounty"];
-let autoCycleTimer = null;
-let isUserInteracting = false;
-
-function manualSelectNode(key) {
-  isUserInteracting = true;
-  if (autoCycleTimer) {
-    clearInterval(autoCycleTimer);
-    autoCycleTimer = null;
-  }
-  selectPipelineNode(key);
-}
-
-function selectPipelineNode(key) {
-  if (!PIPELINE_NODES[key]) key = "spider";
-  currentPipelineNode = key;
-  const node = PIPELINE_NODES[key];
-
-  /* 1. Highlight SVG Nodes & Mobile Tabs */
-  document.querySelectorAll(".topo-node-group").forEach(el => {
-    const isNodeActive = el.id === `node-${key}`;
-    el.classList.toggle("active", isNodeActive);
-  });
-  document.querySelectorAll(".pipeline-mobile-tab").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.node === key);
-  });
-
-  /* 2. Highlight Connecting Chords & Signal Pulses */
-  document.querySelectorAll(".topo-chord").forEach(chord => {
-    const isChordActive = node.activeChords.includes(chord.id);
-    chord.classList.toggle("active", isChordActive);
-    const isExploitChord = isChordActive && (chord.id.includes("bounty") || key === "bounty");
-    chord.classList.toggle("active-exploit", isExploitChord);
-  });
-
-  document.querySelectorAll(".topo-pulse-dot").forEach(dot => {
-    const chordId = dot.id.replace("pulse-", "chord-");
-    const isChordActive = node.activeChords.includes(chordId);
-    dot.classList.toggle("active", isChordActive);
-  });
-
-  /* 3. Update Clean Tool Dock */
-  const titleEl = document.getElementById("hud-title");
-  if (titleEl) titleEl.textContent = node.name;
-
-  const roleEl = document.getElementById("hud-role");
-  if (roleEl) roleEl.textContent = node.role;
-
-  const descEl = document.getElementById("hud-desc");
-  if (descEl) descEl.textContent = node.tagline;
-
-  const dossierBtn = document.getElementById("hud-dossier-btn");
-  if (dossierBtn) {
-    if (node.repo === "ghost" || node.repo === "Sentinal") {
-      dossierBtn.onclick = (e) => {
-        e.preventDefault();
-        openDossier(node.repo === "ghost" ? "Ghost" : "Sentinal");
-      };
-      const span = dossierBtn.querySelector("span");
-      if (span) span.textContent = "Private / In Dev";
-    } else {
-      dossierBtn.onclick = (e) => {
-        e.preventDefault();
-        openDossier(node.repo);
-      };
-      const span = dossierBtn.querySelector("span");
-      if (span) span.textContent = "Inspect Tool Dossier";
-    }
-  }
-
-  const ghLink = document.getElementById("hud-gh-link");
-  if (ghLink) {
-    if (node.repo === "Sentinal" || node.repo === "ghost") {
-      ghLink.style.display = "none";
-    } else {
-      ghLink.style.display = "";
-      ghLink.href = node.ghUrl;
-    }
-  }
-
-  /* 4. Anime.js spring pop on active SVG node & HUD transition */
-  if (ANIME && !reduce) {
-    const activeNodeEl = document.getElementById(`node-${key}`);
-    if (activeNodeEl) {
-      ANIME.animate(activeNodeEl.querySelectorAll(".node-disc, .node-halo"), {
-        scale: [0.84, 1.08, 1],
-        duration: 480,
-        ease: "outBack",
-        onComplete: (anim) => {
-          if (anim && anim.targets) anim.targets.forEach(t => { t.style.transform = ""; });
-        }
-      });
-    }
-    ANIME.animate("#pipeline-hud .tool-dock-title, #pipeline-hud .tool-dock-role, #pipeline-hud .tool-dock-desc", {
-      translateY: [8, 0],
-      opacity: [0.2, 1],
-      duration: 320,
-      delay: ANIME.stagger(35),
-      ease: "outCubic",
-      onComplete: (anim) => {
-        if (anim && anim.targets) anim.targets.forEach(t => { t.style.transform = ""; t.style.opacity = ""; });
-      }
-    });
-  }
-}
-
-/* Subtle automatic cycling until user interacts */
-const pSectionInit = document.getElementById("pipeline");
-if (pSectionInit) {
-  let cycleIdx = 0;
-  function startCycling() {
-    if (autoCycleTimer || isUserInteracting) return;
-    autoCycleTimer = setInterval(() => {
-      if (isUserInteracting) {
-        clearInterval(autoCycleTimer);
-        return;
-      }
-      cycleIdx = (cycleIdx + 1) % PIPELINE_KEYS.length;
-      selectPipelineNode(PIPELINE_KEYS[cycleIdx]);
-    }, 4500);
-  }
-
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting && !isUserInteracting) {
-          startCycling();
-        } else if (!isUserInteracting && autoCycleTimer) {
-          clearInterval(autoCycleTimer);
-          autoCycleTimer = null;
-        }
-      });
-    }, { threshold: 0.15 });
-    observer.observe(pSectionInit);
-  } else {
-    startCycling();
-  }
-}
-
-/* 3D Holographic Card Tilt (Tactile feedback on hover-capable pointer devices) */
+/* Motion-Primitives Inspired Reverse 3D Tilt (rotationFactor = 8, isReverse = true) */
 function initHoloTilt() {
-  if (!window.matchMedia || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  const cards = document.querySelectorAll(".flagship-card, .tool-card, .who, .co-card, .pd-cell");
-  cards.forEach(card => {
-    card.addEventListener("mousemove", (e) => {
+  if (reduce || !window.matchMedia || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  const ROTATION_FACTOR = 8;
+  const selector = [
+    ".xbow-pillar",
+    ".xbow-domain-card",
+    ".portal-card",
+    ".contact-card",
+    ".pd-cell",
+    ".kind",
+    ".morph-trigger-card",
+    ".mega-proof-card"
+  ].join(", ");
+
+  document.querySelectorAll(selector).forEach(card => {
+    card.addEventListener("pointermove", (e) => {
       const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-      const rx = ((y - centerY) / centerY) * -5.5;
-      const ry = ((x - centerX) / centerX) * 5.5;
-      card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-2px)`;
+      if (!rect.width || !rect.height) return;
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      // isReverse: rotateX tilts with pointer Y, rotateY counter-rotates X (max +/- 8deg)
+      const rx = (ny * 2 * ROTATION_FACTOR).toFixed(2);
+      const ry = (-nx * 2 * ROTATION_FACTOR).toFixed(2);
+      card.style.transition = "transform 0.12s ease-out, border-color .25s ease, background-color .25s ease";
+      card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(2px)`;
     });
-    card.addEventListener("mouseleave", () => {
+    card.addEventListener("pointerleave", () => {
+      card.style.transition = "transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color .25s ease, background-color .25s ease";
       card.style.transform = "";
     });
   });
