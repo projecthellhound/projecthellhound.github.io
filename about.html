@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About & Leadership — Project Hellhound</title>
+<meta name="description" content="About Project Hellhound, our three founders, architectural doctrine, and TriOps Security strategic alliance.">
+<meta name="keywords" content="Project Hellhound, TriOps Security, offensive security, bug bounty, autonomous agents, pentesting, OSINT, l4zz3rj0d">
+<meta name="author" content="Project Hellhound">
+<meta name="theme-color" content="#FF4B2B">
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
+<link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://projecthellhound.github.io/">
+<meta property="og:title" content="About & Leadership — Project Hellhound">
+<meta property="og:description" content="About Project Hellhound, our three founders, architectural doctrine, and TriOps Security strategic alliance.">
+<meta property="og:image" content="assets/banner_prof.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About & Leadership — Project Hellhound">
+<meta name="twitter:description" content="About Project Hellhound, our three founders, architectural doctrine, and TriOps Security strategic alliance.">
+<meta name="twitter:image" content="assets/banner_prof.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}html.booting .header-bar nav{opacity:1!important}#boot-overlay{display:none!important}</style></noscript>
+<link rel="stylesheet" href="assets/site.css">
+
+</head>
+<body id="top">
+<div class="grid-overlay" aria-hidden="true"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div id="glow" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="header-bar">
+    <a class="brand" id="site-brand" href="index.html">
+      <img src="assets/logo.png" alt="Project Hellhound Logo" onerror="this.outerHTML='<span class=&quot;mark&quot;>H</span>'">
+      <span class="brand-text">Project Hellhound</span>
+    </a>
+    <nav aria-label="Main Navigation">
+      <!-- 1. Projects Dropdown -->
+      <div class="nav-dropdown-wrap" data-menu="mega-menu-arsenal">
+        <a class="nav-dropdown-btn" href="projects.html" role="button" aria-expanded="false">
+          <span>Projects</span>
+          <svg class="nav-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
+        <div class="mega-menu" id="mega-menu-arsenal">
+          <div>
+            <div class="mega-col-title">Recon &amp; Discovery</div>
+            <div class="mega-list">
+              <a class="mega-item" href="#dossier-Hellhound-Spider" onclick="openDossier('Hellhound-Spider');closeAllNavMenus();">
+                <span class="mega-item-name">Hellhound Spider</span>
+                <span class="mega-item-desc">Headless Chromium SPA DOM rehydration &amp; concurrent crawler</span>
+              </a>
+              <a class="mega-item" href="#dossier-JARVIS" onclick="openDossier('JARVIS');closeAllNavMenus();">
+                <span class="mega-item-name">JARVIS</span>
+                <span class="mega-item-desc">Autonomous OSINT infrastructure &amp; DNS reconnaissance engine</span>
+              </a>
+              <a class="mega-item" href="#dossier-Spectre" onclick="openDossier('Spectre');closeAllNavMenus();">
+                <span class="mega-item-name">Spectre</span>
+                <span class="mega-item-desc">Covert DNS tunneling detection &amp; threat channel analyzer</span>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <div class="mega-col-title">Protocol Fuzzers &amp; Apps</div>
+            <div class="mega-list">
+              <a class="mega-item" href="#dossier-X5Sentry" onclick="openDossier('X5Sentry');closeAllNavMenus();">
+                <span class="mega-item-name">X5Sentry</span>
+                <span class="mega-item-desc">AI-driven XSS filter classification &amp; headless proof</span>
+              </a>
+              <a class="mega-item" href="#dossier-Agent389" onclick="openDossier('Agent389');closeAllNavMenus();">
+                <span class="mega-item-name">Agent389</span>
+                <span class="mega-item-desc">Active Directory LDAP search injection &amp; filter tampering</span>
+              </a>
+              <a class="mega-item" href="#dossier-cmdmap" onclick="openDossier('cmdmap');closeAllNavMenus();">
+                <span class="mega-item-name">CMDMap</span>
+                <span class="mega-item-desc">OS command injection boundary evasion &amp; AST validation</span>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <div class="mega-col-title">Private R&amp;D &amp; Suites</div>
+            <div class="mega-list">
+              <a class="mega-item" href="#dossier-bounty-hunter" onclick="openDossier('bounty-hunter');closeAllNavMenus();">
+                <span class="mega-item-name">Bounty Hunter</span>
+                <span class="mega-item-desc">Autonomous multi-turn agent for verified exploit triage</span>
+              </a>
+              <a class="mega-item" href="projects.html?cat=Private" onclick="closeAllNavMenus();">
+                <span class="mega-item-name">Roxz &amp; Roxzy</span>
+                <span class="mega-item-desc">Geospatial OSINT desktop platform &amp; offline voice assistant</span>
+              </a>
+              <a class="mega-item" href="projects.html?cat=Private" onclick="closeAllNavMenus();">
+                <span class="mega-item-name">Oryn, Ghost &amp; Sentinal</span>
+                <span class="mega-item-desc">Private autonomous engineering, ASM &amp; cloud SSRF modules</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="mega-proof-card">
+            <div>
+              <div class="mega-proof-tag">3D ARSENAL GLOBE</div>
+              <div class="mega-proof-title">Interactive Tool Showcase</div>
+              <p class="mega-proof-desc">Spin the full-screen 3D logo globe to browse every public project and launch interactive technical dossiers.</p>
+            </div>
+            <a class="mega-proof-btn" href="projects.html" onclick="closeAllNavMenus();">
+              <span>Open Projects Globe</span> &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Pipeline Dropdown -->
+      <div class="nav-dropdown-wrap" data-menu="mega-menu-pipeline">
+        <a class="nav-dropdown-btn" href="index.html#pipeline" role="button" aria-expanded="false">
+          <span>Pipeline</span>
+          <svg class="nav-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
+        <div class="nav-sub-panel" id="mega-menu-pipeline">
+          <div>
+            <div class="mega-col-title">Attack Chain Automation</div>
+            <div class="mega-list">
+              <a class="mega-item" href="index.html#pipeline" onclick="closeAllNavMenus();">
+                <span class="mega-item-name">Target Ingestion &amp; Mapping</span>
+                <span class="mega-item-desc">Transitioning from passive intelligence to perimeter discovery</span>
+              </a>
+              <a class="mega-item" href="index.html#pipeline" onclick="closeAllNavMenus();">
+                <span class="mega-item-name">Dynamic Client-Side Parsing</span>
+                <span class="mega-item-desc">Capturing route state, WebSockets &amp; GraphQL parameters</span>
+              </a>
+              <a class="mega-item" href="index.html#pipeline" onclick="closeAllNavMenus();">
+                <span class="mega-item-name">Protocol Boundary Testing</span>
+                <span class="mega-item-desc">Cloud SSRF harvesting &amp; Active Directory filter probing</span>
+              </a>
+            </div>
+          </div>
+          <div>
+            <div class="mega-col-title">Execution Architecture</div>
+            <div class="mega-list">
+              <a class="mega-item" href="about.html#doctrine" onclick="closeAllNavMenus();">
+                <span class="mega-item-name">Standard I/O Stdin/Stdout</span>
+                <span class="mega-item-desc">Native streaming into httpx, nuclei, ffuf, and custom scripts</span>
+              </a>
+              <a class="mega-item" href="about.html#why" onclick="closeAllNavMenus();">
+                <span class="mega-item-name">Headless Browser Pools</span>
+                <span class="mega-item-desc">Playwright worker pools with proxy rotation and rate pacing</span>
+              </a>
+              <a class="mega-item" href="about.html#why" onclick="closeAllNavMenus();">
+                <span class="mega-item-name">Zero Triage Burnout</span>
+                <span class="mega-item-desc">Verified exploit execution proofs instead of speculative alerts</span>
+              </a>
+            </div>
+          </div>
+          <div class="mega-proof-card">
+            <div>
+              <div class="mega-proof-tag">RECON AUTOMATION</div>
+              <div class="mega-proof-title">End-to-End Attack Flows</div>
+              <p class="mega-proof-desc">Inspect how each Hellhound tool chains together from recon to deterministic verification.</p>
+            </div>
+            <a class="mega-proof-btn" href="index.html#pipeline" onclick="closeAllNavMenus();">
+              <span>View Pipeline Dial</span> &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. About & Leadership Dropdown -->
+      <div class="nav-dropdown-wrap" data-menu="mega-menu-about">
+        <a class="nav-dropdown-btn current" href="about.html" role="button" aria-expanded="false">
+          <span>About</span>
+          <svg class="nav-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
+        <div class="nav-sub-panel" id="mega-menu-about">
+          <div>
+            <div class="mega-col-title">Organization &amp; Team</div>
+            <div class="mega-list">
+              <a class="mega-item" href="about.html#about" onclick="closeAllNavMenus();">
+                <span class="mega-item-name">About Project Hellhound</span>
+                <span class="mega-item-desc">Our mission, offensive domains &amp; open-source research model</span>
+              </a>
+              <a class="mega-item" href="about.html#team" onclick="closeAllNavMenus();">
+                <span class="mega-item-name">Leadership &amp; Founders</span>
+                <span class="mega-item-desc">Sree Danush S, Rithish Abinav AC &amp; Harikrishnan S</span>
+              </a>
+              <a class="mega-item" href="about.html#triops" onclick="closeAllNavMenus();">
+                <span class="mega-item-name">TriOps Security Alliance</span>
+                <span class="mega-item-desc">Bridging open-source R&amp;D with enterprise security defense</span>
+              </a>
+            </div>
+          </div>
+          <div>
+            <div class="mega-col-title">Doctrine &amp; Principles</div>
+            <div class="mega-list">
+              <a class="mega-item" href="about.html#doctrine" onclick="closeAllNavMenus();">
+                <span class="mega-item-name">Why Project Hellhound</span>
+                <span class="mega-item-desc">Stack comparison vs legacy monolithic security scanners</span>
+              </a>
+              <a class="mega-item" href="about.html#why" onclick="closeAllNavMenus();">
+                <span class="mega-item-name">How We Work</span>
+                <span class="mega-item-desc">Code over theory, sandbox proof &amp; zero telemetry lock-in</span>
+              </a>
+              <a class="mega-item" href="index.html#contact" onclick="closeAllNavMenus();">
+                <span class="mega-item-name">Connect &amp; Community</span>
+                <span class="mega-item-desc">Discord research guild &amp; direct collaboration email</span>
+              </a>
+            </div>
+          </div>
+          <div class="mega-proof-card">
+            <div>
+              <div class="mega-proof-tag">RESEARCHERS &amp; DOCTRINE</div>
+              <div class="mega-proof-title">Built by Practitioners</div>
+              <p class="mega-proof-desc">Meet the founders, inspect our engineering doctrine, and explore the TriOps Security ecosystem.</p>
+            </div>
+            <a class="mega-proof-btn" href="about.html#team" onclick="closeAllNavMenus();">
+              <span>Meet Leadership</span> &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <a class="nav-dropdown-btn" href="index.html#contact" style="text-decoration:none">
+        <span>Contact</span>
+      </a>
+    </nav>
+
+    <div class="nav-hud-group">
+      <button class="nav-hud-btn" onclick="openCmdPalette()" title="Search Arsenal & Commands (Ctrl+K)" type="button" aria-label="Search">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span class="cmd-label">Search</span>
+        <span class="cmd-kbd">Ctrl K</span>
+      </button>
+      <a class="nav-hud-btn" href="https://github.com/projecthellhound" target="_blank" rel="noopener" title="GitHub Organization" aria-label="GitHub">
+        <span>GitHub</span>
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+      </a>
+    </div>
+
+    <div class="mobile-header-actions">
+      <button class="mobile-icon-btn" onclick="openCmdPalette()" title="Search" type="button" aria-label="Search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="mobile-icon-btn" id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" onclick="toggleMobileNav()">
+        <svg id="mobile-menu-icon-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        <svg id="mobile-menu-icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="display:none"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
+    <div class="mobile-nav-group">
+      <button class="mobile-nav-group-btn" type="button" onclick="toggleMobileNavGroup(this)" aria-expanded="true">
+        <span>Projects &amp; Arsenal</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="mobile-nav-group-list open">
+        <a class="mobile-nav-link" href="projects.html" onclick="closeMobileNav();">
+          <span class="mobile-nav-link-title">3D Projects Globe</span>
+          <span class="mobile-nav-link-desc">Interactive 3D showcase of all public tools</span>
+        </a>
+        <a class="mobile-nav-link" href="projects.html?cat=Private" onclick="closeMobileNav();">
+          <span class="mobile-nav-link-title">Private R&amp;D Systems</span>
+          <span class="mobile-nav-link-desc">Oryn, Ghost, Roxz (+ Roxzy), and Sentinal</span>
+        </a>
+        <a class="mobile-nav-link" href="index.html#pipeline" onclick="closeMobileNav();">
+          <span class="mobile-nav-link-title">Attack Lifecycle Dial</span>
+          <span class="mobile-nav-link-desc">Orchestrated recon to exploit topology</span>
+        </a>
+      </div>
+    </div>
+    <div class="mobile-nav-group">
+      <button class="mobile-nav-group-btn" type="button" onclick="toggleMobileNavGroup(this)" aria-expanded="false">
+        <span>About &amp; Leadership</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="mobile-nav-group-list">
+        <a class="mobile-nav-link" href="about.html" onclick="closeMobileNav();">
+          <span class="mobile-nav-link-title">About Project Hellhound</span>
+          <span class="mobile-nav-link-desc">Origin, mission &amp; engineering domains</span>
+        </a>
+        <a class="mobile-nav-link" href="about.html#team" onclick="closeMobileNav();">
+          <span class="mobile-nav-link-title">Leadership</span>
+          <span class="mobile-nav-link-desc">Sree Danush S, Rithish Abinav AC &amp; Harikrishnan S</span>
+        </a>
+        <a class="mobile-nav-link" href="about.html#doctrine" onclick="closeMobileNav();">
+          <span class="mobile-nav-link-title">Why Project Hellhound</span>
+          <span class="mobile-nav-link-desc">Architecture matrix vs legacy scanners</span>
+        </a>
+        <a class="mobile-nav-link" href="about.html#triops" onclick="closeMobileNav();">
+          <span class="mobile-nav-link-title">TriOps Security Alliance</span>
+          <span class="mobile-nav-link-desc">Enterprise defense &amp; strategic partner</span>
+        </a>
+      </div>
+    </div>
+    <div class="mobile-nav-actions">
+      <button class="mobile-drawer-btn" type="button" onclick="closeMobileNav();openCmdPalette()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>Search</span>
+      </button>
+      <a class="mobile-drawer-btn primary" href="index.html#contact" onclick="closeMobileNav();">
+        <span>Contact</span>
+      </a>
+    </div>
+  </div>
+</header>
+<main>
+<!-- About Section -->
+<section id="about" class="about subpage-first">
+  <div class="wrap">
+    <h1 class="reveal">About Us</h1>
+    <p class="reveal">Hellhound started as an independent GitHub organization for building the tools its founder wanted while doing security research. It has grown into a home for multiple specialized tools solving offensive security, reconnaissance, and engineering challenges.</p>
+    <p class="reveal">Security is where we started, not where we stop. If we think it should exist, we build it, and we publish it openly.</p>
+    <div class="motto reveal">We build what we think.</div>
+    <div class="kinds">
+      <div class="kind reveal"><h3>Offensive security</h3><p>Autonomous crawlers, scanners, and exploitation tools for bug bounty, pentesting, OSINT, and attack surface defense.</p></div>
+      <div class="kind reveal"><h3>Exploit automation</h3><p>Persistent, grounded execution engines that plan, verify vulnerability impact, run tests, and accelerate research.</p></div>
+      <div class="kind reveal"><h3>Everyday apps</h3><p>Tools for everyday focus and personal consistency, engineered for operational discipline.</p></div>
+      <div class="kind reveal"><h3>Training labs</h3><p>Intentionally vulnerable environments and cyber ranges for practicing security testing safely.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Leadership Section (Combined on About page; hanging straight from horizontal rail over #bg) -->
+<section id="team" class="founder">
+  <div class="wrap">
+    <h2 class="reveal">Leadership</h2>
+    <p class="reveal leadership-sub">Founders and core security researchers driving autonomous offensive engineering, intelligence automation, and open-source tool development at Project Hellhound. <span style="opacity:.65">(Drag, pull, or click any pass to flip)</span></p>
+
+    <div class="leadership-rail-wrap reveal">
+      <div class="leadership-rail" aria-hidden="true"></div>
+      <div class="leadership-grid">
+        <!-- Sree Danush S -->
+        <div class="leader-lanyard-slot">
+          <div class="leader-lanyard-anchor-pip" aria-hidden="true"></div>
+          <div class="leader-lanyard-viewport" id="lanyard-sree"></div>
+          <div class="leader-lanyard-info">
+            <div class="leader-lanyard-top">
+              <h3 class="leader-lanyard-name">Sree Danush S</h3>
+              <a class="leader-lanyard-handle" href="https://l4zz3rj0d.github.io/" target="_blank" rel="noopener">@l4zz3rj0d</a>
+            </div>
+            <div class="leader-lanyard-title">Founder, Project Hellhound · Co-Founder, TriOps Security</div>
+            <p class="leader-lanyard-bio">Security researcher and offensive tool builder specializing in autonomous reconnaissance agents, bug bounty automation, and AI/LLM security research.</p>
+            <div class="leader-lanyard-footer">
+              <a class="leader-profile-link" href="https://l4zz3rj0d.github.io/" target="_blank" rel="noopener">Portfolio &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rithish Abinav AC -->
+        <div class="leader-lanyard-slot">
+          <div class="leader-lanyard-anchor-pip" aria-hidden="true"></div>
+          <div class="leader-lanyard-viewport" id="lanyard-abinav"></div>
+          <div class="leader-lanyard-info">
+            <div class="leader-lanyard-top">
+              <h3 class="leader-lanyard-name">Rithish Abinav AC</h3>
+              <a class="leader-lanyard-handle" href="https://abinav3ac.github.io/" target="_blank" rel="noopener">@Abinav3ac</a>
+            </div>
+            <div class="leader-lanyard-title">Co-Founder, Project Hellhound</div>
+            <p class="leader-lanyard-bio">Vulnerability researcher and offensive tool developer specializing in cloud SSRF exploitation, LDAP directory auditing, and enterprise cyber ranges.</p>
+            <div class="leader-lanyard-footer">
+              <a class="leader-profile-link" href="https://abinav3ac.github.io/" target="_blank" rel="noopener">Portfolio &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Harikrishnan S -->
+        <div class="leader-lanyard-slot">
+          <div class="leader-lanyard-anchor-pip" aria-hidden="true"></div>
+          <div class="leader-lanyard-viewport" id="lanyard-hari"></div>
+          <div class="leader-lanyard-info">
+            <div class="leader-lanyard-top">
+              <h3 class="leader-lanyard-name">Harikrishnan S</h3>
+              <a class="leader-lanyard-handle" href="https://github.com/L33TxGH05T" target="_blank" rel="noopener">@L33TxGH05T</a>
+            </div>
+            <div class="leader-lanyard-title">Co-Founder, Project Hellhound</div>
+            <p class="leader-lanyard-bio">Security researcher focusing on autonomous XSS filter classification, headless browser exploit verification, and offensive script engineering.</p>
+            <div class="leader-lanyard-footer">
+              <a class="leader-profile-link" href="https://github.com/L33TxGH05T" target="_blank" rel="noopener">GitHub &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Architectural Doctrine / Comparison Matrix -->
+<section id="doctrine" class="doctrine-section">
+  <div class="wrap">
+    <h2 class="reveal">Why Project Hellhound?</h2>
+    <p class="reveal" style="color:var(--muted);max-width:44rem;">
+      Offensive security cannot be solved with slow, closed monoliths. See how Project Hellhound stacks up against legacy enterprise scanners.
+    </p>
+
+    <div class="doctrine-table-wrap reveal">
+      <table class="doctrine-table">
+        <thead>
+          <tr>
+            <th>Architecture Dimension</th>
+            <th class="col-hellhound">Project Hellhound Offensive Stack</th>
+            <th class="col-legacy">Legacy Monolithic Scanners</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="doctrine-dim">Execution Architecture</td>
+            <td class="cell-hellhound">
+              <span class="check-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><strong>Composable Unix Philosophy.</strong> Headless, ultra-fast micro-utilities piped via standard I/O (stdin/stdout) into existing reconnaissance workflows (httpx, ffuf, nuclei).
+            </td>
+            <td class="cell-legacy">
+              <span class="cross-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span> Rigid monolithic scan engines with heavy resource footprints, closed ecosystems, and poor pipeline scriptability.
+            </td>
+          </tr>
+          <tr>
+            <td class="doctrine-dim">Modern Web &amp; SPA Crawling</td>
+            <td class="cell-hellhound">
+              <span class="check-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><strong>Dual-Engine Recon (Hellhound Spider).</strong> Synchronous headless Chromium DOM rehydration paired with concurrent async HTTP crawling — capturing client-side routing, hidden parameters, and dynamic JS states.
+            </td>
+            <td class="cell-legacy">
+              <span class="cross-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span> Static HTML regex scrapers and shallow link spiders that fail completely against modern React, Vue, Next.js, and Single-Page Applications.
+            </td>
+          </tr>
+          <tr>
+            <td class="doctrine-dim">Exploit Triage &amp; Verification</td>
+            <td class="cell-hellhound">
+              <span class="check-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><strong>Autonomous Engine Validation (Bounty Hunter).</strong> Multi-step autonomous security engines that construct, execute, and verify proof-of-concept exploits in sandbox isolation before reporting.
+            </td>
+            <td class="cell-legacy">
+              <span class="cross-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span> Static heuristic rules producing hundreds of unvalidated alerts, causing severe triage fatigue and unverified noise.
+            </td>
+          </tr>
+          <tr>
+            <td class="doctrine-dim">Specialized Protocol Fuzzers</td>
+            <td class="cell-hellhound">
+              <span class="check-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><strong>Targeted Attack Engines.</strong> Dedicated tools purpose-built for high-impact classes: Sentinal (Cloud IMDSv1/v2 SSRF), Agent389 (AD LDAP injection), CMDMap (WAF command bypasses).
+            </td>
+            <td class="cell-legacy">
+              <span class="cross-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span> Generic web scanners treating cloud metadata and directory protocols as secondary afterthoughts with shallow signatures.
+            </td>
+          </tr>
+          <tr>
+            <td class="doctrine-dim">Extensibility &amp; Freedom</td>
+            <td class="cell-hellhound">
+              <span class="check-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><strong>100% Free, Open Source &amp; Hacker-First.</strong> Open codebase, customizable rulesets, community audited, zero telemetry lock-in, maintained by Project Hellhound researchers.
+            </td>
+            <td class="cell-legacy">
+              <span class="cross-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span> Prohibitive per-target or per-seat enterprise licensing, closed proprietary source, and slow vendor patch cycles.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Principles Section (How We Work Collapsible Panels) -->
+<section id="why" class="principles">
+  <div class="wrap">
+    <h2 class="reveal">How We Work</h2>
+    <div class="accordion-group reveal">
+      <div class="accordion-panel" id="panel-build">
+        <button class="accordion-header" type="button" aria-expanded="false" onclick="toggleAccordion('panel-build')">
+          <div class="accordion-title-wrap">
+            <span class="accordion-tag">DOCTRINE 01</span>
+            <span class="accordion-title">Build First, Prove in Public</span>
+          </div>
+          <span class="accordion-chevron">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-inner">
+            <p>An offensive theory only matters when translated into an automated, working tool. We prototype rapidly, validate findings against hardened infrastructures, and iterate openly on GitHub with continuous community peer feedback.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-panel" id="panel-test">
+        <button class="accordion-header" type="button" aria-expanded="false" onclick="toggleAccordion('panel-test')">
+          <div class="accordion-title-wrap">
+            <span class="accordion-tag">DOCTRINE 02</span>
+            <span class="accordion-title">Real-Target Verification &amp; Sandbox Safety</span>
+          </div>
+          <span class="accordion-chevron">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-inner">
+            <p>Security tools that work only in sterile unit tests fail in real engagements. Hellhound tools are battle-tested against modern edge proxies, rate-limiting WAFs, and multi-tier enterprise environments (such as our HellCorp range), with strict guardrails preventing scope drift.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-panel" id="panel-open">
+        <button class="accordion-header" type="button" aria-expanded="false" onclick="toggleAccordion('panel-open')">
+          <div class="accordion-title-wrap">
+            <span class="accordion-tag">DOCTRINE 03</span>
+            <span class="accordion-title">Open Core by Default</span>
+          </div>
+          <span class="accordion-chevron">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-inner">
+            <p>Proprietary security scanners hide false positives behind black-box marketing. We believe offensive tools must be open-source and transparent: public code gets reviewed, hardened, and improved faster than closed legacy software.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TriOps Section -->
+<!-- Hellhound & TriOps Ecosystem Section (ProjectDiscovery Reference: media_1794994641831.png) -->
+<section id="triops" class="ecosystem-section">
+  <div class="wrap">
+    <h2 class="reveal">Project Hellhound &amp; TriOps Security</h2>
+    <p class="reveal" style="color:var(--muted);max-width:44rem;margin-bottom:2rem;">
+      Bridging independent offensive security research with enterprise attack surface engineering through our shared founding leadership.
+    </p>
+
+    <!-- ProjectDiscovery-style Ecosystem Table Grid -->
+    <div class="pd-ecosystem-grid reveal">
+      <!-- Row 1: Built by Researchers at Project Hellhound -->
+      <div class="pd-grid-row">
+        <div class="pd-row-label">
+          <span class="pd-label-tag">RESEARCH ENGINE</span>
+          <span class="pd-label-title">BUILT BY RESEARCHERS AT PROJECT HELLHOUND</span>
+        </div>
+        <div class="pd-row-cells">
+          <a class="pd-cell" href="#dossier-Hellhound-Spider" onclick="openDossier('Hellhound-Spider')">
+            <span class="pd-cell-name">Hellhound Spider</span>
+            <span class="pd-cell-desc">Dual-engine headless SPA crawler &amp; route discovery</span>
+          </a>
+          <a class="pd-cell" href="#dossier-bounty-hunter" onclick="openDossier('bounty-hunter')">
+            <span class="pd-cell-name">Bounty Hunter</span>
+            <span class="pd-cell-desc">Autonomous exploit triage agent with PoC verification</span>
+          </a>
+          <a class="pd-cell" href="#dossier-cmdmap" onclick="openDossier('cmdmap')">
+            <span class="pd-cell-name">CMDMap</span>
+            <span class="pd-cell-desc">OS command injection boundary &amp; tamper bypass</span>
+          </a>
+          <a class="pd-cell pd-cell-more" href="#projects">
+            <span class="pd-cell-name">10+ Offensive Modules</span>
+            <span class="pd-cell-arrow">&rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Row 2: Strategic Partner: TriOps Security -->
+      <div class="pd-grid-row">
+        <div class="pd-row-label">
+          <span class="pd-label-tag">STRATEGIC PARTNER</span>
+          <span class="pd-label-title">ENTERPRISE WING AT TRIOPS SECURITY</span>
+        </div>
+        <div class="pd-row-cells">
+          <a class="pd-cell" href="https://triopsecurity.com/" target="_blank" rel="noopener" style="text-decoration:none">
+            <span class="pd-cell-badge">CO-FOUNDED</span>
+            <span class="pd-cell-name">TriOps Security</span>
+            <span class="pd-cell-desc">Enterprise offensive cyber &amp; intelligence operations</span>
+          </a>
+          <div class="pd-cell">
+            <span class="pd-cell-badge">ASM PLATFORM</span>
+            <span class="pd-cell-name">Ghost ASM</span>
+            <span class="pd-cell-desc">Continuous perimeter &amp; shadow IT asset mapping</span>
+          </div>
+          <div class="pd-cell">
+            <span class="pd-cell-badge">PROVING GROUND</span>
+            <span class="pd-cell-name">HellCorp Range</span>
+            <span class="pd-cell-desc">Enterprise vulnerable multi-tier simulation lab</span>
+          </div>
+          <a class="pd-cell pd-cell-cta" href="https://triopsecurity.com/" target="_blank" rel="noopener">
+            <span class="pd-cell-name">TriOps Portal</span>
+            <span class="pd-cell-arrow">&rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Row 3: Doctrine & Community Impact -->
+      <div class="pd-grid-row">
+        <div class="pd-row-label">
+          <span class="pd-label-tag">RESEARCH IMPACT</span>
+          <span class="pd-label-title">DOCTRINE &amp; OFFENSIVE STANDARDS</span>
+        </div>
+        <div class="pd-row-cells">
+          <div class="pd-cell">
+            <span class="pd-cell-stat">100%</span>
+            <span class="pd-cell-name">Reproducible PoCs</span>
+            <span class="pd-cell-desc">Ephemeral container sandbox execution</span>
+          </div>
+          <div class="pd-cell">
+            <span class="pd-cell-stat">3,400+</span>
+            <span class="pd-cell-name">Ingested Vectors</span>
+            <span class="pd-cell-desc">Disclosed bug bounty intelligence base</span>
+          </div>
+          <div class="pd-cell">
+            <span class="pd-cell-stat">0</span>
+            <span class="pd-cell-name">False Positives</span>
+            <span class="pd-cell-desc">Deterministic exploit validation pipeline</span>
+          </div>
+          <div class="pd-cell">
+            <span class="pd-cell-stat">OPEN</span>
+            <span class="pd-cell-name">Community Core</span>
+            <span class="pd-cell-desc">Peer-reviewed open source cyber tools</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</section>
+
+</main>
+
+<!-- Interactive Project Dossier Modal -->
+<div id="dossier-overlay" class="dossier-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="dossier-modal" id="dossier-modal-content">
+    <!-- Populated by JavaScript -->
+  </div>
+</div>
+
+<!-- Interactive Command Palette (Cmd+K) Modal -->
+<div id="cmd-palette-overlay" class="cmd-palette-overlay" role="dialog" aria-modal="true" aria-hidden="true" onclick="handleCmdOverlayClick(event)">
+  <div class="cmd-palette-box" onclick="event.stopPropagation()">
+    <div class="cmd-palette-search-row">
+      <span class="cmd-search-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></span>
+      <input type="text" id="cmd-input" class="cmd-palette-input" placeholder="Search tools, pipeline phases, actions (e.g., spider, triage, sfx)..." autocomplete="off" spellcheck="false" oninput="filterCmdPalette()" onkeydown="handleCmdKeyDown(event)">
+      <span class="cmd-esc-tag">ESC</span>
+    </div>
+    <div class="cmd-palette-results" id="cmd-results">
+      <!-- Populated dynamically -->
+    </div>
+    <div class="cmd-palette-footer">
+      <div class="cmd-footer-hints">
+        <div class="cmd-footer-hint"><span>↑</span> <span>↓</span> Navigate</div>
+        <div class="cmd-footer-hint"><span>↵</span> Select</div>
+        <div class="cmd-footer-hint"><span>ESC</span> Close</div>
+      </div>
+      <div>Project Hellhound Command HUD</div>
+    </div>
+  </div>
+</div>
+
+<footer class="pd-footer">
+  <div class="wrap pd-footer-wrap">
+    <div class="pd-footer-cols">
+      <div class="pd-footer-col">
+        <h4 class="pd-footer-heading">Solutions</h4>
+        <ul class="pd-footer-links">
+          <li><a href="index.html#pipeline">Autonomous Exploit Chaining</a></li>
+          <li><a href="index.html#pipeline">Dynamic SPA Reconnaissance</a></li>
+          <li><a href="index.html#pipeline">Cloud Metadata &amp; SSRF Fuzzing</a></li>
+          <li><a href="index.html#pipeline">WAF Tamper Boundary Bypass</a></li>
+          <li><a href="index.html#pipeline">Active Directory &amp; LDAP Injection</a></li>
+        </ul>
+      </div>
+
+      <div class="pd-footer-col">
+        <h4 class="pd-footer-heading">Open Source Arsenal</h4>
+        <ul class="pd-footer-links">
+          <li><a href="#dossier-Hellhound-Spider" onclick="openDossier('Hellhound-Spider')">Hellhound Spider</a></li>
+          <li><a href="#dossier-bounty-hunter" onclick="openDossier('bounty-hunter')">Bounty Hunter</a></li>
+          <li><a href="#dossier-cmdmap" onclick="openDossier('cmdmap')">CMDMap</a></li>
+          <li><a href="#dossier-X5Sentry" onclick="openDossier('X5Sentry')">X5Sentry</a></li>
+          <li><a href="#dossier-Agent389" onclick="openDossier('Agent389')">Agent389</a></li>
+          <li><a href="#dossier-JARVIS" onclick="openDossier('JARVIS')">JARVIS</a></li>
+          <li><a href="projects.html">All Projects Globe &rarr;</a></li>
+        </ul>
+      </div>
+
+      <div class="pd-footer-col">
+        <h4 class="pd-footer-heading">Doctrine &amp; Specs</h4>
+        <ul class="pd-footer-links">
+          <li><a href="about.html#doctrine">Why Project Hellhound</a></li>
+          <li><a href="index.html#pipeline">Attack Topology Pipeline</a></li>
+          <li><a href="about.html#why">How We Work Principles</a></li>
+          <li><a href="https://github.com/projecthellhound" target="_blank" rel="noopener">Security Disclosures</a></li>
+        </ul>
+      </div>
+
+      <div class="pd-footer-col">
+        <h4 class="pd-footer-heading">Enterprise &amp; Labs</h4>
+        <ul class="pd-footer-links">
+          <li><a href="https://triopsecurity.com/" target="_blank" rel="noopener">TriOps Security</a></li>
+          <li><a href="projects.html?cat=Private">Ghost ASM Platform</a></li>
+          <li><a href="projects.html?cat=Private">Roxz &amp; Roxzy</a></li>
+          <li><a href="projects.html?cat=Private">Sentinal &amp; Oryn</a></li>
+        </ul>
+      </div>
+
+      <div class="pd-footer-col">
+        <h4 class="pd-footer-heading">Organization</h4>
+        <ul class="pd-footer-links">
+          <li><a href="about.html">About &amp; Leadership</a></li>
+          <li><a href="https://github.com/projecthellhound" target="_blank" rel="noopener">GitHub Organization</a></li>
+          <li><a href="https://discord.gg/DUBDAeJVk" target="_blank" rel="noopener">Discord Community</a></li>
+          <li><a href="mailto:projectxhellhound@gmail.com">Contact Research Team</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pd-footer-bottom">
+      <div class="pd-bottom-left">
+        <div class="pd-copyright">
+          &copy; <span id="yr"></span> Project Hellhound. Autonomous offensive security research organization.
+        </div>
+        <div class="pd-enterprise-sub">
+          Enterprise strategic partner: <a href="https://triopsecurity.com/" target="_blank" rel="noopener">TriOps Security</a>
+        </div>
+        <div class="pd-social-row">
+          <a class="pd-social-link" href="https://github.com/projecthellhound" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+          <a class="pd-social-link" href="https://discord.gg/DUBDAeJVk" target="_blank" rel="noopener" aria-label="Discord">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.893.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+          </a>
+          <a class="pd-social-link" href="https://triopsecurity.com/" target="_blank" rel="noopener" aria-label="TriOps Security Website" title="TriOps Security Website">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="pd-watermark-wrap" title="Project Hellhound">
+        <div class="logo-glitch-wrap">
+          <img src="assets/logo.png" alt="Project Hellhound emblem" class="logo-glitch-base" loading="lazy">
+          <img src="assets/logo.png" alt="" class="logo-glitch-copy glitch-red" aria-hidden="true" loading="lazy">
+          <img src="assets/logo.png" alt="" class="logo-glitch-copy glitch-cyan" aria-hidden="true" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="assets/anime.umd.min.js"></script>
+<script src="assets/site.js"></script>
+<script type="module">
+import { createLanyard } from './assets/lanyard.js';
+
+(function initLeadershipLanyards() {
+  const leaders = [
+    {
+      elId: 'lanyard-sree',
+      photo: 'assets/founder.jpg',
+      metal: 'silver',
+      finish: 'glossy'
+    },
+    {
+      elId: 'lanyard-abinav',
+      photo: 'assets/abinav.png',
+      metal: 'gold',
+      finish: 'glossy'
+    },
+    {
+      elId: 'lanyard-hari',
+      photo: 'assets/ghost.png',
+      metal: 'graphite',
+      finish: 'glossy'
+    }
+  ];
+
+  leaders.forEach((leader, idx) => {
+    const host = document.getElementById(leader.elId);
+    if (!host) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'lanyard';
+    const hint = host.querySelector('.lanyard-hint');
+    host.insertBefore(wrap, hint || null);
+    createLanyard(wrap, {
+      frontImage: leader.photo,
+      backImage: 'assets/logo.png',
+      imageFit: 'cover',
+      backImageFit: 'contain',
+      cardColor: '#111318',
+      backColor: '#0e1015',
+      orientation: 'portrait',
+      finish: leader.finish,
+      cornerRadius: 0.3,
+      size: 0.62,
+      anchor: 'center',
+      strapLength: 0.45,
+      strapColor: '#111111',
+      strapWidth: 0.65,
+      metal: leader.metal,
+      gravity: 1,
+      damping: 0.5,
+      elasticity: 0.5,
+      breeze: 0.45 + idx * 0.08,
+      interactive: true,
+      intro: true
+    });
+  });
+})();
+</script>
+</body>
+</html>
