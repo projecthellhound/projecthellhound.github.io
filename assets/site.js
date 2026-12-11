@@ -342,6 +342,26 @@ const projects = [
     overview: "Sentinel is under active private development. It systematically probes parameters, headers, and API endpoints for internal network routing — specializing in cloud metadata service enumeration (AWS IMDSv1/v2, GCP, Azure, Kubernetes etcd), protocol smuggling (gopher/dict), and DNS rebinding attacks.",
     why: "Cloud SSRF flaws frequently unlock high-privilege IAM credentials and internal clusters when tested past naive perimeter IP filters.",
     caps: ["AWS IMDSv1/v2 Token Extraction", "GCP & Azure Metadata Probing", "Gopher/Dict Protocol Smuggling", "DNS Rebinding Engine", "Private R&D"]
+  },
+  {
+    repo: "Reaper",
+    name: "Reaper",
+    glyph: "RP",
+    logo: "assets/tools/reaper.png",
+    fit: "contain",
+    isPrivate: true,
+    cat: "Private & In Dev",
+    creator: "l4zz3rj0d",
+    status: "Private / VAPT R&D",
+    tagline: "Structured VAPT automation platform built on top of Bounty Hunter (Beast) for enterprise engagements — not bug bounty hunting.",
+    stats: [
+      { label: "Foundation", val: "Bounty Hunter (Beast)" },
+      { label: "Focus", val: "Scoped VAPT Audits" },
+      { label: "Availability", val: "Private Repository" }
+    ],
+    overview: "Reaper is a private offensive security platform engineered on top of the Bounty Hunter (Beast) autonomous execution engine, purposefully adapted for formal Vulnerability Assessment and Penetration Testing (VAPT) rather than bug bounty hunting.\n\nInstead of optimizing solely for standalone bounty findings across public programs, Reaper conducts methodical, full-scope testing across enterprise applications, internal services, and authenticated role boundaries — producing structured audit verification and remediation-ready evidence.",
+    why: "Bounty Hunter (Beast) optimizes for high-severity standalone bug bounty findings, while enterprise VAPT demands complete asset coverage, role-matrix validation, and auditable assessment reporting.",
+    caps: ["Built on Bounty Hunter (Beast)", "Full-Scope VAPT Automation", "Authenticated Role Coverage", "Structured VAPT Evidence", "Private R&D"]
   }
 ];
 
@@ -825,7 +845,7 @@ function openDossier(repo, triggerEl = null) {
     triggerEl = window.event.currentTarget;
   }
   if (!triggerEl) {
-    triggerEl = document.querySelector(".infinite-slider-item:hover, .xbow-tool-pill:hover, .infinite-menu__action") || null;
+    triggerEl = document.querySelector(".xbow-tool-pill:hover, .infinite-menu__action") || null;
   }
   lastMorphTrigger = triggerEl;
   currentDossierRepo = repo;
@@ -884,8 +904,8 @@ function openDossier(repo, triggerEl = null) {
   const deployOrPrivateHtml = p.isPrivate ? `
     <div class="dossier-install-section">
       <span class="dossier-terminal-label">Access &amp; Release Status</span>
-      <div class="dossier-terminal" style="justify-content:space-between;">
-        <code>Private / In Development — Repository &amp; binaries are restricted during active R&amp;D</code>
+      <div class="dossier-terminal">
+        <code style="white-space:normal;line-height:1.5;overflow-x:visible;color:#cfd4de;">Private / In Development — Repository &amp; binaries are restricted during active R&amp;D</code>
       </div>
     </div>
   ` : `
@@ -925,39 +945,48 @@ function openDossier(repo, triggerEl = null) {
     </div>
   ` : "";
 
+  dossierModalContent.className = "dossier-modal dossier-modal--wide";
   dossierModalContent.innerHTML = `
     <button class="morph-close-btn" type="button" onclick="closeDossier()" aria-label="Close dialog">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
     </button>
 
     <div class="morph-dialog-scroll">
-      <div class="morph-dialog-media">
-        ${p.logo
-          ? `<img class="morph-hero-img" src="${p.logo}" alt="${p.name}">`
-          : `<div class="dossier-glyph">${p.glyph || p.name.slice(0, 2).toUpperCase()}</div>`}
-      </div>
-
-      <div class="morph-dialog-head">
-        <span class="morph-dialog-tag">${p.cat.toUpperCase()} DOSSIER</span>
-        <div class="dossier-title-row">
-          <h3 class="dossier-title">${p.name}</h3>
-          ${p.status ? `<span class="status live"><span>${p.status}</span></span>` : ""}
+      <div class="dossier-top-strip">
+        <div class="morph-dialog-media">
+          ${p.logo
+            ? `<img class="morph-hero-img" src="${p.logo}" alt="${p.name}">`
+            : `<div class="dossier-glyph">${p.glyph || p.name.slice(0, 2).toUpperCase()}</div>`}
         </div>
-        <div class="dossier-repo-path">${p.isPrivate ? "Private — In Development" : `projecthellhound/${p.repo}`}</div>
+        <div class="morph-dialog-head">
+          <span class="morph-dialog-tag">${p.cat.toUpperCase()}</span>
+          <div class="dossier-title-row">
+            <h3 class="dossier-title">${p.name}</h3>
+            ${p.status ? `<span class="status live"><span>${p.status}</span></span>` : ""}
+          </div>
+          <div class="dossier-repo-path">${p.isPrivate ? "Private — In Development" : `projecthellhound/${p.repo}`}</div>
+        </div>
       </div>
 
-      <div class="dossier-desc-box">
-        <p>${p.overview || p.what}</p>
-        ${p.why ? `<div class="dossier-desc-why"><strong>Why it exists:</strong> ${p.why}</div>` : ""}
+      <div class="dossier-bento-grid">
+        <div class="dossier-bento-col">
+          <div class="dossier-glass-panel">
+            <span class="dossier-caps-label">Architecture &amp; Overview</span>
+            <div class="dossier-desc-box">
+              <p>${p.overview || p.what}</p>
+            </div>
+            ${p.why ? `<div class="dossier-desc-why"><strong>Why it exists:</strong> ${p.why}</div>` : ""}
+          </div>
+
+          ${capsHtml ? `<div class="dossier-glass-panel">${capsHtml}</div>` : ""}
+        </div>
+
+        <div class="dossier-bento-col">
+          ${statsHtml ? `<div class="dossier-glass-panel"><span class="dossier-caps-label">Specifications</span>${statsHtml}</div>` : ""}
+          <div class="dossier-glass-panel">${deployOrPrivateHtml}</div>
+          ${contributorsHtml ? `<div class="dossier-glass-panel">${contributorsHtml}</div>` : ""}
+        </div>
       </div>
-
-      ${statsHtml}
-
-      ${deployOrPrivateHtml}
-
-      ${capsHtml}
-
-      ${contributorsHtml}
 
       <div class="dossier-actions">
         <div style="display:flex;align-items:center;gap:.75rem;">
@@ -966,7 +995,7 @@ function openDossier(repo, triggerEl = null) {
         </div>
         <div style="display:flex;align-items:center;gap:.75rem;">
           ${p.isPrivate
-            ? `<a class="dossier-gh-btn" href="index.html#contact"><span>Inquire Private Access</span> <span>&rarr;</span></a>`
+            ? `<a class="dossier-gh-btn" href="#contact" onclick="closeDossier()"><span>Inquire Private Access</span> <span>&rarr;</span></a>`
             : `<a class="dossier-gh-btn" href="${ORG + p.repo}" target="_blank" rel="noopener"><span>View on GitHub</span> <span>↗</span></a>`
           }
           <button class="dossier-dismiss-btn" type="button" onclick="closeDossier()">Close</button>
@@ -979,6 +1008,15 @@ function openDossier(repo, triggerEl = null) {
   dossierOverlay.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
   AudioHUD.modalOpen();
+  if (typeof window.attachMagnets === "function") {
+    window.attachMagnets("#dossier-modal-content .dossier-gh-btn", {
+      padding: 100,
+      magnetStrength: 2,
+      exclusive: true,
+      maxOffset: 16,
+      scale: 1.04
+    });
+  }
   morphOpenModal(dossierModalContent, triggerEl);
 }
 
@@ -1024,6 +1062,7 @@ function openDoctrineDialog(key, triggerEl = null) {
   lastMorphTrigger = triggerEl;
   currentDossierRepo = null;
 
+  dossierModalContent.className = "dossier-modal";
   dossierModalContent.innerHTML = `
     <button class="morph-close-btn" type="button" onclick="closeDossier()" aria-label="Close dialog">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -1036,19 +1075,23 @@ function openDoctrineDialog(key, triggerEl = null) {
         <div class="dossier-repo-path">${item.subtitle}</div>
       </div>
 
-      <div class="dossier-desc-box">
-        ${item.paragraphs.map(p => `<p>${p}</p>`).join("")}
+      <div class="dossier-glass-panel">
+        <div class="dossier-desc-box">
+          ${item.paragraphs.map(p => `<p>${p}</p>`).join("")}
+        </div>
       </div>
 
-      <div class="dossier-caps-wrap">
-        <span class="dossier-caps-label">Core Standards</span>
-        <div class="dossier-caps-list">
-          ${item.specs.map(s => `<span class="dossier-cap-pill">${s}</span>`).join("")}
+      <div class="dossier-glass-panel">
+        <div class="dossier-caps-wrap">
+          <span class="dossier-caps-label">Core Standards</span>
+          <div class="dossier-caps-list">
+            ${item.specs.map(s => `<span class="dossier-cap-pill">${s}</span>`).join("")}
+          </div>
         </div>
       </div>
 
       <div class="dossier-actions">
-        <a class="dossier-gh-btn" href="projects.html"><span>Explore 3D Arsenal</span> <span>&rarr;</span></a>
+        <a class="dossier-gh-btn" href="#/projects" onclick="closeDossier()"><span>Explore 3D Arsenal</span> <span>&rarr;</span></a>
         <button class="dossier-dismiss-btn" type="button" onclick="closeDossier()">Close</button>
       </div>
     </div>
@@ -1058,6 +1101,15 @@ function openDoctrineDialog(key, triggerEl = null) {
   dossierOverlay.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
   AudioHUD.modalOpen();
+  if (typeof window.attachMagnets === "function") {
+    window.attachMagnets("#dossier-modal-content .dossier-gh-btn", {
+      padding: 100,
+      magnetStrength: 2,
+      exclusive: true,
+      maxOffset: 16,
+      scale: 1.04
+    });
+  }
   morphOpenModal(dossierModalContent, triggerEl);
 }
 
@@ -1067,285 +1119,176 @@ if (dossierOverlay) {
   });
 }
 
-/* Command Palette (Cmd+K) Engine */
-let cmdOverlay = null;
-let cmdInput = null;
-let cmdResults = null;
-let cmdSelectedIndex = 0;
-let cmdFilteredList = [];
+/* KokonutUI ActionSearchBar (v2.0.0) Command Tree & Integration */
+function buildActionSearchItems() {
+  const icons = window.ActionSearchIcons || {};
+  const publicChildren = projects.filter(p => !p.isPrivate).map(p => ({
+    id: `tool-${p.repo}`,
+    label: p.name,
+    icon: icons.terminal,
+    keywords: [p.repo, p.cat, p.what, p.tagline, p.lang].filter(Boolean),
+    repo: p.repo
+  }));
+  const privateChildren = projects.filter(p => p.isPrivate).map(p => ({
+    id: `priv-${p.repo}`,
+    label: p.name,
+    icon: icons.lock,
+    keywords: [p.repo, "private", "rnd", p.cat, p.what, p.tagline].filter(Boolean),
+    repo: p.repo
+  }));
 
-function getCmdItems() {
-  const items = [];
-
-  // Arsenal tools
-  projects.forEach(p => {
-    items.push({
-      type: "TOOL",
-      glyph: p.glyph || "PH",
-      title: p.name,
-      desc: p.isPrivate ? "Private / In Development" : (p.tagline || p.what),
-      badge: p.isPrivate ? "Private" : p.cat,
-      action: () => { closeCmdPalette(); openDossier(p.repo); }
-    });
-  });
-
-  // Architecture sections
-  const stages = [
-    { code: "ARCH", title: "Deterministic Exploit Verification", desc: "Real browser DOM, shell AST, cloud SSRF & LDAP proof gates", id: "capabilities" },
-    { code: "DOM", title: "Core Engineering Domains", desc: "Web SPA crawling, exploit chaining, protocol fuzzing & labs", id: "domains" }
-  ];
-  stages.forEach(st => {
-    items.push({
-      type: "ARCHITECTURE",
-      glyph: st.code,
-      title: st.title,
-      desc: st.desc,
-      badge: "Overview",
-      action: () => {
-        closeCmdPalette();
-        const el = document.getElementById(st.id);
-        if (el) el.scrollIntoView({ behavior: "smooth" });
-        else window.location.href = `index.html#${st.id}`;
-      }
-    });
-  });
-
-  // Navigation sections
-  items.push(
+  return [
     {
-      type: "SECTION",
-      glyph: "DOC",
-      title: "Architectural Doctrine",
-      desc: "Why Project Hellhound vs Monolithic Enterprise Scanners",
-      badge: "Matrix",
-      action: () => {
-        closeCmdPalette();
-        const el = document.getElementById("doctrine");
-        if (el) el.scrollIntoView({ behavior: "smooth" });
-        else window.location.href = "about.html#doctrine";
-      }
+      id: "page-public-tools",
+      label: "Open-Source Tools",
+      icon: icons.folder,
+      group: "Arsenal",
+      keywords: ["public", "tools", "scanners", "crawlers", "spider", "bounty hunter", "cmdmap"],
+      placeholder: "Filter 11 open-source tools…",
+      children: publicChildren
     },
     {
-      type: "SECTION",
-      glyph: "ARS",
-      title: "Arsenal & Projects",
-      desc: "Interactive 3D globe of open-source offensive tooling",
-      badge: "Arsenal",
-      action: () => {
-        closeCmdPalette();
-        const el = document.getElementById("projects");
-        if (el) el.scrollIntoView({ behavior: "smooth" });
-        else window.location.href = "projects.html";
-      }
+      id: "page-private-rnd",
+      label: "Private R&D Systems",
+      icon: icons.lock,
+      group: "Arsenal",
+      keywords: ["oryn", "ghost", "roxz", "sentinel", "reaper", "bounty hunter", "beast", "vapt", "private"],
+      placeholder: "Filter 5 private systems…",
+      children: privateChildren
     },
     {
-      type: "SECTION",
-      glyph: "PRV",
-      title: "Private R&D (Oryn, Ghost, Roxz, Sentinel)",
-      desc: "Autonomous engineering, ASM, geospatial OSINT, and Cloud SSRF",
-      badge: "Research",
-      action: () => {
-        closeCmdPalette();
-        window.location.href = "projects.html?cat=Private";
-      }
-    },
-    {
-      type: "SECTION",
-      glyph: "TEAM",
-      title: "Leadership & Research Team",
-      desc: "l4zz3rj0d, Abinav3ac, L33TxGH05T",
-      badge: "Team",
-      action: () => {
-        closeCmdPalette();
-        const el = document.getElementById("team");
-        if (el) el.scrollIntoView({ behavior: "smooth" });
-        else window.location.href = "about.html#team";
-      }
-    }
-  );
-
-  // Quick actions
-  items.push(
-    {
-      type: "ACTION",
-      glyph: "SPD",
-      title: "Inspect Flagship: Hellhound Spider",
-      desc: "Dual-engine async HTTP & Chromium DOM reconnaissance crawler",
-      badge: "Flagship",
-      action: () => {
-        closeCmdPalette();
-        openDossier("Hellhound-Spider");
-      }
-    },
-    {
-      type: "ACTION",
-      glyph: "BTY",
-      title: "Inspect Flagship: Bounty Hunter",
-      desc: "Autonomous offensive execution engine for vulnerability triage & exploit verification",
-      badge: "Flagship",
-      action: () => {
-        closeCmdPalette();
-        openDossier("bounty-hunter");
-      }
-    },
-    {
-      type: "ACTION",
-      glyph: "URL",
-      title: "Copy GitHub Org URL",
-      desc: "https://github.com/projecthellhound",
-      badge: "Copy",
-      action: () => {
-        if (navigator.clipboard) {
-          navigator.clipboard.writeText("https://github.com/projecthellhound");
-          AudioHUD.copy();
+      id: "act-copy-gh",
+      label: "Copy GitHub Org URL",
+      icon: icons.copy,
+      group: "Actions",
+      keywords: ["copy", "url", "share", "github"],
+      shortcut: ["⌘", "C"],
+      runAction: () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText("https://github.com/projecthellhound").then(() => {
+            AudioHUD.copy();
+          });
         }
-        closeCmdPalette();
       }
+    },
+    {
+      id: "link-globe",
+      label: "Explore 3D Arsenal Globe",
+      icon: icons.globe,
+      group: "Links",
+      keywords: ["projects", "3d", "globe", "catalog"],
+      href: "#/projects"
+    },
+    {
+      id: "link-architecture",
+      label: "Security Testing Architecture",
+      icon: icons.shield,
+      group: "Links",
+      keywords: ["capabilities", "offense", "magicbento", "domains"],
+      href: "#capabilities"
+    },
+    {
+      id: "link-leadership",
+      label: "About & Leadership",
+      icon: icons.users,
+      group: "Links",
+      keywords: ["founders", "team", "sree", "abinav", "hari", "l4zz3rj0d"],
+      href: "#/team"
+    },
+    {
+      id: "link-doctrine",
+      label: "Why Project Hellhound",
+      icon: icons.book,
+      group: "Links",
+      keywords: ["doctrine", "comparison", "how we work", "triops"],
+      href: "#/doctrine"
+    },
+    {
+      id: "link-github",
+      label: "GitHub Organization",
+      icon: icons.link,
+      group: "Links",
+      keywords: ["repo", "source", "open source"],
+      href: "https://github.com/projecthellhound",
+      external: true
+    },
+    {
+      id: "link-discord",
+      label: "Discord Community",
+      icon: icons.activity,
+      group: "Links",
+      keywords: ["community", "chat", "support"],
+      href: "https://discord.gg/DUBDAeJVk",
+      external: true
+    },
+    {
+      id: "link-triops",
+      label: "TriOps Security Portal",
+      icon: icons.shield,
+      group: "Links",
+      keywords: ["partner", "enterprise", "asm"],
+      href: "https://triopsecurity.com/",
+      external: true
     }
-  );
-
-  return items;
+  ];
 }
 
-function openCmdPalette() {
-  cmdOverlay = document.getElementById("cmd-palette-overlay");
-  cmdInput = document.getElementById("cmd-input");
-  cmdResults = document.getElementById("cmd-results");
-  if (!cmdOverlay || !cmdInput || !cmdResults) return;
+const searchMount = document.getElementById("action-search-root");
+window.hellhoundSearchBar = (searchMount && typeof window.createActionSearchBar === "function")
+  ? window.createActionSearchBar(searchMount, {
+      items: buildActionSearchItems(),
+      defaultRecent: ["tool-Hellhound-Spider", "tool-bounty-hunter", "link-globe"],
+      shortcut: true,
+      placeholder: "Search or jump to…",
+      onSelect(item) {
+        AudioHUD.click();
+        if (typeof item.runAction === "function") {
+          return item.runAction();
+        }
+        if (item.repo) {
+          return new Promise(resolve => {
+            setTimeout(() => {
+              resolve();
+              setTimeout(() => openDossier(item.repo), 420);
+            }, 80);
+          });
+        }
+        if (item.href) {
+          return new Promise(resolve => {
+            setTimeout(() => {
+              resolve();
+              setTimeout(() => {
+                if (item.external) {
+                  window.open(item.href, "_blank", "noopener");
+                } else if (item.href.startsWith("#")) {
+                  if (window.location.hash === item.href) {
+                    if (typeof syncRouteFromHash === "function") syncRouteFromHash();
+                  } else {
+                    window.location.hash = item.href;
+                  }
+                } else {
+                  window.location.href = item.href;
+                }
+              }, 140);
+            }, 40);
+          });
+        }
+      }
+    })
+  : null;
 
-  cmdOverlay.classList.add("active");
-  cmdOverlay.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
-  cmdInput.value = "";
-  cmdSelectedIndex = 0;
-  filterCmdPalette();
-  setTimeout(() => cmdInput.focus(), 60);
-  AudioHUD.modalOpen();
+function openCmdPalette() {
+  if (window.hellhoundSearchBar) window.hellhoundSearchBar.open("pointer");
 }
 
 function closeCmdPalette() {
-  if (!cmdOverlay) cmdOverlay = document.getElementById("cmd-palette-overlay");
-  if (!cmdOverlay) return;
-  cmdOverlay.classList.remove("active");
-  cmdOverlay.setAttribute("aria-hidden", "true");
-  document.body.style.overflow = "";
-  AudioHUD.modalClose();
+  if (window.hellhoundSearchBar) window.hellhoundSearchBar.close();
 }
 
-function handleCmdOverlayClick(e) {
-  if (e.target === cmdOverlay) closeCmdPalette();
-}
-
-function filterCmdPalette() {
-  if (!cmdResults || !cmdInput) return;
-  const q = cmdInput.value.trim().toLowerCase();
-  const allItems = getCmdItems();
-
-  cmdFilteredList = allItems.filter(item => {
-    if (!q) return true;
-    return item.title.toLowerCase().includes(q) ||
-           item.desc.toLowerCase().includes(q) ||
-           item.type.toLowerCase().includes(q) ||
-           (item.badge && item.badge.toLowerCase().includes(q));
-  });
-
-  if (cmdSelectedIndex >= cmdFilteredList.length) {
-    cmdSelectedIndex = 0;
-  }
-
-  if (cmdFilteredList.length === 0) {
-    cmdResults.innerHTML = `
-      <div style="padding:2.5rem 1rem;text-align:center;color:var(--muted);font-family:var(--mono);font-size:.85rem;">
-        No tools or actions matching "${cmdInput.value.replace(/</g, "&lt;")}"
-      </div>
-    `;
-    return;
-  }
-
-  let html = "";
-  let lastType = "";
-  cmdFilteredList.forEach((item, idx) => {
-    if (item.type !== lastType) {
-      lastType = item.type;
-      html += `<span class="cmd-group-label">${lastType}</span>`;
-    }
-    const isSel = idx === cmdSelectedIndex;
-    html += `
-      <div class="cmd-item ${isSel ? "selected" : ""}" data-idx="${idx}" onclick="execCmdIndex(${idx})">
-        <div class="cmd-item-left">
-          <div class="cmd-item-glyph">${item.glyph}</div>
-          <div class="cmd-item-text">
-            <span class="cmd-item-title">${item.title}</span>
-            <span class="cmd-item-desc">${item.desc}</span>
-          </div>
-        </div>
-        <span class="cmd-item-badge">${item.badge}</span>
-      </div>
-    `;
-  });
-  cmdResults.innerHTML = html;
-}
-
-function execCmdIndex(idx) {
-  if (cmdFilteredList[idx] && cmdFilteredList[idx].action) {
-    AudioHUD.click();
-    cmdFilteredList[idx].action();
-  }
-}
-
-function handleCmdKeyDown(e) {
-  if (e.key === "ArrowDown") {
-    e.preventDefault();
-    if (cmdFilteredList.length > 0) {
-      cmdSelectedIndex = (cmdSelectedIndex + 1) % cmdFilteredList.length;
-      filterCmdPalette();
-      scrollSelectedCmdIntoView();
-      AudioHUD.click();
-    }
-  } else if (e.key === "ArrowUp") {
-    e.preventDefault();
-    if (cmdFilteredList.length > 0) {
-      cmdSelectedIndex = (cmdSelectedIndex - 1 + cmdFilteredList.length) % cmdFilteredList.length;
-      filterCmdPalette();
-      scrollSelectedCmdIntoView();
-      AudioHUD.click();
-    }
-  } else if (e.key === "Enter") {
-    e.preventDefault();
-    if (cmdFilteredList[cmdSelectedIndex]) {
-      execCmdIndex(cmdSelectedIndex);
-    }
-  } else if (e.key === "Escape") {
-    e.preventDefault();
-    closeCmdPalette();
-  }
-}
-
-function scrollSelectedCmdIntoView() {
-  const sel = cmdResults.querySelector(".cmd-item.selected");
-  if (sel) sel.scrollIntoView({ block: "nearest" });
-}
-
-/* Global Keydown Navigation */
+/* Global Escape key for Dossier Modal */
 window.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     closeDossier();
-    closeCmdPalette();
-  }
-  // Cmd+K or Ctrl+K
-  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-    e.preventDefault();
-    const overlay = document.getElementById("cmd-palette-overlay");
-    if (overlay && overlay.classList.contains("active")) {
-      closeCmdPalette();
-    } else {
-      openCmdPalette();
-    }
-  }
-  // Slash shortcut to open palette
-  if (e.key === "/" && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {
-    e.preventDefault();
-    openCmdPalette();
   }
 });
 
@@ -2060,6 +2003,15 @@ function renderQuickPills() {
     };
     globeQuickPills.appendChild(btn);
   });
+  if (typeof window.attachMagnets === "function") {
+    window.attachMagnets("#globe-quick-pills .globe-quick-pill", {
+      padding: 80,
+      magnetStrength: 2,
+      exclusive: true,
+      maxOffset: 14,
+      scale: 1.04
+    });
+  }
 }
 
 function renderGlobe() {
@@ -2088,37 +2040,65 @@ function renderGlobe() {
     });
   } else if (infiniteMenuInstance) {
     infiniteMenuInstance.setItems(currentGlobeItems);
+    if (typeof infiniteMenuInstance.wake === "function") infiniteMenuInstance.wake();
   }
 }
 
-const urlCat = new URLSearchParams(window.location.search).get("cat");
-if (urlCat && cats.some(c => c.toLowerCase().includes(urlCat.toLowerCase()))) {
-  active = cats.find(c => c.toLowerCase().includes(urlCat.toLowerCase()));
+function getCategoryFromLocation() {
+  const hash = window.location.hash || "";
+  const hashQuery = hash.includes("?") ? hash.slice(hash.indexOf("?") + 1) : "";
+  const hashCat = new URLSearchParams(hashQuery).get("cat");
+  const searchCat = new URLSearchParams(window.location.search).get("cat");
+  return hashCat || searchCat || "";
 }
-if (globeHost) {
-  if (chipBox) {
-    cats.forEach(c => {
-      const b = document.createElement("button");
-      b.className = "chip"; b.type = "button"; b.textContent = c;
-      b.setAttribute("aria-pressed", c === active);
-      b.onmouseenter = () => AudioHUD.hover();
-      b.onclick = () => {
-        active = c;
-        chipBox.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === b));
-        if (ANIME && !reduce) {
-          ANIME.animate(b, { scale: [0.92, 1], duration: 300, ease: "outBack" });
-        }
-        renderGlobe();
-      };
-      chipBox.appendChild(b);
-    });
+
+function applyProjectsCategoryFromLocation() {
+  const urlCat = getCategoryFromLocation();
+  const nextActive = (urlCat && cats.some(c => c.toLowerCase().includes(urlCat.toLowerCase())))
+    ? cats.find(c => c.toLowerCase().includes(urlCat.toLowerCase()))
+    : "All";
+  if (nextActive !== active) {
+    active = nextActive;
+    if (chipBox) {
+      chipBox.querySelectorAll(".chip").forEach(btn => {
+        btn.setAttribute("aria-pressed", String(btn.textContent === active));
+      });
+    }
+    if (infiniteMenuInstance) renderGlobe();
   }
-  renderGlobe();
 }
+
+if (globeHost && chipBox) {
+  cats.forEach(c => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.type = "button"; b.textContent = c;
+    b.setAttribute("aria-pressed", String(c === active));
+    b.onmouseenter = () => AudioHUD.hover();
+    b.onclick = () => {
+      active = c;
+      chipBox.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      if (ANIME && !reduce) {
+        ANIME.animate(b, { scale: [0.92, 1], duration: 300, ease: "outBack" });
+      }
+      renderGlobe();
+    };
+    chipBox.appendChild(b);
+  });
+}
+
+window.ensureGlobeMounted = function() {
+  if (!globeHost) return;
+  applyProjectsCategoryFromLocation();
+  if (!infiniteMenuInstance) {
+    renderGlobe();
+  } else if (typeof infiniteMenuInstance.wake === "function") {
+    infiniteMenuInstance.wake();
+  }
+};
 
 // Reactive GitHub update listener: refresh globe tile stars & open dossier
 GitHubSync.onUpdate(() => {
-  if (globeHost) renderGlobe();
+  if (globeHost && infiniteMenuInstance) renderGlobe();
   if (currentDossierRepo && dossierOverlay && dossierOverlay.classList.contains("active")) {
     openDossier(currentDossierRepo);
   }
@@ -2182,283 +2162,66 @@ if (tEl) {
   }
 }
 
-/* ASCII Stream Ribbon Background Engine (GPU WebGL2 fragment shader — 1 draw call per frame, 60fps+) */
-(function initAsciiStreamBG() {
-  const cv = document.getElementById("bg");
-  if (!cv) return;
-  const chars = "ABCEGKRSXZ0235689";
-  const MONO_FONT = getComputedStyle(document.documentElement).getPropertyValue("--mono").trim() || '"Geist Mono", monospace';
-  const gl = cv.getContext("webgl2", { alpha: true, antialias: false, powerPreference: "high-performance" });
-
-  // Fallback static ambient gradient if WebGL2 is unavailable
-  if (!gl) {
-    const cx = cv.getContext("2d");
-    function drawFallback() {
-      const W = window.innerWidth, H = window.innerHeight;
-      cv.width = W; cv.height = H;
-      if (!cx) return;
-      const g = cx.createRadialGradient(W * 0.5, H * 0.48, 0, W * 0.5, H * 0.48, Math.max(W, H) * 0.55);
-      g.addColorStop(0, "rgba(255, 40, 12, 0.16)");
-      g.addColorStop(0.5, "rgba(255, 16, 0, 0.04)");
-      g.addColorStop(1, "rgba(7, 8, 10, 0)");
-      cx.fillStyle = g;
-      cx.fillRect(0, 0, W, H);
-    }
-    drawFallback();
-    addEventListener("resize", drawFallback);
-    return;
+/* Background Engines: Landing Hero <AsciiStream /> + Sitewide <LiquidChrome /> */
+(function initBackgroundEngines() {
+  const liquidHost = document.getElementById("bg-liquid");
+  if (liquidHost && typeof window.createLiquidChrome === "function") {
+    window.hellhoundLiquidChrome = window.createLiquidChrome(liquidHost, {
+      color: "#c62323",
+      speed: 0.2,
+      amplitude: 0.3,
+      detail: 4,
+      thickness: 1,
+      interactive: true
+    });
   }
 
-  // Build crisp 17-glyph texture atlas (544x32)
-  const CELL = 32;
-  const atlasCanvas = document.createElement("canvas");
-  atlasCanvas.width = chars.length * CELL;
-  atlasCanvas.height = CELL;
-  const ox = atlasCanvas.getContext("2d");
-  ox.font = `700 22px ${MONO_FONT}`;
-  ox.textAlign = "center";
-  ox.textBaseline = "middle";
-  ox.fillStyle = "#ffffff";
-  for (let i = 0; i < chars.length; i++) {
-    ox.fillText(chars[i], i * CELL + CELL * 0.5, CELL * 0.52);
+  const heroCv = document.getElementById("hero-ascii");
+  if (heroCv && typeof window.createAsciiStream === "function") {
+    const monoFont = getComputedStyle(document.documentElement).getPropertyValue("--mono").trim() || '"Geist Mono", monospace';
+    window.hellhoundAsciiStream = window.createAsciiStream(heroCv, {
+      colors: ["#ff1c00", "#ff0800"],
+      backgroundColor: "#0a0a0a",
+      shape: "funnel",
+      characters: "ABCEGKRSXZ0235689",
+      text: "",
+      scramble: 0.08,
+      shuffle: 0.4,
+      fontFamily: monoFont,
+      fontWeight: 700,
+      size: 13,
+      spacing: 1.2,
+      angle: 0,
+      originX: 0,
+      originY: 0,
+      spread: 1,
+      curve: 1.1,
+      skew: 0.12,
+      streams: 6,
+      rows: 3,
+      lines: 1,
+      speed: 3,
+      variance: 0.3,
+      glyphs: 1,
+      pulse: 1,
+      pulseSpeed: 1,
+      sheen: 1,
+      beam: 1,
+      flare: 1,
+      glow: 1,
+      grain: 0.2,
+      intensity: 1,
+      fade: 0.08,
+      burstEvery: 6,
+      intro: true,
+      interactive: true,
+      ignite: 1,
+      burst: 1,
+      seed: 0,
+      paused: false,
+      quality: 1
+    });
   }
-
-  const atlasTex = gl.createTexture();
-  gl.bindTexture(gl.TEXTURE_2D, atlasTex);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, atlasCanvas);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-
-  const vsSrc = `#version 300 es
-    in vec2 a_pos;
-    void main() {
-      gl_Position = vec4(a_pos, 0.0, 1.0);
-    }
-  `;
-
-  const fsSrc = `#version 300 es
-    precision highp float;
-    uniform vec2 u_res;
-    uniform float u_dpr;
-    uniform float u_time;
-    uniform vec2 u_mouse;
-    uniform float u_burst;
-    uniform sampler2D u_atlas;
-    out vec4 outColor;
-
-    float hash21(vec2 p) {
-      p = fract(p * vec2(123.34, 456.21));
-      p += dot(p, p + 45.32);
-      return fract(p.x * p.y);
-    }
-
-    void main() {
-      vec2 px = gl_FragCoord.xy / u_dpr;
-      vec2 res = u_res / u_dpr;
-      float u = px.x / res.x;
-      float xNorm = u * 2.0 - 1.0;
-      float centerY = res.y * 0.52;
-      float isMobile = step(res.x, 640.0);
-      float glyphPxBase = mix(13.0, 11.0, isMobile);
-
-      // Smooth intro & periodic 6s burst wave (burstEvery = 6)
-      float intro = smoothstep(0.0, 1.35, u_time);
-      float bell = pow(max(0.0, cos(u_time * (6.2831853 / 6.0))), 12.0);
-      float burst = clamp(bell * 0.4 + u_burst, 0.0, 1.0);
-
-      // Clean #0a0a0a base with right-biased beam flare (colors: #ff1c00 -> #ff0800)
-      vec3 cInner = vec3(1.0, 0.11, 0.0);
-      vec3 cOuter = vec3(1.0, 0.031, 0.0);
-      vec3 col = vec3(0.0);
-
-      // 7 streams: 6 curved funnel streams (streams=6) + 1 central horizontal beam (beam=1)
-      float norms[7] = float[7](-1.0, -0.62, -0.29, 0.0, 0.29, 0.62, 1.0);
-      float basePinch = pow(0.018, 1.08);
-      float flareCurve = pow(xNorm * xNorm + 0.018, 1.08) - basePinch;
-      float dFlare = 1.08 * pow(xNorm * xNorm + 0.018, 0.08) * 2.0 * xNorm;
-      float curveAmt = 1.1;
-      float skewAmt = 0.12;
-      float pinch = 0.01 + flareCurve * curveAmt;
-
-      for (int i = 0; i < 7; i++) {
-        float norm = norms[i];
-        bool isCenter = (i == 3);
-        float rowVariance = 1.0 + (hash21(vec2(float(i), 7.0)) - 0.5) * 0.3;
-        float spd = isCenter ? 1.05 : (0.72 + (1.0 - abs(norm)) * 0.32) * rowVariance;
-
-        // skew = 0.12 bows one side more than the other
-        float skewFactor = 1.0 + sign(norm) * skewAmt;
-        float yStream = isCenter
-          ? centerY
-          : centerY + norm * (res.y * 0.55) * pinch * skewFactor;
-
-        float slope = isCenter
-          ? 0.0
-          : (norm * (res.y * 0.55) * curveAmt * skewFactor * dFlare) * (2.0 / res.x);
-
-        float invLen = inversesqrt(1.0 + slope * slope);
-        float perp = (px.y - yStream) * invLen;
-        float absPerp = abs(perp);
-
-        float maxBand = isCenter ? 54.0 : 40.0;
-        if (absPerp > maxBand) continue;
-
-        float pulsePos = fract(u_time * 0.16 * spd + float(i) * 0.19) * 1.45 - 0.22;
-        float pulseFlare = exp(-pow((u - pulsePos) / 0.14, 2.0));
-        float centerHeat = exp(-pow(xNorm / 0.36, 2.0));
-        // Warm flare where beam exits right frame (flare = 1)
-        float rightFlare = isCenter ? exp(-pow((1.0 - u) / 0.22, 2.0)) : 0.0;
-        float beamBoost = isCenter ? (0.48 + centerHeat * 0.52 + rightFlare * 1.15) : (0.36 + centerHeat * 0.35);
-
-        // Cursor proximity ignition (ignite = 1)
-        float igniteBoost = 0.0;
-        if (u_mouse.x > 0.0) {
-          vec2 mPos = vec2(u_mouse.x, res.y - u_mouse.y);
-          float mDist = length(px - mPos);
-          igniteBoost = exp(-(mDist * mDist) / (2.0 * 95.0 * 95.0)) * 0.45;
-        }
-
-        float energy = (beamBoost + pulseFlare * 0.72 + burst * 0.35 + igniteBoost) * intro;
-
-        // Silky sheets (sheen = 1) + razor-fine laser filaments (lines = 1)
-        float sheenW = isCenter ? 22.0 : 14.0;
-        float midW = isCenter ? 5.2 : 3.2;
-        float coreW = isCenter ? 1.15 : 0.85;
-
-        float sheen = exp(-(perp * perp) / (2.0 * sheenW * sheenW));
-        float mid = exp(-(perp * perp) / (2.0 * midW * midW));
-        float core = exp(-(perp * perp) / (2.0 * coreW * coreW));
-
-        vec3 streamCol = mix(cInner, cOuter, abs(norm));
-        vec3 ribbonCol = streamCol * sheen * (isCenter ? 0.16 : 0.12) * energy;
-        ribbonCol += mix(streamCol, vec3(1.0, 0.35, 0.12), 0.35) * mid * (isCenter ? 0.38 : 0.26) * energy;
-        vec3 lineCoreCol = mix(vec3(1.0, 0.72, 0.56), vec3(1.0, 0.96, 0.88), clamp(rightFlare + pulseFlare * 0.5, 0.0, 1.0));
-        ribbonCol += lineCoreCol * core * (isCenter ? 0.88 : 0.52) * (0.55 + pulseFlare * 0.6 + rightFlare * 0.85 + burst * 0.25) * intro;
-
-        // Subtle crisp ASCII characters (size = 13, spacing = 1.2, rows = 3) riding neatly along light ribbons
-        float rows = isCenter ? 3.0 : mix(3.0, 2.0, isMobile);
-        float glyphSize = isCenter ? glyphPxBase : glyphPxBase * (0.95 + abs(xNorm) * 0.32);
-        float rowH = glyphSize * 1.05;
-        float stepPx = glyphSize * 0.72 * 1.2;
-        float rLocal = (perp / rowH) + rows * 0.5;
-        if (rLocal >= 0.0 && rLocal < rows) {
-          float rIdx = floor(rLocal);
-          float cellV = 1.0 - fract(rLocal);
-          float rowSpd = spd * (1.0 + (hash21(vec2(rIdx, float(i) * 13.0)) - 0.5) * 0.3);
-          float flow = (px.x / stepPx) - u_time * (3.0 * rowSpd);
-          float colIdx = floor(flow);
-          float cellU = fract(flow);
-
-          // scramble = 0.08, shuffle = 0.4/s
-          float scrambler = step(0.92, hash21(vec2(colIdx, rIdx + float(i) * 19.0)));
-          float tSlot = scrambler * floor(u_time * 0.4 * 6.0);
-          float charIdx = floor(hash21(vec2(colIdx, rIdx + float(i) * 31.0 + tSlot)) * 17.0);
-
-          vec2 atlasUV = vec2((charIdx + mix(0.08, 0.92, cellU)) / 17.0, mix(0.08, 0.92, cellV));
-          float glyphMask = texture(u_atlas, atlasUV).a;
-
-          float gHeat = clamp(pulseFlare * 0.75 + rightFlare * 0.85 + centerHeat * 0.35 + burst * 0.25 + igniteBoost, 0.0, 1.0);
-          vec3 glyphCol = mix(streamCol * 0.95, vec3(1.0, 0.84, 0.72), gHeat);
-          float glyphAlpha = glyphMask * (isCenter ? (0.14 + energy * 0.24) : (0.11 + sheen * energy * 0.26));
-          ribbonCol += glyphCol * glyphAlpha;
-        }
-
-        col += ribbonCol;
-      }
-
-      // Film grain over lit areas only (grain = 0.2 -> subtle noise proportional to light intensity)
-      float litLum = max(col.r, max(col.g, col.b));
-      float n = (hash21(gl_FragCoord.xy + fract(u_time) * 100.0) - 0.5) * 0.055 * smoothstep(0.02, 0.35, litLum);
-      col = max(vec3(0.0), col + n);
-
-      outColor = vec4(col, clamp(litLum * 1.15, 0.0, 1.0));
-    }
-  `;
-
-  function compile(type, src) {
-    const sh = gl.createShader(type);
-    gl.shaderSource(sh, src);
-    gl.compileShader(sh);
-    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-      console.warn("Shader error:", gl.getShaderInfoLog(sh));
-      return null;
-    }
-    return sh;
-  }
-
-  const vs = compile(gl.VERTEX_SHADER, vsSrc);
-  const fs = compile(gl.FRAGMENT_SHADER, fsSrc);
-  if (!vs || !fs) return;
-
-  const prog = gl.createProgram();
-  gl.attachShader(prog, vs);
-  gl.attachShader(prog, fs);
-  gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
-  gl.useProgram(prog);
-
-  const buf = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-  const aPos = gl.getAttribLocation(prog, "a_pos");
-  gl.enableVertexAttribArray(aPos);
-  gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
-
-  const uRes = gl.getUniformLocation(prog, "u_res");
-  const uDpr = gl.getUniformLocation(prog, "u_dpr");
-  const uTime = gl.getUniformLocation(prog, "u_time");
-  const uMouse = gl.getUniformLocation(prog, "u_mouse");
-  const uBurst = gl.getUniformLocation(prog, "u_burst");
-  const uAtlas = gl.getUniformLocation(prog, "u_atlas");
-  gl.uniform1i(uAtlas, 0);
-
-  let W = 0, H = 0, dpr = 1;
-  const mouse = { x: -999, y: -999, tx: -999, ty: -999 };
-  let burstAmp = 0;
-  let lastMs = performance.now();
-  const startMs = lastMs;
-
-  function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 1.25);
-    W = window.innerWidth;
-    H = window.innerHeight;
-    cv.width = Math.floor(W * dpr);
-    cv.height = Math.floor(H * dpr);
-    gl.viewport(0, 0, cv.width, cv.height);
-  }
-
-  function render(now) {
-    const cur = now || performance.now();
-    const dt = Math.min((cur - lastMs) / 1000, 0.05);
-    lastMs = cur;
-    const t = (cur - startMs) / 1000;
-
-    if (mouse.tx > 0) {
-      if (mouse.x < 0) { mouse.x = mouse.tx; mouse.y = mouse.ty; }
-      else { mouse.x += (mouse.tx - mouse.x) * 0.12; mouse.y += (mouse.ty - mouse.y) * 0.12; }
-    }
-    burstAmp = Math.max(0, burstAmp - dt * 1.15);
-
-    gl.uniform2f(uRes, cv.width, cv.height);
-    gl.uniform1f(uDpr, dpr);
-    gl.uniform1f(uTime, t);
-    gl.uniform2f(uMouse, mouse.x, mouse.y);
-    gl.uniform1f(uBurst, burstAmp);
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-
-    if (!reduce && !document.hidden) requestAnimationFrame(render);
-  }
-
-  resize();
-  requestAnimationFrame(render);
-  addEventListener("resize", () => { resize(); if (reduce) requestAnimationFrame(render); });
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && !reduce) { lastMs = performance.now(); requestAnimationFrame(render); }
-  });
-  addEventListener("pointermove", e => { mouse.tx = e.clientX; mouse.ty = e.clientY; });
-  addEventListener("pointerdown", () => { burstAmp = 0.7; });
 })();
 
 /* Motion-Primitives Inspired Reverse 3D Tilt (rotationFactor = 8, isReverse = true) */
@@ -2472,6 +2235,7 @@ function initHoloTilt() {
     ".contact-card",
     ".pd-cell",
     ".kind",
+    ".about-evo-card",
     ".morph-trigger-card",
     ".mega-proof-card"
   ].join(", ");
@@ -2735,95 +2499,307 @@ function initBootSequence() {
   const overlay = document.getElementById("boot-overlay");
   const brand = document.getElementById("site-brand") || document.querySelector(".header-bar .brand");
   const brandText = brand ? brand.querySelector(".brand-text") : null;
+  const brandImg = brand ? brand.querySelector("img") : null;
 
   if (!overlay || !brand) return;
 
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    overlay.remove();
-    document.documentElement.classList.remove("booting");
+  const finishBootNow = () => {
+    if (document.documentElement.classList.contains("boot-ready") && !document.documentElement.classList.contains("booting")) return;
+    document.documentElement.classList.remove("booting", "boot-revealing");
     document.documentElement.classList.add("boot-ready");
-    if (brandText) fx(brandText);
+    if (overlay.parentNode) overlay.remove();
+    brand.classList.remove("boot-ignited", "boot-positioned");
+    brand.style.transform = "";
+    brand.style.transition = "";
+    document.querySelectorAll(".hero h1, .hero .typed, .hero .lead, .hero .btns .btn, .hero .stats .stat").forEach(el => {
+      el.style.transform = "";
+      el.style.opacity = "";
+    });
+    if (brandText && !brandText.dataset.fx) fx(brandText);
+  };
+  window.__finishBootSequence = finishBootNow;
+
+  if (!document.documentElement.classList.contains("booting") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    finishBootNow();
     return;
   }
 
-  // Calculate coordinate delta to dead-center the authentic brand element in the viewport
-  const brandRect = brand.getBoundingClientRect();
-  const centerX = window.innerWidth / 2;
-  const centerY = window.innerHeight / 2;
-  const currentCenterX = brandRect.left + brandRect.width / 2;
-  const currentCenterY = brandRect.top + brandRect.height / 2;
-  const deltaX = centerX - currentCenterX;
-  const deltaY = centerY - currentCenterY;
-  const scale = window.innerWidth < 768 ? 1.25 : 1.55;
+  let started = false;
+  const startBoot = () => {
+    if (started) return;
+    started = true;
 
-  // Immediately place authentic brand in dead center and reveal it
-  if (ANIME) {
-    ANIME.set(brand, { x: deltaX, y: deltaY, scale });
-  } else {
-    brand.style.transform = `translateX(${deltaX}px) translateY(${deltaY}px) scale(${scale})`;
-  }
-  brand.classList.add("boot-positioned");
+    // Wait two frames after image decode so layout & GPU texture are completely ready
+    requestAnimationFrame(() => {
+      // Calculate coordinate delta to dead-center the authentic brand element in the viewport
+      const brandRect = brand.getBoundingClientRect();
+      const centerX = window.innerWidth / 2;
+      const centerY = window.innerHeight / 2;
+      const currentCenterX = brandRect.left + brandRect.width / 2;
+      const currentCenterY = brandRect.top + brandRect.height / 2;
+      const deltaX = centerX - currentCenterX;
+      const deltaY = centerY - currentCenterY;
+      const scale = window.innerWidth < 768 ? 1.25 : 1.55;
 
-  // Step 1: Ignite radiant ember glow in center (120ms) and resolve text once character-by-character
-  setTimeout(() => {
-    brand.classList.add("boot-ignited");
-    if (brandText) {
-      resolveBootText(brandText, "Project Hellhound", 420);
-    }
-  }, 120);
-
-  // Step 2: Overpass IP glide into top-left header position + Anime.js hero choreography
-  setTimeout(() => {
-    document.documentElement.classList.add("boot-revealing");
-
-    const heroTargets = document.querySelectorAll(".hero h1, .hero .typed, .hero .lead, .hero .btns .btn, .hero .stats .stat");
-    if (ANIME) {
-      const finishBoot = () => {
-        document.documentElement.classList.remove("booting", "boot-revealing");
-        document.documentElement.classList.add("boot-ready");
-        overlay.remove();
-        brand.classList.remove("boot-ignited", "boot-positioned");
-        brand.style.transform = "";
-        brand.style.transition = "";
-        heroTargets.forEach(el => { el.style.transform = ""; el.style.opacity = ""; });
-        if (brandText && !brandText.dataset.fx) fx(brandText);
-      };
-      const tl = ANIME.createTimeline({ onComplete: finishBoot });
-      tl.add(brand, {
-        x: [deltaX, 0],
-        y: [deltaY, 0],
-        scale: [scale, 1],
-        duration: 1050,
-        ease: ANIME.cubicBezier(0.16, 1, 0.3, 1)
-      });
-      tl.add(overlay, {
-        opacity: [1, 0],
-        duration: 620,
-        ease: "outQuad"
-      }, 150);
-      if (heroTargets.length) {
-        tl.add(heroTargets, {
-          translateY: [20, 0],
-          opacity: [0, 1],
-          duration: 640,
-          delay: ANIME.stagger(65),
-          ease: "outCubic"
-        }, 380);
+      // Immediately place authentic brand in dead center and reveal it (with logo already loaded)
+      if (ANIME) {
+        ANIME.set(brand, { x: deltaX, y: deltaY, scale });
+      } else {
+        brand.style.transform = `translateX(${deltaX}px) translateY(${deltaY}px) scale(${scale})`;
       }
-    } else {
-      brand.style.transition = "transform 1.05s cubic-bezier(0.16, 1, 0.3, 1)";
-      brand.style.transform = "translate3d(0, 0, 0) scale(1)";
+      brand.classList.add("boot-positioned");
+
+      // Step 1: Ignite radiant ember glow in center (120ms) and resolve text once character-by-character
       setTimeout(() => {
-        document.documentElement.classList.remove("booting", "boot-revealing");
-        document.documentElement.classList.add("boot-ready");
-        overlay.remove();
-        brand.classList.remove("boot-ignited", "boot-positioned");
-        brand.style.transform = "";
-        brand.style.transition = "";
-        if (brandText && !brandText.dataset.fx) fx(brandText);
-      }, 1150);
+        brand.classList.add("boot-ignited");
+        if (brandText) {
+          resolveBootText(brandText, "Project Hellhound", 420);
+        }
+      }, 120);
+
+      // Step 2: Glide cleanly into top-left header position + Anime.js hero choreography
+      setTimeout(() => {
+        document.documentElement.classList.add("boot-revealing");
+
+        const heroTargets = document.querySelectorAll(".hero h1, .hero .typed, .hero .lead, .hero .btns .btn, .hero .stats .stat");
+        if (ANIME) {
+          const finishBoot = () => finishBootNow();
+          const tl = ANIME.createTimeline({ onComplete: finishBoot });
+          setTimeout(finishBoot, 1450);
+          tl.add(brand, {
+            x: [deltaX, 0],
+            y: [deltaY, 0],
+            scale: [scale, 1],
+            duration: 1050,
+            ease: ANIME.cubicBezier(0.16, 1, 0.3, 1)
+          });
+          tl.add(overlay, {
+            opacity: [1, 0],
+            duration: 620,
+            ease: "outQuad"
+          }, 150);
+          if (heroTargets.length) {
+            tl.add(heroTargets, {
+              translateY: [20, 0],
+              opacity: [0, 1],
+              duration: 640,
+              delay: ANIME.stagger(65),
+              ease: "outCubic"
+            }, 380);
+          }
+        } else {
+          brand.style.transition = "transform 1.05s cubic-bezier(0.16, 1, 0.3, 1)";
+          brand.style.transform = "translate3d(0, 0, 0) scale(1)";
+          setTimeout(() => {
+            document.documentElement.classList.remove("booting", "boot-revealing");
+            document.documentElement.classList.add("boot-ready");
+            overlay.remove();
+            brand.classList.remove("boot-ignited", "boot-positioned");
+            brand.style.transform = "";
+            brand.style.transition = "";
+            if (brandText && !brandText.dataset.fx) fx(brandText);
+          }, 1150);
+        }
+      }, 1100);
+    });
+  };
+
+  if (!brandImg) {
+    startBoot();
+    return;
+  }
+
+  const safetyTimer = setTimeout(startBoot, 1600);
+  const whenDecoded = () => {
+    const finalize = () => { clearTimeout(safetyTimer); startBoot(); };
+    if (typeof brandImg.decode === "function") {
+      brandImg.decode().then(finalize, finalize);
+    } else {
+      finalize();
     }
-  }, 1100);
+  };
+
+  if (brandImg.complete && brandImg.naturalWidth > 0) {
+    whenDecoded();
+  } else {
+    brandImg.addEventListener("load", whenDecoded, { once: true });
+    brandImg.addEventListener("error", () => { clearTimeout(safetyTimer); startBoot(); }, { once: true });
+  }
+}
+
+/* Single-File Hash SPA Router */
+let activeSpaView = null;
+
+function resolveSpaRoute(rawHash) {
+  const hash = (rawHash || window.location.hash || "").trim();
+  const routePath = hash.split("?")[0];
+
+  if (routePath.startsWith("#dossier-")) {
+    return { view: activeSpaView || "home", scrollId: null, dossierRepo: routePath.slice("#dossier-".length), keepScroll: true };
+  }
+  if (routePath === "#/projects") {
+    return { view: "projects", scrollId: null, title: "Projects & 3D Arsenal — Project Hellhound" };
+  }
+  if (routePath === "#/about") {
+    return { view: "about", scrollId: "about", title: "About & Leadership — Project Hellhound" };
+  }
+  if (routePath === "#/team" || routePath === "#team") {
+    return { view: "about", scrollId: "team", title: "Leadership — Project Hellhound" };
+  }
+  if (routePath === "#/doctrine" || routePath === "#doctrine") {
+    return { view: "about", scrollId: "doctrine", title: "Doctrine — Project Hellhound" };
+  }
+  if (routePath === "#/why" || routePath === "#why") {
+    return { view: "about", scrollId: "why", title: "How We Work — Project Hellhound" };
+  }
+  if (routePath === "#/triops" || routePath === "#triops") {
+    return { view: "about", scrollId: "triops", title: "Project Hellhound × TriOps Security" };
+  }
+  if (routePath === "#capabilities" || routePath === "#domains" || routePath === "#contact") {
+    return { view: "home", scrollId: routePath.slice(1), title: "Project Hellhound — Autonomous Offensive Security" };
+  }
+  return { view: "home", scrollId: null, title: "Project Hellhound — Autonomous Offensive Security" };
+}
+
+function updateSpaNavHighlight(route) {
+  const navTriggers = document.querySelectorAll("header .nav-dropdown-btn");
+  navTriggers.forEach(el => el.classList.remove("current"));
+
+  if (route.view === "projects") {
+    const pBtn = document.querySelector('header .nav-dropdown-wrap[data-menu="mega-menu-arsenal"] > .nav-dropdown-btn');
+    if (pBtn) pBtn.classList.add("current");
+  } else if (route.view === "about") {
+    const aBtn = document.querySelector('header .nav-dropdown-wrap[data-menu="mega-menu-about"] > .nav-dropdown-btn');
+    if (aBtn) aBtn.classList.add("current");
+  } else if (route.scrollId === "capabilities" || route.scrollId === "domains") {
+    const archBtn = document.querySelector('header .nav-dropdown-wrap[data-menu="mega-menu-pipeline"] > .nav-dropdown-btn');
+    if (archBtn) archBtn.classList.add("current");
+  } else if (route.scrollId === "contact") {
+    const cBtn = document.querySelector('header a.nav-dropdown-btn[href="#contact"]');
+    if (cBtn) cBtn.classList.add("current");
+  }
+}
+
+function scrollSectionIntoView(id, instant = false) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const headerOffset = window.innerWidth <= 960 ? 72 : 84;
+  const targetTop = Math.max(0, el.getBoundingClientRect().top + window.scrollY - headerOffset);
+  window.scrollTo({ top: targetTop, behavior: instant ? "instant" : "smooth" });
+}
+
+function syncRouteFromHash(isInitial = false) {
+  const route = resolveSpaRoute();
+  const views = document.querySelectorAll(".spa-view");
+  if (!views.length) return;
+
+  const prevView = activeSpaView;
+  const viewChanged = prevView !== route.view;
+  activeSpaView = route.view;
+
+  if ((route.view !== "home" || route.scrollId) && typeof window.__finishBootSequence === "function") {
+    window.__finishBootSequence();
+  }
+
+  views.forEach(v => {
+    const match = v.dataset.route === route.view;
+    v.hidden = !match;
+  });
+
+  if (route.title) document.title = route.title;
+  updateSpaNavHighlight(route);
+  closeAllNavMenus();
+  closeMobileNav();
+
+  if (window.hellhoundAsciiStream && typeof window.hellhoundAsciiStream.update === "function") {
+    window.hellhoundAsciiStream.update({ paused: route.view !== "home" });
+  }
+
+  const targetViewEl = document.querySelector(`.spa-view[data-route="${route.view}"]`);
+  if (targetViewEl) {
+    if (route.scrollId) {
+      const targetSection = document.getElementById(route.scrollId);
+      if (targetSection) {
+        if (targetSection.classList.contains("reveal")) {
+          if (io) io.unobserve(targetSection);
+          targetSection.classList.add("in");
+        }
+        targetSection.querySelectorAll(".reveal").forEach(el => {
+          if (io) io.unobserve(el);
+          el.classList.add("in");
+          el.style.opacity = "";
+        });
+      }
+    }
+    targetViewEl.querySelectorAll(".reveal:not(.in)").forEach(el => {
+      if (route.view !== "home" || !isInitial) {
+        if (io) io.unobserve(el);
+        el.classList.add("in");
+      } else {
+        watch(el, 0);
+      }
+    });
+    if (viewChanged && !isInitial && !route.scrollId && ANIME && !reduce) {
+      ANIME.animate(targetViewEl, {
+        opacity: [0.35, 1],
+        duration: 240,
+        ease: "outCubic",
+        onComplete: () => { targetViewEl.style.opacity = ""; }
+      });
+    } else {
+      targetViewEl.style.opacity = "";
+    }
+  }
+
+  if (route.view === "projects") {
+    requestAnimationFrame(() => {
+      if (typeof window.ensureGlobeMounted === "function") window.ensureGlobeMounted();
+    });
+  } else if (route.view === "about") {
+    requestAnimationFrame(() => {
+      if (typeof window.mountLeadershipLanyards === "function") window.mountLeadershipLanyards();
+    });
+  }
+
+  if (route.dossierRepo) {
+    setTimeout(() => openDossier(route.dossierRepo), isInitial ? 120 : 20);
+    return;
+  }
+
+  if (!route.keepScroll) {
+    const instantScroll = isInitial || viewChanged;
+    if (route.scrollId) {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => scrollSectionIntoView(route.scrollId, instantScroll));
+      });
+      if (isInitial) {
+        window.addEventListener("load", () => {
+          const cur = resolveSpaRoute();
+          if (cur.scrollId) scrollSectionIntoView(cur.scrollId, true);
+        }, { once: true });
+      }
+    } else if (viewChanged || !isInitial) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }
+}
+
+function initSpaRouter() {
+  if (!document.querySelector(".spa-view")) return;
+  window.addEventListener("hashchange", () => syncRouteFromHash(false));
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    const href = link.getAttribute("href");
+    if (!href) return;
+    closeAllNavMenus();
+    closeMobileNav();
+    if (window.location.hash === href || (href === "#/" && (!window.location.hash || window.location.hash === "#/"))) {
+      e.preventDefault();
+      syncRouteFromHash(false);
+    }
+  });
+  syncRouteFromHash(true);
 }
 
 const yrEl = document.getElementById("yr");
@@ -2832,7 +2808,4 @@ AudioHUD.init();
 initGlyphScramblers();
 initHoloTilt();
 initBootSequence();
-if (window.location.hash && window.location.hash.startsWith("#dossier-")) {
-  const targetRepo = window.location.hash.slice("#dossier-".length);
-  setTimeout(() => openDossier(targetRepo), 120);
-}
+initSpaRouter();
