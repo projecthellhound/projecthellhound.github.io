@@ -488,10 +488,11 @@
     });
 
     let activeCols = baseCols;
+    const autoRowHeight = opts.autoRowHeight ?? items.some(entry => Boolean(entry.customHtml));
     const applyGridCols = nextCols => {
       activeCols = nextCols;
       root.style.gridTemplateColumns = `repeat(${nextCols}, minmax(0, 1fr))`;
-      root.style.gridAutoRows = nextCols === 1 ? `minmax(${rowHeight}px, auto)` : `${rowHeight}px`;
+      root.style.gridAutoRows = (nextCols === 1 || autoRowHeight) ? `minmax(${rowHeight}px, auto)` : `${rowHeight}px`;
       items.forEach((entry, idx) => {
         const cell = cells[idx];
         if (!cell) return;

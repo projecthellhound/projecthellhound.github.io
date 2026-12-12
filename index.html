@@ -914,7 +914,8 @@ if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").mat
 
     window.createMagicBento(document.getElementById('magic-bento-domains'), {
       columns: 4,
-      rowHeight: 225,
+      rowHeight: 244,
+      autoRowHeight: true,
       gap: 12,
       radius: 20,
       glowColor: '#ff4b2b',
@@ -977,7 +978,7 @@ if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").mat
           customHtml: `
             <div class="mb-domain-kicker"><span>PRIVATE R&amp;D PLATFORMS</span><span>5 SYSTEMS</span></div>
             <h3 class="mb-domain-title">Next-Gen Autonomous Systems</h3>
-            <p class="mb-domain-desc">Active internal platforms uniting deterministic code engineering, external attack surface mapping, VAPT automation, geospatial intelligence, and cloud SSRF research.</p>
+            <p class="mb-domain-desc">Private platforms for autonomous engineering, attack surface mapping, VAPT automation, geospatial OSINT, and cloud SSRF.</p>
             <div class="xbow-domain-tools mb-domain-pills">
               <button type="button" class="xbow-tool-pill" onclick="openDossier('Oryn', this)"><img src="assets/tools/oryn.png" alt="">Oryn</button>
               <button type="button" class="xbow-tool-pill" onclick="openDossier('Ghost', this)"><img src="assets/tools/ghost.png" alt="">Ghost ASM</button>
