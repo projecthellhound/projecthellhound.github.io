@@ -3,7 +3,7 @@
    RG16F ping-pong shallow-water wake simulation + bicubic slope + studio reflections.
    ========================================================================== */
 (function () {
-  const PIXEL_BUDGET = 2.4e6;
+  const PIXEL_BUDGET = 1.35e6;
   const SIM_CELL = 4;
   const SIM_STEP = 1 / 120;
 
@@ -297,7 +297,8 @@
       tilt: Math.max(0, opts.tilt ?? 1),
       intro: opts.intro !== false,
       light: Boolean(opts.lightMode),
-      maxRatio: clamp(opts.maxDevicePixelRatio ?? 2, 0.5, 3)
+      maxRatio: clamp(opts.maxDevicePixelRatio ?? 1.35, 0.5, 3),
+      paused: Boolean(opts.paused)
     });
 
     let currentOpts = Object.assign({}, options);
@@ -485,12 +486,12 @@
         const settling =
           Math.abs(view.vyaw) + Math.abs(view.vpitch) > 1e-4 ||
           Math.abs(targetYaw - view.yaw) + Math.abs(targetPitch - view.pitch) > 1e-4;
-        const busy = s.speed > 0 || presence < 1 || settling || energy > 0.002 || strokes.length > 0;
+        const busy = !s.paused && (s.speed > 0 || presence < 1 || settling || energy > 0.002 || strokes.length > 0);
         if (busy && visible && pageVisible) raf = requestAnimationFrame(frame);
       };
 
       const wake = () => {
-        if (raf || lost || !visible || !pageVisible) return;
+        if (raf || lost || !visible || !pageVisible || settings.paused) return;
         last = performance.now();
         raf = requestAnimationFrame(frame);
       };
@@ -626,18 +627,26 @@
         }
       };
 
-      return { wake, renderNow: () => render(settings) };
+      return { wake, pause: () => { cancelAnimationFrame(raf); raf = 0; }, renderNow: () => render(settings) };
     }
 
     const ctrl = mount();
 
     return {
+      setPaused(paused) {
+        currentOpts.paused = Boolean(paused);
+        settings = buildSettings(currentOpts);
+        if (ctrl) {
+          if (paused) ctrl.pause();
+          else ctrl.wake();
+        }
+      },
       update(next) {
         Object.assign(currentOpts, next || {});
         settings = buildSettings(currentOpts);
         if (ctrl) {
-          ctrl.renderNow();
-          ctrl.wake();
+          if (settings.paused) ctrl.pause();
+          else { ctrl.renderNow(); ctrl.wake(); }
         }
       },
       destroy() {

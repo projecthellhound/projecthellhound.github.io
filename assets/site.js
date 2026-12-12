@@ -2135,35 +2135,42 @@ function animateCount(el, n, suffix = "") {
   })(performance.now());
 }
 
-const publicCount = projects.filter(p => !p.isPrivate).length;
-const privateCount = projects.filter(p => p.isPrivate).length;
-const targets = { "s-projects": publicCount, "s-cats": 3, "s-private": privateCount };
-Object.entries(targets).forEach(([id, n]) => {
-  const el = document.getElementById(id);
-  if (el) animateCount(el, n);
-});
+let heroActivityStarted = false;
+function startHeroActivity() {
+  if (heroActivityStarted) return;
+  heroActivityStarted = true;
 
-/* typewriter */
-const phrases = ["offensive security tools.", "autonomous exploit engines.", "reconnaissance systems.", "whatever we think of next."];
-const tEl = document.getElementById("typed");
-if (tEl) {
-  if (reduce) { tEl.textContent = phrases[0]; }
-  else {
-    let pi = 0, ci = 0, del = false;
-    (function type(){
-      const full = phrases[pi];
-      tEl.textContent = full.slice(0, ci);
-      let d = del ? 35 : 70;
-      if (!del && ci === full.length) { del = true; d = 1600; }
-      else if (del && ci === 0) { del = false; pi = (pi + 1) % phrases.length; d = 350; }
-      else ci += del ? -1 : 1;
-      setTimeout(type, d);
-    })();
+  const publicCount = projects.filter(p => !p.isPrivate).length;
+  const privateCount = projects.filter(p => p.isPrivate).length;
+  const targets = { "s-projects": publicCount, "s-cats": 3, "s-private": privateCount };
+  Object.entries(targets).forEach(([id, n]) => {
+    const el = document.getElementById(id);
+    if (el) animateCount(el, n);
+  });
+
+  const phrases = ["offensive security tools.", "autonomous exploit engines.", "reconnaissance systems.", "whatever we think of next."];
+  const tEl = document.getElementById("typed");
+  if (tEl) {
+    if (reduce) { tEl.textContent = phrases[0]; }
+    else {
+      let pi = 0, ci = 0, del = false;
+      (function type(){
+        const full = phrases[pi];
+        tEl.textContent = full.slice(0, ci);
+        let d = del ? 35 : 70;
+        if (!del && ci === full.length) { del = true; d = 1600; }
+        else if (del && ci === 0) { del = false; pi = (pi + 1) % phrases.length; d = 350; }
+        else ci += del ? -1 : 1;
+        setTimeout(type, d);
+      })();
+    }
   }
 }
 
-/* Background Engines: Landing Hero <AsciiStream /> + Sitewide <LiquidChrome /> */
-(function initBackgroundEngines() {
+/* Background Engines: Mutual-Exclusion Smart Scheduler (<AsciiStream /> + <LiquidChrome />) */
+let heroInView = true;
+function ensureLiquidChromeMounted(startPaused = false) {
+  if (window.hellhoundLiquidChrome) return window.hellhoundLiquidChrome;
   const liquidHost = document.getElementById("bg-liquid");
   if (liquidHost && typeof window.createLiquidChrome === "function") {
     window.hellhoundLiquidChrome = window.createLiquidChrome(liquidHost, {
@@ -2172,8 +2179,39 @@ if (tEl) {
       amplitude: 0.3,
       detail: 4,
       thickness: 1,
-      interactive: true
+      interactive: true,
+      paused: startPaused
     });
+  }
+  return window.hellhoundLiquidChrome;
+}
+
+function syncBackgroundEngineStates() {
+  const isBooting = document.documentElement.classList.contains("booting");
+  const isBootRevealing = document.documentElement.classList.contains("boot-revealing");
+  const onHome = (activeSpaView || "home") === "home";
+  const heroStage = document.getElementById("hero-stage");
+  const heroCoversScreen = onHome && heroStage && window.scrollY < heroStage.offsetHeight * 0.45;
+
+  if (window.hellhoundAsciiStream && typeof window.hellhoundAsciiStream.update === "function") {
+    const wantAscii = onHome && heroInView && (!isBooting || isBootRevealing);
+    window.hellhoundAsciiStream.update({ paused: !wantAscii });
+  }
+
+  // Only warm/run LiquidChrome once boot overlay is out AND hero is either scrolled past or off-home
+  if (!isBooting && !heroCoversScreen) {
+    const lc = ensureLiquidChromeMounted();
+    if (lc && typeof lc.setPaused === "function") lc.setPaused(false);
+  } else if (window.hellhoundLiquidChrome && typeof window.hellhoundLiquidChrome.setPaused === "function") {
+    window.hellhoundLiquidChrome.setPaused(true);
+  }
+}
+
+(function initBackgroundEngines() {
+  const isDeepRoute = /^#\/.+/.test(window.location.hash || "") || /^#(team|doctrine|why|triops|capabilities|domains|contact)/.test(window.location.hash || "");
+  const isBootingNow = document.documentElement.classList.contains("booting");
+  if (isDeepRoute) {
+    ensureLiquidChromeMounted();
   }
 
   const heroCv = document.getElementById("hero-ascii");
@@ -2218,10 +2256,20 @@ if (tEl) {
       ignite: 1,
       burst: 1,
       seed: 0,
-      paused: false,
+      paused: isBootingNow,
       quality: 1
     });
   }
+
+  const heroStage = document.getElementById("hero-stage");
+  if (heroStage && "IntersectionObserver" in window) {
+    const heroIo = new IntersectionObserver(entries => {
+      heroInView = entries.some(entry => entry.isIntersecting);
+      syncBackgroundEngineStates();
+    }, { threshold: 0.02 });
+    heroIo.observe(heroStage);
+  }
+  window.addEventListener("scroll", syncBackgroundEngineStates, { passive: true });
 })();
 
 /* Motion-Primitives Inspired Reverse 3D Tilt (rotationFactor = 8, isReverse = true) */
@@ -2487,8 +2535,6 @@ function resolveBootText(el, targetText, duration, onComplete) {
       requestAnimationFrame(step);
     } else {
       el.textContent = targetText;
-      delete el.dataset.fx;
-      fx(el);
       if (onComplete) onComplete();
     }
   }
@@ -2516,6 +2562,15 @@ function initBootSequence() {
       el.style.opacity = "";
     });
     if (brandText && !brandText.dataset.fx) fx(brandText);
+    startHeroActivity();
+    syncBackgroundEngineStates();
+    // Warm LiquidChrome quietly after hero entrance settles so scrolling down is instant
+    setTimeout(() => {
+      const heroStage = document.getElementById("hero-stage");
+      const heroCovers = (activeSpaView || "home") === "home" && heroStage && window.scrollY < heroStage.offsetHeight * 0.45;
+      ensureLiquidChromeMounted(Boolean(heroCovers));
+      syncBackgroundEngineStates();
+    }, 450);
   };
   window.__finishBootSequence = finishBootNow;
 
@@ -2549,58 +2604,56 @@ function initBootSequence() {
       }
       brand.classList.add("boot-positioned");
 
-      // Step 1: Ignite radiant ember glow in center (120ms) and resolve text once character-by-character
+      // Step 1: Ignite radiant ember glow in center (80ms) and resolve text once character-by-character
       setTimeout(() => {
         brand.classList.add("boot-ignited");
         if (brandText) {
-          resolveBootText(brandText, "Project Hellhound", 420);
+          resolveBootText(brandText, "Project Hellhound", 340);
         }
-      }, 120);
+      }, 80);
 
       // Step 2: Glide cleanly into top-left header position + Anime.js hero choreography
       setTimeout(() => {
         document.documentElement.classList.add("boot-revealing");
+        if (window.hellhoundAsciiStream && typeof window.hellhoundAsciiStream.update === "function") {
+          window.hellhoundAsciiStream.update({ paused: false, resetIntro: true });
+        }
+        startHeroActivity();
 
         const heroTargets = document.querySelectorAll(".hero h1, .hero .typed, .hero .lead, .hero .btns .btn, .hero .stats .stat");
         if (ANIME) {
           const finishBoot = () => finishBootNow();
           const tl = ANIME.createTimeline({ onComplete: finishBoot });
-          setTimeout(finishBoot, 1450);
+          setTimeout(finishBoot, 1050);
           tl.add(brand, {
             x: [deltaX, 0],
             y: [deltaY, 0],
             scale: [scale, 1],
-            duration: 1050,
+            duration: 820,
             ease: ANIME.cubicBezier(0.16, 1, 0.3, 1)
           });
           tl.add(overlay, {
             opacity: [1, 0],
-            duration: 620,
+            duration: 460,
             ease: "outQuad"
-          }, 150);
+          }, 80);
           if (heroTargets.length) {
             tl.add(heroTargets, {
-              translateY: [20, 0],
+              translateY: [18, 0],
               opacity: [0, 1],
-              duration: 640,
-              delay: ANIME.stagger(65),
+              duration: 520,
+              delay: ANIME.stagger(50),
               ease: "outCubic"
-            }, 380);
+            }, 220);
           }
         } else {
-          brand.style.transition = "transform 1.05s cubic-bezier(0.16, 1, 0.3, 1)";
+          brand.style.transition = "transform 0.82s cubic-bezier(0.16, 1, 0.3, 1)";
           brand.style.transform = "translate3d(0, 0, 0) scale(1)";
           setTimeout(() => {
-            document.documentElement.classList.remove("booting", "boot-revealing");
-            document.documentElement.classList.add("boot-ready");
-            overlay.remove();
-            brand.classList.remove("boot-ignited", "boot-positioned");
-            brand.style.transform = "";
-            brand.style.transition = "";
-            if (brandText && !brandText.dataset.fx) fx(brandText);
-          }, 1150);
+            finishBootNow();
+          }, 880);
         }
-      }, 1100);
+      }, 680);
     });
   };
 
@@ -2711,9 +2764,7 @@ function syncRouteFromHash(isInitial = false) {
   closeAllNavMenus();
   closeMobileNav();
 
-  if (window.hellhoundAsciiStream && typeof window.hellhoundAsciiStream.update === "function") {
-    window.hellhoundAsciiStream.update({ paused: route.view !== "home" });
-  }
+  syncBackgroundEngineStates();
 
   const targetViewEl = document.querySelector(`.spa-view[data-route="${route.view}"]`);
   if (targetViewEl) {

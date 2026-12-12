@@ -691,7 +691,7 @@
       const rect = canvas.getBoundingClientRect();
       viewW = Math.max(1, Math.round(rect.width || window.innerWidth));
       viewH = Math.max(1, Math.round(rect.height || window.innerHeight));
-      const baseDpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const baseDpr = Math.min(window.devicePixelRatio || 1, 1.25);
       curDpr = baseDpr * autoQuality;
       const cw = Math.max(2, Math.floor(viewW * curDpr));
       const ch = Math.max(2, Math.floor(viewH * curDpr));
@@ -769,10 +769,10 @@
       lastMs = tNow;
 
       // Adaptive resolution downgrade if frames run sluggishly
-      if (!reduceMotion && !props.paused && dt > 0.028) {
+      if (!reduceMotion && !props.paused && dt > 0.024) {
         slowFrames++;
-        if (slowFrames > 18 && autoQuality > 0.45) {
-          autoQuality = Math.max(0.45, autoQuality - 0.15);
+        if (slowFrames > 8 && autoQuality > 0.5) {
+          autoQuality = Math.max(0.5, autoQuality - 0.15);
           slowFrames = 0;
           resize();
         }
@@ -911,13 +911,20 @@
       update(next) {
         if (!next) return;
         const needsAtlas = next.characters !== undefined || next.text !== undefined || next.fontFamily !== undefined || next.fontWeight !== undefined;
+        if (next.resetIntro) elapsed = 0;
         Object.assign(props, next);
         if (next.quality !== undefined) {
           autoQuality = clamp(Number(props.quality) || 1, 0.25, 1);
           resize();
         }
         if (needsAtlas) rebuildAtlas();
-        if (props.paused || reduceMotion) render(performance.now());
+        cancelAnimationFrame(rafId);
+        if (props.paused || reduceMotion) {
+          render(performance.now());
+        } else if (alive && !document.hidden) {
+          lastMs = performance.now();
+          rafId = requestAnimationFrame(render);
+        }
       },
       destroy() {
         alive = false;

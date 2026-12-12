@@ -7,7 +7,12 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:5rem}
+html{scroll-behavior:smooth;scroll-padding-top:5rem;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,0.16) transparent}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.16);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,75,43,0.55)}
+::-webkit-scrollbar-corner{background:transparent}
 body{margin:0;background:var(--page);color:var(--ink);font:400 1.0625rem/1.65 var(--body);overflow-x:clip}
 button,input,select,textarea{font-family:inherit}
 a{color:inherit}
@@ -39,7 +44,7 @@ header.top,main,footer{position:relative;z-index:1}
 
 /* header - floating pill layout (XBOW style) */
 header.top{position:sticky;top:0.85rem;z-index:40;width:100%;padding:0 1.25rem;pointer-events:none}
-.header-bar{pointer-events:auto;max-width:74rem;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0.5rem 1.15rem;background:rgba(11,13,18,0.86);border:1px solid var(--line);border-radius:9999px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 8px 32px rgba(0,0,0,0.55);position:relative;transition:background-color .85s cubic-bezier(0.16, 1, 0.3, 1),border-color .85s ease,box-shadow .85s ease,backdrop-filter .85s ease,-webkit-backdrop-filter .85s ease}
+.header-bar{pointer-events:auto;max-width:74rem;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0.5rem 1.15rem;background:rgba(11,13,18,0.86);border:1px solid var(--line);border-radius:9999px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 8px 32px rgba(0,0,0,0.55);position:relative;transition:background-color .45s cubic-bezier(0.16, 1, 0.3, 1),border-color .45s ease}
 .brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;font:600 1.15rem var(--head);letter-spacing:-0.02em;white-space:nowrap;flex-shrink:0}
 .brand img,.brand .mark{width:32px;height:32px;border-radius:6px;display:block;object-fit:cover}
 .brand .mark{background:var(--ember);color:var(--ember-ink);display:grid;place-items:center;font:700 1rem var(--head)}
@@ -232,9 +237,19 @@ html.booting .header-bar .brand.boot-positioned{
 }
 
 .header-bar .brand.boot-ignited img{
-  filter:drop-shadow(0 0 20px rgba(255, 75, 43, 0.95));
-  transform:scale(1.1);
-  transition:filter .5s ease, transform .5s cubic-bezier(0.16, 1, 0.3, 1);
+  filter:drop-shadow(0 0 18px rgba(255, 75, 43, 0.85));
+  transform:scale(1.08);
+  transition:transform .42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+html.boot-revealing .header-bar .brand.boot-ignited img{
+  filter:none;
+}
+html.boot-revealing .hero h1,
+html.boot-revealing .hero .typed,
+html.boot-revealing .hero .lead,
+html.boot-revealing .hero .btns .btn,
+html.boot-revealing .hero .stats .stat{
+  will-change:transform, opacity;
 }
 
 /* Dissolve state */
@@ -1566,12 +1581,19 @@ section h2{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.02em;margin-botto
   flex:1;
   min-width:0;
   display:block;
-  overflow-x:auto;
-  white-space:nowrap;
+  overflow-x:hidden;
+  white-space:pre-wrap;
+  word-break:break-word;
+  overflow-wrap:anywhere;
   font-family:var(--mono);
-  font-size:.82rem;
+  font-size:.8rem;
   color:#f0f0f0;
-  line-height:1.45;
+  line-height:1.48;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+}
+.dossier-terminal code::-webkit-scrollbar{
+  display:none;
 }
 .dossier-copy-btn{
   background:rgba(255,255,255,0.06);
@@ -2108,10 +2130,15 @@ section h2{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.02em;margin-botto
 }
 .dossier-tabs-bar{
   display:flex;
+  flex-wrap:wrap;
   align-items:center;
   gap:.4rem;
-  overflow-x:auto;
+  overflow-x:visible;
   padding-bottom:.15rem;
+  scrollbar-width:none;
+}
+.dossier-tabs-bar::-webkit-scrollbar{
+  display:none;
 }
 .dossier-tab-btn{
   background:rgba(255,255,255,0.03);
@@ -2273,6 +2300,8 @@ section h2{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.02em;margin-botto
   overflow-y:auto;
   overscroll-behavior:contain;
   padding:6px;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(255,255,255,0.14) transparent;
 }
 .asb-section-label{
   padding:8px 8px 4px;
