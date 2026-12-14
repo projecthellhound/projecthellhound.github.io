@@ -2167,53 +2167,39 @@ function startHeroActivity() {
   }
 }
 
-/* Background Engines: Mutual-Exclusion Smart Scheduler (<AsciiStream /> + <LiquidChrome />) */
+/* Unified Background Engine: Full-Site <AsciiStream /> (Crisp Hero, Dimmed Site-Wide) */
 let heroInView = true;
-function ensureLiquidChromeMounted(startPaused = false) {
-  if (window.hellhoundLiquidChrome) return window.hellhoundLiquidChrome;
-  const liquidHost = document.getElementById("bg-liquid");
-  if (liquidHost && typeof window.createLiquidChrome === "function") {
-    window.hellhoundLiquidChrome = window.createLiquidChrome(liquidHost, {
-      color: "#c62323",
-      speed: 0.2,
-      amplitude: 0.3,
-      detail: 4,
-      thickness: 1,
-      interactive: true,
-      paused: startPaused
-    });
-  }
-  return window.hellhoundLiquidChrome;
-}
+let lastAsciiMode = null;
 
 function syncBackgroundEngineStates() {
   const isBooting = document.documentElement.classList.contains("booting");
   const isBootRevealing = document.documentElement.classList.contains("boot-revealing");
   const onHome = (activeSpaView || "home") === "home";
   const heroStage = document.getElementById("hero-stage");
-  const heroCoversScreen = onHome && heroStage && window.scrollY < heroStage.offsetHeight * 0.45;
+  const bgWrap = document.getElementById("bg-ascii");
+  const heroCoversScreen = onHome && heroInView && (!heroStage || window.scrollY < heroStage.offsetHeight * 0.45);
 
-  if (window.hellhoundAsciiStream && typeof window.hellhoundAsciiStream.update === "function") {
-    const wantAscii = onHome && heroInView && (!isBooting || isBootRevealing);
-    window.hellhoundAsciiStream.update({ paused: !wantAscii });
+  const nextMode = (isBooting && !isBootRevealing) ? "paused" : (heroCoversScreen ? "hero" : "dimmed");
+  if (bgWrap) {
+    bgWrap.classList.toggle("is-dimmed", nextMode === "dimmed");
   }
 
-  // Only warm/run LiquidChrome once boot overlay is out AND hero is either scrolled past or off-home
-  if (!isBooting && !heroCoversScreen) {
-    const lc = ensureLiquidChromeMounted();
-    if (lc && typeof lc.setPaused === "function") lc.setPaused(false);
-  } else if (window.hellhoundLiquidChrome && typeof window.hellhoundLiquidChrome.setPaused === "function") {
-    window.hellhoundLiquidChrome.setPaused(true);
+  if (nextMode === lastAsciiMode) return;
+  lastAsciiMode = nextMode;
+
+  if (window.hellhoundAsciiStream && typeof window.hellhoundAsciiStream.update === "function") {
+    if (nextMode === "paused") {
+      window.hellhoundAsciiStream.update({ paused: true });
+    } else if (nextMode === "hero") {
+      window.hellhoundAsciiStream.update({ paused: false, intensity: 1, beam: 1, flare: 1, glyphs: 1 });
+    } else {
+      window.hellhoundAsciiStream.update({ paused: false, intensity: 0.62, beam: 0.48, flare: 0.42, glyphs: 0.85 });
+    }
   }
 }
 
 (function initBackgroundEngines() {
-  const isDeepRoute = /^#\/.+/.test(window.location.hash || "") || /^#(team|doctrine|why|triops|capabilities|domains|contact)/.test(window.location.hash || "");
   const isBootingNow = document.documentElement.classList.contains("booting");
-  if (isDeepRoute) {
-    ensureLiquidChromeMounted();
-  }
-
   const heroCv = document.getElementById("hero-ascii");
   if (heroCv && typeof window.createAsciiStream === "function") {
     const monoFont = getComputedStyle(document.documentElement).getPropertyValue("--mono").trim() || '"Geist Mono", monospace';
@@ -2564,13 +2550,6 @@ function initBootSequence() {
     if (brandText && !brandText.dataset.fx) fx(brandText);
     startHeroActivity();
     syncBackgroundEngineStates();
-    // Warm LiquidChrome quietly after hero entrance settles so scrolling down is instant
-    setTimeout(() => {
-      const heroStage = document.getElementById("hero-stage");
-      const heroCovers = (activeSpaView || "home") === "home" && heroStage && window.scrollY < heroStage.offsetHeight * 0.45;
-      ensureLiquidChromeMounted(Boolean(heroCovers));
-      syncBackgroundEngineStates();
-    }, 450);
   };
   window.__finishBootSequence = finishBootNow;
 
@@ -2615,6 +2594,8 @@ function initBootSequence() {
       // Step 2: Glide cleanly into top-left header position + Anime.js hero choreography
       setTimeout(() => {
         document.documentElement.classList.add("boot-revealing");
+        lastAsciiMode = null;
+        syncBackgroundEngineStates();
         if (window.hellhoundAsciiStream && typeof window.hellhoundAsciiStream.update === "function") {
           window.hellhoundAsciiStream.update({ paused: false, resetIntro: true });
         }

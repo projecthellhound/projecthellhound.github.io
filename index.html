@@ -42,8 +42,8 @@ if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").mat
 <div id="boot-overlay" class="boot-overlay" aria-hidden="true">
   <div class="boot-grid-bg"></div>
 </div>
+<div class="hero-ascii-wrap site-ascii-bg" id="bg-ascii" aria-hidden="true"><canvas id="hero-ascii"></canvas></div>
 <div class="grid-overlay" aria-hidden="true"></div>
-<div id="bg-liquid" class="liquid-chrome liquid-chrome-bg" aria-hidden="true"><canvas class="liquid-chrome__canvas"></canvas></div>
 <div id="glow" aria-hidden="true"></div>
 
 <header class="top">
@@ -335,9 +335,6 @@ if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").mat
 <main>
 <div class="spa-view" id="view-home" data-route="home">
 <section class="hero-stage" id="hero-stage">
-  <div class="hero-ascii-wrap" aria-hidden="true">
-    <canvas id="hero-ascii"></canvas>
-  </div>
   <div class="hero wrap">
     <h1>We build what we think.</h1>
     <div class="typed" aria-live="off">We build <b id="typed"></b><span class="caret"></span></div>
@@ -445,7 +442,7 @@ if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").mat
     </div>
   </div>
 
-  <!-- Transparent Full-Width 3D Sphere Stage directly over #bg-liquid -->
+  <!-- Transparent Full-Width 3D Sphere Stage directly over #bg-ascii -->
   <div class="projects-globe-stage" id="infinite-menu-host"></div>
 </section>
 </div>
@@ -473,7 +470,8 @@ if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").mat
         <h3>Partnering With TriOps Security</h3>
         <p>Because enterprise engagements demand that exact same structured tool management, repeatability, and verified pipelines at scale, Project Hellhound became the open R&amp;D wing and strategic partner alongside TriOps Security&#39;s enterprise capabilities.</p>
         <div class="about-evo-footer">
-          <a class="about-inline-pill" href="#/triops"><span>Explore TriOps Alliance</span><span class="about-inline-pill-arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="about-inline-pill" href="https://triopsecurity.com/" target="_blank" rel="noopener"><span>Visit TriOps Security</span><span class="about-inline-pill-arrow" aria-hidden="true">&#8599;</span></a>
+          <a class="about-inline-pill" href="#/triops"><span>Alliance Overview</span><span class="about-inline-pill-arrow" aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
     </div>
@@ -486,7 +484,7 @@ if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").mat
   </div>
 </section>
 
-<!-- Leadership Section (Hanging straight from horizontal rail over #bg-liquid) -->
+<!-- Leadership Section (Hanging straight from horizontal rail over #bg-ascii) -->
 <section id="team" class="founder">
   <div class="wrap">
     <h2 class="reveal">Leadership</h2>
@@ -843,11 +841,11 @@ if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").mat
         </div>
       </div>
     </div>
+    <div class="pd-footer-wordmark" aria-hidden="true">Project Hellhound</div>
   </div>
 </footer>
 <script src="assets/anime.umd.min.js"></script>
 <script src="assets/ascii-stream.js"></script>
-<script src="assets/liquid-chrome.js"></script>
 <script src="assets/magic-bento.js"></script>
 <script src="assets/magnet.js"></script>
 <script src="assets/action-search.js"></script>
