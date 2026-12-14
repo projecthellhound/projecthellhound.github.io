@@ -2193,7 +2193,7 @@ function syncBackgroundEngineStates() {
     } else if (nextMode === "hero") {
       window.hellhoundAsciiStream.update({ paused: false, intensity: 1, beam: 1, flare: 1, glyphs: 1 });
     } else {
-      window.hellhoundAsciiStream.update({ paused: false, intensity: 0.62, beam: 0.48, flare: 0.42, glyphs: 0.85 });
+      window.hellhoundAsciiStream.update({ paused: false, intensity: 0.72, beam: 0.62, flare: 0.55, glyphs: 0.88 });
     }
   }
 }
