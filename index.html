@@ -68,8 +68,8 @@ if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").mat
                 <span class="mega-item-desc">Headless Chromium SPA DOM rehydration &amp; concurrent crawler</span>
               </a>
               <a class="mega-item" href="#dossier-bounty-hunter" onclick="openDossier('bounty-hunter');closeAllNavMenus();return false;">
-                <span class="mega-item-name">Bounty Hunter</span>
-                <span class="mega-item-desc">Autonomous multi-turn agent for verified exploit triage</span>
+                <span class="mega-item-name">Bounty Hunter (Community)</span>
+                <span class="mega-item-desc">Modular open-source AI recon &amp; testing core for extensions</span>
               </a>
               <a class="mega-item" href="#dossier-cmdmap" onclick="openDossier('cmdmap');closeAllNavMenus();return false;">
                 <span class="mega-item-name">CMDMap</span>
@@ -127,6 +127,10 @@ if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").mat
                 <span class="mega-item-name">Reaper</span>
                 <span class="mega-item-desc">Built on Bounty Hunter (Beast) for scoped enterprise VAPT engagements</span>
               </a>
+              <a class="mega-item" href="#dossier-bounty-hunter-enterprise" onclick="openDossier('bounty-hunter-enterprise');closeAllNavMenus();return false;">
+                <span class="mega-item-name">Bounty Hunter (Enterprise)</span>
+                <span class="mega-item-desc">Full autonomous engine &amp; Desktop GUI for TriOps Security</span>
+              </a>
             </div>
           </div>
 
@@ -163,7 +167,7 @@ if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").mat
               </a>
               <a class="mega-item" href="#/projects" onclick="closeAllNavMenus();">
                 <span class="mega-item-name">3D Tool Ecosystem</span>
-                <span class="mega-item-desc">11 open-source utilities &amp; 5 private R&amp;D systems</span>
+                <span class="mega-item-desc">11 open-source utilities &amp; 6 private R&amp;D systems</span>
               </a>
             </div>
           </div>
@@ -289,7 +293,7 @@ if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").mat
         </a>
         <a class="mobile-nav-link" href="#/projects?cat=Private" onclick="closeMobileNav();">
           <span class="mobile-nav-link-title">Private R&amp;D Systems</span>
-          <span class="mobile-nav-link-desc">Oryn, Ghost ASM, Roxz, Sentinel &amp; Reaper</span>
+          <span class="mobile-nav-link-desc">Oryn, Ghost ASM, Roxz, Sentinel, Reaper &amp; Bounty Hunter (Enterprise)</span>
         </a>
         <a class="mobile-nav-link" href="#capabilities" onclick="closeMobileNav();">
           <span class="mobile-nav-link-title">Capabilities &amp; Domains</span>
@@ -389,7 +393,7 @@ if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").mat
       <a class="portal-card" href="#/projects">
         <span class="portal-tag">OPEN-SOURCE ARSENAL &amp; R&amp;D</span>
         <h3>3D Arsenal Globe &amp; Tools</h3>
-        <p>Spin the full-viewport 3D globe of Project Hellhound tools, open technical dossiers, and explore private R&amp;D platforms (Oryn, Ghost ASM, Roxz, Sentinel &amp; Reaper).</p>
+        <p>Spin the full-viewport 3D globe of Project Hellhound tools, open technical dossiers, and explore private R&amp;D platforms (Oryn, Ghost ASM, Roxz, Sentinel, Reaper &amp; Bounty Hunter Enterprise).</p>
         <span class="portal-cta">Open Projects Page &rarr;</span>
       </a>
       <a class="portal-card" href="#/about">
@@ -669,9 +673,9 @@ if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").mat
             <span class="pd-cell-name">Hellhound Spider</span>
             <span class="pd-cell-desc">Dual-engine headless SPA crawler &amp; route discovery</span>
           </a>
-          <a class="pd-cell" href="#dossier-bounty-hunter" onclick="openDossier('bounty-hunter')">
-            <span class="pd-cell-name">Bounty Hunter</span>
-            <span class="pd-cell-desc">Autonomous exploit triage agent with PoC verification</span>
+          <a class="pd-cell" href="#dossier-bounty-hunter" onclick="openDossier('bounty-hunter');return false;">
+            <span class="pd-cell-name">Bounty Hunter (Community)</span>
+            <span class="pd-cell-desc">Modular AI recon core built for community extension</span>
           </a>
           <a class="pd-cell" href="#dossier-cmdmap" onclick="openDossier('cmdmap')">
             <span class="pd-cell-name">CMDMap</span>
@@ -700,11 +704,11 @@ if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").mat
             <span class="pd-cell-name">Ghost ASM</span>
             <span class="pd-cell-desc">Continuous perimeter &amp; shadow IT asset mapping</span>
           </div>
-          <div class="pd-cell">
-            <span class="pd-cell-badge">PROVING GROUND</span>
-            <span class="pd-cell-name">HellCorp Range</span>
-            <span class="pd-cell-desc">Enterprise vulnerable multi-tier simulation lab</span>
-          </div>
+          <a class="pd-cell" href="#dossier-bounty-hunter-enterprise" onclick="openDossier('bounty-hunter-enterprise');return false;">
+            <span class="pd-cell-badge">COMMERCIAL RELEASE SOON</span>
+            <span class="pd-cell-name">Bounty Hunter (Enterprise)</span>
+            <span class="pd-cell-desc">Full autonomous recon-to-exploit, GUI &amp; Brain engine</span>
+          </a>
           <a class="pd-cell pd-cell-cta" href="https://triopsecurity.com/" target="_blank" rel="noopener">
             <span class="pd-cell-name">TriOps Portal</span>
             <span class="pd-cell-arrow">&rarr;</span>
@@ -771,7 +775,7 @@ if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").mat
         <h4 class="pd-footer-heading">Open Source Arsenal</h4>
         <ul class="pd-footer-links">
           <li><a href="#dossier-Hellhound-Spider" onclick="openDossier('Hellhound-Spider')">Hellhound Spider</a></li>
-          <li><a href="#dossier-bounty-hunter" onclick="openDossier('bounty-hunter')">Bounty Hunter</a></li>
+          <li><a href="#dossier-bounty-hunter" onclick="openDossier('bounty-hunter');return false;">Bounty Hunter (Community)</a></li>
           <li><a href="#dossier-cmdmap" onclick="openDossier('cmdmap')">CMDMap</a></li>
           <li><a href="#dossier-X5Sentry" onclick="openDossier('X5Sentry')">X5Sentry</a></li>
           <li><a href="#dossier-Agent389" onclick="openDossier('Agent389')">Agent389</a></li>
@@ -798,6 +802,7 @@ if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").mat
           <li><a href="#dossier-Roxz" onclick="openDossier('Roxz');return false;">Roxz</a></li>
           <li><a href="#dossier-Oryn" onclick="openDossier('Oryn');return false;">Oryn &amp; Sentinel</a></li>
           <li><a href="#dossier-Reaper" onclick="openDossier('Reaper');return false;">Reaper VAPT</a></li>
+          <li><a href="#dossier-bounty-hunter-enterprise" onclick="openDossier('bounty-hunter-enterprise');return false;">Bounty Hunter (Enterprise)</a></li>
         </ul>
       </div>
 
@@ -949,7 +954,7 @@ if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").mat
             <h3 class="mb-domain-title">Autonomous Exploitation Agents</h3>
             <p class="mb-domain-desc">Chain recon outputs into headless browser verification, filter classification state machines, and cross-origin CSRF exploit validation.</p>
             <div class="xbow-domain-tools mb-domain-pills">
-              <button type="button" class="xbow-tool-pill" onclick="openDossier('bounty-hunter', this)"><img src="assets/tools/bounty-hunter.png" alt="">Bounty Hunter</button>
+              <button type="button" class="xbow-tool-pill" onclick="openDossier('bounty-hunter', this)"><img src="assets/tools/bounty-hunter.png" alt="">Bounty Hunter (Community)</button>
               <button type="button" class="xbow-tool-pill" onclick="openDossier('X5Sentry', this)"><img src="assets/tools/x5sentry.png" alt="">X5Sentry</button>
               <button type="button" class="xbow-tool-pill" onclick="openDossier('CrossForge', this)"><img src="assets/tools/crossforge.png" alt="">CrossForge</button>
             </div>
@@ -974,15 +979,16 @@ if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").mat
           colSpan: 2,
           rowSpan: 1,
           customHtml: `
-            <div class="mb-domain-kicker"><span>PRIVATE R&amp;D PLATFORMS</span><span>5 SYSTEMS</span></div>
+            <div class="mb-domain-kicker"><span>PRIVATE R&amp;D PLATFORMS</span><span>6 SYSTEMS</span></div>
             <h3 class="mb-domain-title">Next-Gen Autonomous Systems</h3>
-            <p class="mb-domain-desc">Private platforms for autonomous engineering, attack surface mapping, VAPT automation, geospatial OSINT, and cloud SSRF.</p>
+            <p class="mb-domain-desc">Private platforms for autonomous engineering, attack surface mapping, VAPT automation, geospatial OSINT, cloud SSRF, and commercial exploitation.</p>
             <div class="xbow-domain-tools mb-domain-pills">
               <button type="button" class="xbow-tool-pill" onclick="openDossier('Oryn', this)"><img src="assets/tools/oryn.png" alt="">Oryn</button>
               <button type="button" class="xbow-tool-pill" onclick="openDossier('Ghost', this)"><img src="assets/tools/ghost.png" alt="">Ghost ASM</button>
               <button type="button" class="xbow-tool-pill" onclick="openDossier('Roxz', this)"><img src="assets/tools/roxz.png" alt="">Roxz</button>
               <button type="button" class="xbow-tool-pill" onclick="openDossier('Sentinal', this)"><img src="assets/tools/sentinal.png" alt="">Sentinel</button>
               <button type="button" class="xbow-tool-pill" onclick="openDossier('Reaper', this)"><img src="assets/tools/reaper.png" alt="">Reaper</button>
+              <button type="button" class="xbow-tool-pill" onclick="openDossier('bounty-hunter-enterprise', this)"><img src="assets/tools/bounty-hunter.png" alt="">Bounty Hunter (Enterprise)</button>
             </div>
           `
         }

@@ -37,27 +37,27 @@ const projects = [
   },
   {
     repo: "bounty-hunter",
-    name: "Bounty Hunter",
+    name: "Bounty Hunter (Community)",
     glyph: "BH",
     logo: "assets/tools/bounty-hunter.png",
     fit: "contain",
     cat: "Offensive security",
     creator: "l4zz3rj0d",
-    status: "Active development",
-    tagline: "Autonomous bug bounty engine chaining multi-step reconnaissance, exploit generation, and reporting.",
-    quickCmd: "curl -fsSL https://raw.githubusercontent.com/projecthellhound/bounty-hunter/main/install.sh | bash",
+    status: "Open Source · AGPL-3.0",
+    tagline: "Modular open-source AI recon partner & offensive testing assistant — scoped discovery, OSINT, and custom payload generation built for community extension.",
+    quickCmd: "git clone https://github.com/projecthellhound/bounty-hunter.git && cd bounty-hunter && python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt && pip install -e .",
     installMethods: [
-      { key: "curl", label: "cURL One-Liner", cmd: "curl -fsSL https://raw.githubusercontent.com/projecthellhound/bounty-hunter/main/install.sh | bash" },
-      { key: "git", label: "git clone", cmd: "git clone https://github.com/projecthellhound/bounty-hunter.git && cd bounty-hunter && ./install.sh" }
+      { key: "git", label: "git clone + venv", cmd: "git clone https://github.com/projecthellhound/bounty-hunter.git && cd bounty-hunter && python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt && pip install -e ." },
+      { key: "toolchain", label: "Recon Binaries", cmd: "go install github.com/projectdiscovery/pdtm/cmd/pdtm@latest && pdtm -ia" }
     ],
     stats: [
-      { label: "Agent Codename", val: "Beast" },
-      { label: "Training Base", val: "15k+ Disclosed H1 Reports" },
-      { label: "Verification", val: "Real Exploit Proof" }
+      { label: "Edition & License", val: "Community · AGPL-3.0" },
+      { label: "Architecture", val: "Modular Tool Dispatch" },
+      { label: "LLM Backends", val: "NVIDIA NIM / Ollama / APIs" }
     ],
-    overview: "Bounty Hunter is an autonomous offensive penetration testing engine that bridges the gap between passive scanning and active exploit validation. Instead of drowning researchers in unverified alerts, the agent formulates an attack strategy, invokes appropriate tools, and autonomously chains findings.\n\nIt proves XSS via headless browser alert triggers, SSRF through cloud IAM metadata verification, and IDOR through multi-account privilege testing. Features a persistent per-target blackboard architecture (~/.beast/targets/) and automated markdown report generation.",
-    why: "Repetitive recon and manual validation waste hours during bug bounty hunts. Bounty Hunter automates the end-to-end offensive workflow, validating bugs before human submission.",
-    caps: ["Autonomous Attack Chaining", "Real Exploit Proofs", "15k+ Disclosed H1 Training", "Persistent Case Blackboard", "Headless Browser Validation"]
+    overview: "Bounty Hunter (Community) is the open-source, modular Beast edition (AGPL-3.0) built as an AI recon partner and offensive testing assistant. Because every capability lives in a clean module registry and dispatch pipeline, anyone in the community can extend it with custom scanners, exploit modules, validation hooks, or whatever offensive workflows they want to build.\n\nOut of the box, it chains scoped subdomain/port/content/JS reconnaissance and passive OSINT with AI-assisted payload, script, and PoC generation for authorized testing — protected by an unconditional code-level scope gate, per-host rate limiter, circuit breaker, and deduplication guard. Works inside an interactive TUI with free NVIDIA NIM credits, offline Ollama models, Claude, Gemini, or OpenAI.",
+    why: "Researchers need a transparent, extensible AI workbench they truly own. Keeping Beast's modular core open source lets the community freely audit the guardrails and grow the platform back into custom exploitation workflows.",
+    caps: ["Modular Core (Extend to Exploitation)", "Scoped Recon, JS & Passive OSINT", "Payload, Script & PoC Generation", "Unconditional Scope & Rate Guards", "NVIDIA NIM / Ollama / Multi-LLM"]
   },
   {
     repo: "JARVIS",
@@ -362,6 +362,31 @@ const projects = [
     overview: "Reaper is a private offensive security platform engineered on top of the Bounty Hunter (Beast) autonomous execution engine, purposefully adapted for formal Vulnerability Assessment and Penetration Testing (VAPT) rather than bug bounty hunting.\n\nInstead of optimizing solely for standalone bounty findings across public programs, Reaper conducts methodical, full-scope testing across enterprise applications, internal services, and authenticated role boundaries — producing structured audit verification and remediation-ready evidence.",
     why: "Bounty Hunter (Beast) optimizes for high-severity standalone bug bounty findings, while enterprise VAPT demands complete asset coverage, role-matrix validation, and auditable assessment reporting.",
     caps: ["Built on Bounty Hunter (Beast)", "Full-Scope VAPT Automation", "Authenticated Role Coverage", "Structured VAPT Evidence", "Private R&D"]
+  },
+  {
+    repo: "bounty-hunter-enterprise",
+    name: "Bounty Hunter (Enterprise)",
+    glyph: "BE",
+    logo: "assets/tools/bounty-hunter.png",
+    fit: "contain",
+    isPrivate: true,
+    cat: "Private & In Dev",
+    creator: "l4zz3rj0d",
+    status: "Private / Commercial Launch Soon",
+    privatePath: "Private — TriOps Security Commercial Edition",
+    privateStatusText: "Private / Commercial Launch Soon (TriOps Security)",
+    privateNotice: "Private Enterprise Product — Evolved from open-source Beast and maintained privately for TriOps Security ahead of its upcoming commercial launch.",
+    externalUrl: "https://triopsecurity.com/",
+    externalLabel: "TriOps Security Portal",
+    tagline: "Full autonomous bug bounty & attack-chaining engine built privately for TriOps Security — recon → exploit → verify → report with Desktop GUI & The Brain.",
+    stats: [
+      { label: "Commercial Wing", val: "TriOps Security" },
+      { label: "Training Base", val: "15k+ Disclosed H1 Reports" },
+      { label: "Surfaces", val: "Desktop GUI + Brain + TUI + CI" }
+    ],
+    overview: "Bounty Hunter (Enterprise) is the private commercial edition of Beast engineered for TriOps Security ahead of its upcoming commercial launch. While the open-source Community edition gives researchers a modular AI recon core to build on, the Enterprise platform houses the full proprietary autonomous exploitation stack.\n\nIt runs the complete end-to-end pipeline — recon → exploit → verify → report — across 100+ integrated tools and 30 specialized hunting skills. Capabilities include Playwright headless DOM XSS confirmation, cloud IAM metadata SSRF extraction, multi-account IDOR/BOLA session swapping, JWT forgery, 15k+ HackerOne disclosed-report learning (HexBrain), strict verify_finding evidence/verification gates, and unconditional scope enforcement.\n\nShips with the full Desktop GUI (beast --gui) powered by The Brain live knowledge graph, interactive guard approvals, plus TUI and headless CI automation modes.",
+    why: "Taking Beast from an open-source research engine to a production commercial platform required full-chain autonomous exploitation, multi-session privilege testing, Desktop GUI + Brain orchestration, and HexBrain report memory — all now developed privately for TriOps Security's upcoming commercial release.",
+    caps: ["Autonomous Recon → Exploit → Verify → Report", "Desktop GUI & The Brain Knowledge Graph", "15k+ H1 Report Learning (HexBrain)", "Playwright XSS, Cloud SSRF & IDOR Proof Gates", "TriOps Security Commercial Product"]
   }
 ];
 
@@ -905,7 +930,7 @@ function openDossier(repo, triggerEl = null) {
     <div class="dossier-install-section">
       <span class="dossier-terminal-label">Access &amp; Release Status</span>
       <div class="dossier-terminal">
-        <code style="white-space:normal;line-height:1.5;overflow-x:visible;color:#cfd4de;">Private / In Development — Repository &amp; binaries are restricted during active R&amp;D</code>
+        <code style="white-space:normal;line-height:1.5;overflow-x:visible;color:#cfd4de;">${p.privateNotice || "Private / In Development — Repository &amp; binaries are restricted during active R&amp;D"}</code>
       </div>
     </div>
   ` : `
@@ -964,7 +989,7 @@ function openDossier(repo, triggerEl = null) {
             <h3 class="dossier-title">${p.name}</h3>
             ${p.status ? `<span class="status live"><span>${p.status}</span></span>` : ""}
           </div>
-          <div class="dossier-repo-path">${p.isPrivate ? "Private — In Development" : `projecthellhound/${p.repo}`}</div>
+          <div class="dossier-repo-path">${p.isPrivate ? (p.privatePath || "Private — In Development") : `projecthellhound/${p.repo}`}</div>
         </div>
       </div>
 
@@ -991,11 +1016,13 @@ function openDossier(repo, triggerEl = null) {
       <div class="dossier-actions">
         <div style="display:flex;align-items:center;gap:.75rem;">
           <span style="font-family:var(--mono);font-size:.78rem;color:var(--muted)">${p.isPrivate ? "STATUS:" : "REPOSITORY:"}</span>
-          <span style="font-family:var(--mono);font-size:.82rem;color:var(--ink)">${p.isPrivate ? "Private / Under Development" : `projecthellhound/${p.repo}`}</span>
+          <span style="font-family:var(--mono);font-size:.82rem;color:var(--ink)">${p.isPrivate ? (p.privateStatusText || "Private / Under Development") : `projecthellhound/${p.repo}`}</span>
         </div>
         <div style="display:flex;align-items:center;gap:.75rem;">
           ${p.isPrivate
-            ? `<a class="dossier-gh-btn" href="#contact" onclick="closeDossier()"><span>Inquire Private Access</span> <span>&rarr;</span></a>`
+            ? (p.externalUrl
+                ? `<a class="dossier-gh-btn" href="${p.externalUrl}" target="_blank" rel="noopener"><span>${p.externalLabel || "TriOps Security Portal"}</span> <span>↗</span></a>`
+                : `<a class="dossier-gh-btn" href="#contact" onclick="closeDossier()"><span>Inquire Private Access</span> <span>&rarr;</span></a>`)
             : `<a class="dossier-gh-btn" href="${ORG + p.repo}" target="_blank" rel="noopener"><span>View on GitHub</span> <span>↗</span></a>`
           }
           <button class="dossier-dismiss-btn" type="button" onclick="closeDossier()">Close</button>
@@ -1152,8 +1179,8 @@ function buildActionSearchItems() {
       label: "Private R&D Systems",
       icon: icons.lock,
       group: "Arsenal",
-      keywords: ["oryn", "ghost", "roxz", "sentinel", "reaper", "bounty hunter", "beast", "vapt", "private"],
-      placeholder: "Filter 5 private systems…",
+      keywords: ["oryn", "ghost", "roxz", "sentinel", "reaper", "bounty hunter", "enterprise", "beast", "triops", "vapt", "private"],
+      placeholder: "Filter 6 private systems…",
       children: privateChildren
     },
     {
@@ -1611,20 +1638,83 @@ function createInfiniteMenu(host, opts = {}) {
     state.count = targetCount;
     state.tiles = sphere(targetCount);
     const nItems = Math.max(1, itemsList.length);
+    const itemKey = idx => {
+      const it = itemsList[idx];
+      return (it && it.image) ? it.image : `#${idx}`;
+    };
+    const distinctImgs = new Set(Array.from({ length: nItems }, (_, idx) => itemKey(idx))).size;
+    const dots = Array.from({ length: targetCount }, (_, i) =>
+      Float32Array.from({ length: targetCount }, (__, j) => dot(state.tiles[i], state.tiles[j]))
+    );
     const usage = new Array(nItems).fill(0);
     state.assign = state.tiles.map(() => -1);
-    state.tiles.forEach((tile, i) => {
-      const near = state.tiles.map((other, j) => [j === i ? -2 : dot(tile, other), j]).sort((a, b) => b[0] - a[0]).slice(0, 6).map(([, j]) => state.assign[j]);
-      let pickIdx = -1;
+    for (let i = 0; i < targetCount; i++) {
+      const row = dots[i];
+      const minUsage = Math.min(...usage);
+      let pickIdx = 0;
+      let bestScore = Infinity;
       for (let k = 0; k < nItems; k++) {
         const cand = (i + k) % nItems;
-        if (near.includes(cand)) continue;
-        if (pickIdx < 0 || usage[cand] < usage[pickIdx]) pickIdx = cand;
+        const candImg = itemKey(cand);
+        let maxSameImgDot = -1;
+        let maxSameItemDot = -1;
+        for (let j = 0; j < i; j++) {
+          const d = row[j];
+          if (state.assign[j] === cand && d > maxSameItemDot) maxSameItemDot = d;
+          if (itemKey(state.assign[j]) === candImg && d > maxSameImgDot) maxSameImgDot = d;
+        }
+        const usageOver = Math.max(0, usage[cand] - minUsage);
+        const score =
+          maxSameImgDot * 20 +
+          maxSameItemDot * 4 +
+          (usageOver > 1 ? usageOver * 12 : usageOver * 1.5);
+        if (score < bestScore) {
+          bestScore = score;
+          pickIdx = cand;
+        }
       }
-      if (pickIdx < 0) pickIdx = i % nItems;
       state.assign[i] = pickIdx;
       usage[pickIdx] += 1;
-    });
+    }
+    if (nItems > 1) {
+      const thresholdDot = Math.min(0.93, 1 - (2.2 * Math.max(1, distinctImgs)) / targetCount);
+      const conflictScore = (idx, cand) => {
+        const row = dots[idx];
+        const candImg = itemKey(cand);
+        let maxImg = -1;
+        let maxItem = -1;
+        for (let j = 0; j < targetCount; j++) {
+          if (j === idx) continue;
+          const d = row[j];
+          if (state.assign[j] === cand && d > maxItem) maxItem = d;
+          if (itemKey(state.assign[j]) === candImg && d > maxImg) maxImg = d;
+        }
+        return { maxImg, score: maxImg * 10 + maxItem };
+      };
+      for (let pass = 0; pass < 4; pass++) {
+        let changed = false;
+        for (let i = 0; i < targetCount; i++) {
+          const cur = state.assign[i];
+          const curInfo = conflictScore(i, cur);
+          if (curInfo.maxImg <= thresholdDot) continue;
+          for (let j = 0; j < targetCount; j++) {
+            if (j === i || state.assign[j] === cur) continue;
+            const other = state.assign[j];
+            if (itemKey(other) === itemKey(cur)) continue;
+            const otherInfo = conflictScore(j, other);
+            const before = Math.max(curInfo.score, otherInfo.score);
+            const after = Math.max(conflictScore(i, other).score, conflictScore(j, cur).score);
+            if (after < before - 0.05) {
+              state.assign[i] = other;
+              state.assign[j] = cur;
+              changed = true;
+              break;
+            }
+          }
+        }
+        if (!changed) break;
+      }
+    }
     const data = new Float32Array(targetCount * 4);
     state.tiles.forEach((tile, i) => data.set([tile[0], tile[1], tile[2], state.assign[i]], i * 4));
     gl.bindBuffer(gl.ARRAY_BUFFER, tileBuffer);
