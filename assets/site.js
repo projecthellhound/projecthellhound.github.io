@@ -391,7 +391,7 @@ const projects = [
 ];
 
 const compactLayout = matchMedia("(max-width: 960px)");
-const reduce = compactLayout.matches || matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* creator avatar builder (legacy / fallback) */
 function avatar(p){
@@ -2329,7 +2329,7 @@ function syncBackgroundEngineStates() {
 (function initBackgroundEngines() {
   const isBootingNow = document.documentElement.classList.contains("booting");
   const heroCv = document.getElementById("hero-ascii");
-  if (!compactLayout.matches && heroCv && typeof window.createAsciiStream === "function") {
+  if (heroCv && typeof window.createAsciiStream === "function") {
     const monoFont = getComputedStyle(document.documentElement).getPropertyValue("--mono").trim() || '"Geist Mono", monospace';
     window.hellhoundAsciiStream = window.createAsciiStream(heroCv, {
       colors: ["#ff1c00", "#ff0800"],

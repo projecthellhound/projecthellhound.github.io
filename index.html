@@ -3,7 +3,7 @@
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-if((window.matchMedia&&window.matchMedia("(max-width: 960px), (prefers-reduced-motion: reduce)").matches)||
+if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)||
    /^#\/.+/.test(window.location.hash||"")||
    /^#(team|doctrine|why|triops|capabilities|domains|contact)/.test(window.location.hash||"")){
   document.documentElement.classList.remove("booting");
@@ -34,7 +34,7 @@ if((window.matchMedia&&window.matchMedia("(max-width: 960px), (prefers-reduced-m
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <noscript><style>.reveal{opacity:1!important;transform:none!important}html.booting .header-bar nav{opacity:1!important}#boot-overlay{display:none!important}</style></noscript>
-<link rel="stylesheet" href="assets/site.css?v=20261228a">
+<link rel="stylesheet" href="assets/site.css?v=20261228b">
 
 </head>
 <body id="top">
@@ -393,13 +393,13 @@ if((window.matchMedia&&window.matchMedia("(max-width: 960px), (prefers-reduced-m
       <a class="portal-card" href="#/projects">
         <span class="portal-tag">OPEN-SOURCE ARSENAL &amp; R&amp;D</span>
         <h3>3D Arsenal Globe &amp; Tools</h3>
-        <p>Browse our tools, read technical dossiers, and explore private R&amp;D platforms.</p>
+        <p>Spin the full-viewport 3D globe of Project Hellhound tools, open technical dossiers, and explore private R&amp;D platforms (Oryn, Ghost ASM, Roxz, Sentinel, Reaper &amp; Bounty Hunter Enterprise).</p>
         <span class="portal-cta">Open Projects Page &rarr;</span>
       </a>
       <a class="portal-card" href="#/about">
         <span class="portal-tag">ORGANIZATION &amp; PEOPLE</span>
         <h3>About Us, Doctrine &amp; Leadership</h3>
-        <p>Read our story, meet all three founders, explore our architecture principles, and see the TriOps Security alliance.</p>
+        <p>Read our story, meet all three founders with interactive 3D security passes, inspect our glassy architecture doctrine, and see the TriOps Security alliance.</p>
         <span class="portal-cta">Open About &amp; Leadership &rarr;</span>
       </a>
     </div>
@@ -443,7 +443,7 @@ if((window.matchMedia&&window.matchMedia("(max-width: 960px), (prefers-reduced-m
     <div>
       <h1>Arsenal &amp; Projects</h1>
       <button type="button" class="btn project-switch" aria-controls="infinite-menu-host" aria-expanded="false">View 3D globe</button>
-      <p class="lead globe-help">Swipe sideways, drag, or use the arrow keys to rotate the globe. Select the center logo to open a project.</p>
+      <p class="lead globe-help">Interactive 3D arsenal globe floating openly over Project Hellhound. Drag to rotate, use arrow keys, or click the active node to inspect its full technical dossier.</p>
     </div>
   </div>
 
@@ -853,14 +853,13 @@ if((window.matchMedia&&window.matchMedia("(max-width: 960px), (prefers-reduced-m
 </footer>
 <script src="assets/anime.umd.min.js"></script>
 <script src="assets/ascii-stream.js?v=20261214a"></script>
-<script src="assets/magic-bento.js?v=20261214a"></script>
+<script src="assets/magic-bento.js?v=20261228b"></script>
 <script src="assets/magnet.js?v=20261214a"></script>
 <script src="assets/action-search.js?v=20261214a"></script>
-<script src="assets/site.js?v=20261228a"></script>
+<script src="assets/site.js?v=20261228b"></script>
 <script>
   if (typeof window.createMagicBento === 'function') {
     window.createMagicBento(document.getElementById('magic-bento-offense'), {
-      disableAnimations: compactLayout.matches,
       columns: 4,
       rowHeight: 200,
       gap: 12,
@@ -919,7 +918,6 @@ if((window.matchMedia&&window.matchMedia("(max-width: 960px), (prefers-reduced-m
     });
 
     window.createMagicBento(document.getElementById('magic-bento-domains'), {
-      disableAnimations: compactLayout.matches,
       columns: 4,
       rowHeight: 244,
       autoRowHeight: true,
@@ -1039,18 +1037,6 @@ window.mountLeadershipLanyards = async function mountLeadershipLanyards() {
   const firstHost = document.getElementById('lanyard-sree');
   if (!firstHost || firstHost.offsetParent === null) return;
   lanyardsMounted = true;
-
-  if (compactLayout.matches) {
-    for (const leader of leaders) {
-      const portrait = new Image();
-      portrait.loading = 'lazy';
-      portrait.alt = '';
-      portrait.src = leader.photo;
-      document.getElementById(leader.elId).appendChild(portrait);
-    }
-    document.querySelector('.leadership-sub span').hidden = true;
-    return;
-  }
 
   const { createLanyard } = await import('./assets/lanyard.js');
   leaders.forEach((leader, idx) => {

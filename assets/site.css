@@ -3375,25 +3375,30 @@ section h2{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.02em;margin-botto
     max-height:calc(100dvh - 5.5rem);overscroll-behavior:contain
   }
   .mobile-nav-group,.mobile-nav-actions{flex-shrink:0}
-  .reveal,.magic-bento[data-intro] .magic-bento__cell{opacity:1;transform:none;transition:none}
-  .site-ascii-bg{background:radial-gradient(ellipse at 95% 28%,rgba(255,68,25,.14),transparent 60%)}
-  #hero-ascii,.caret{display:none}
+  .magic-bento[data-intro] .magic-bento__cell{opacity:1;transform:none;transition:none}
+  .hero-ascii-wrap.site-ascii-bg::after{opacity:1}
   .hero-stage{min-height:0;margin-top:0;padding:0}
+  .hero .stats{text-shadow:0 1px 4px #000,0 0 12px #000}
   .hero{padding-block:clamp(3rem,9svh,6rem) 2.25rem}
-  .hero h1{font-size:clamp(2.15rem,9vw,3.5rem);text-wrap:balance}
-  .typed{min-height:0;line-height:1.4}
+  .hero h1{font-size:clamp(2.15rem,9vw,3.5rem);line-height:1.2;text-wrap:balance}
+  .typed{min-height:2.8em;line-height:1.4}
   .stat span{color:#bac1cc;text-wrap:balance}
   .xbow-band{padding:2.5rem 0}
   .xbow-band-head{margin-bottom:1.25rem}
   .xbow-band-lead,.hero .lead{font-size:.96rem;line-height:1.55}
-  /* Replace the animated illustrations and fixed grid spans with flowing copy. */
+  /* Let captions wrap below each chart without the desktop row spans. */
   .magic-bento{
     grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))!important;
     grid-auto-rows:auto!important
   }
   .magic-bento__cell{grid-area:auto!important}
-  .magic-bento__card{backdrop-filter:none}
-  .magic-bento__visual{display:none}
+  .magic-bento__visual{flex:0 0 128px}
+  .magic-bento__visual:has(.magic-bento__collab,.magic-bento__flow){
+    container-type:normal;flex:0 0 auto
+  }
+  .magic-bento__flow-name,.magic-bento__flow-meta{white-space:normal;overflow-wrap:anywhere}
+  .magic-bento__step{height:auto;min-height:33px}
+  .magic-bento__cursor--primary{left:48%}
   .magic-bento__text{margin-top:0}
   .magic-bento__label{color:var(--ember);white-space:normal}
   .magic-bento[data-autohide] :is(.magic-bento__title,.magic-bento__description){display:block;overflow:visible}
@@ -3414,8 +3419,6 @@ section h2{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.02em;margin-botto
   }
   .project-directory strong{display:block;color:var(--ink);font-size:1.06rem;margin-bottom:.35rem}
   .project-directory strong::after{content:"→";float:right;color:var(--ember)}
-  .leader-lanyard-viewport:has(>img){height:auto;text-align:center;padding-top:1.25rem}
-  .leader-lanyard-viewport>img{width:8rem;height:8rem;object-fit:cover;border-radius:50%;border:1px solid var(--line)}
   .dossier-modal{background:#101217}
   .morph-dialog-scroll{max-height:88dvh;overscroll-behavior:contain;overflow-wrap:anywhere}
   .morph-dialog-scroll>*{flex-shrink:0}

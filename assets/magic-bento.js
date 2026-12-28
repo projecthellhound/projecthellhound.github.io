@@ -717,12 +717,22 @@
     };
 
     if (playIntro && typeof IntersectionObserver !== 'undefined') {
+      // On a tall phone layout, start each illustration near the viewport.
+      const perCard = window.matchMedia('(max-width: 960px)').matches;
       const gate = new IntersectionObserver((entries, obs) => {
-        if (!entries.some(e => e.isIntersecting)) return;
-        obs.disconnect();
-        enter();
-      }, { threshold: 0.12 });
-      gate.observe(root);
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          obs.unobserve(entry.target);
+          if (perCard) {
+            entered = true;
+            entry.target.dataset.state = 'in';
+          } else {
+            enter();
+          }
+        }
+      }, perCard ? { rootMargin: '140px 0px' } : { threshold: 0.12 });
+      if (perCard) cells.forEach(cell => gate.observe(cell));
+      else gate.observe(root);
     } else {
       cells.forEach(c => {
         c.style.setProperty('--mb-delay', '0ms');
