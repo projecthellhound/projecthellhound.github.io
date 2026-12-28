@@ -3375,7 +3375,24 @@ section h2{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.02em;margin-botto
     max-height:calc(100dvh - 5.5rem);overscroll-behavior:contain
   }
   .mobile-nav-group,.mobile-nav-actions{flex-shrink:0}
-  .magic-bento[data-intro] .magic-bento__cell{opacity:1;transform:none;transition:none}
+  /* Avoid filtering the moving WebGL canvas separately behind every card. */
+  .magic-bento__card,.portal-card,.contact-card{
+    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(10,10,12,.64)
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .reveal:not(.in),.magic-bento[data-intro] .magic-bento__cell:not([data-state="in"]){
+      opacity:.55;transform:translateY(12px)
+    }
+    .reveal.in,.magic-bento[data-intro] .magic-bento__cell[data-state="in"]{
+      opacity:1;transform:none;
+      transition:opacity .24s ease-out,transform .34s cubic-bezier(.2,.8,.2,1)
+    }
+    .magic-bento[data-motion] .magic-bento__chart-line{animation-delay:0s;animation-duration:.65s}
+    .magic-bento[data-motion] .magic-bento__chart-area{animation-delay:.18s;animation-duration:.4s}
+    .magic-bento[data-motion] .magic-bento__bar{animation-delay:calc(var(--i) * 26ms);animation-duration:.48s}
+    .magic-bento[data-motion] .magic-bento__hub-node{animation-delay:calc(var(--i) * 36ms)}
+    .magic-bento[data-motion] .magic-bento__hub-links line{animation-delay:0s}
+  }
   .hero-ascii-wrap.site-ascii-bg::after{opacity:1}
   .hero-stage{min-height:0;margin-top:0;padding:0}
   .hero .stats{text-shadow:0 1px 4px #000,0 0 12px #000}

@@ -745,11 +745,23 @@
       if (visible) { dirty = true; wake(); }
     }).observe(root);
 
-    window.addEventListener('pointermove', e => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.inside = true; wake(); }, { passive: true });
-    window.addEventListener('pointerdown', e => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.inside = true; pointer.down = cardIndex(e.target); wake(); }, { passive: true });
+    // A swipe has no hover position. Taps still trigger the click wave below.
+    const trackPointer = e => {
+      if (e.pointerType === 'touch') return;
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      pointer.inside = true;
+      if (e.type === 'pointerdown') pointer.down = cardIndex(e.target);
+      wake();
+    };
+    window.addEventListener('pointermove', trackPointer, { passive: true });
+    window.addEventListener('pointerdown', trackPointer, { passive: true });
     window.addEventListener('pointerup', () => { if (pointer.down >= 0) { pointer.down = -1; wake(); } }, { passive: true });
     window.addEventListener('pointercancel', () => { if (pointer.down >= 0) { pointer.down = -1; wake(); } }, { passive: true });
-    window.addEventListener('scroll', () => { dirty = true; wake(); }, { passive: true, capture: true });
+    window.addEventListener('scroll', () => {
+      dirty = true;
+      if (pointer.inside || wave.t >= 0) wake();
+    }, { passive: true, capture: true });
     document.addEventListener('pointerout', e => { if (!e.relatedTarget) { pointer.inside = false; pointer.down = -1; wake(); } });
     root.addEventListener('click', e => {
       const idx = cardIndex(e.target);

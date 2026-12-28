@@ -701,12 +701,15 @@ function fx(el){
   });
 }
 
-/* scroll reveal (powered by Anime.js when available) */
+/* Start mobile CSS transitions before the content reaches the viewport. */
+const revealOptions = compactLayout.matches
+  ? { rootMargin: "96px 0px", threshold: 0 }
+  : { threshold: .12 };
 const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) {
     const target = e.target;
     io.unobserve(target);
-    if (ANIME && !reduce) {
+    if (ANIME && !reduce && !compactLayout.matches) {
       const delay = parseInt(target.dataset.animDelay || "0", 10);
       target.style.transition = "none";
       target.classList.add("in");
@@ -727,7 +730,7 @@ const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.
       target.classList.add("in");
     }
   }
-}), { threshold: .12 }) : null;
+}), revealOptions) : null;
 function watch(el, delay){
   if (reduce || !io) { el.classList.add("in"); return; }
   if (ANIME && !reduce) {
@@ -2308,11 +2311,8 @@ function syncBackgroundEngineStates() {
   const heroCoversScreen = onHome && heroInView && (!heroStage || window.scrollY < heroStage.offsetHeight * 0.45);
 
   const nextMode = (isBooting && !isBootRevealing) ? "paused" : (heroCoversScreen ? "hero" : "dimmed");
-  if (bgWrap) {
-    bgWrap.classList.toggle("is-dimmed", nextMode === "dimmed");
-  }
-
   if (nextMode === lastAsciiMode) return;
+  if (bgWrap) bgWrap.classList.toggle("is-dimmed", nextMode === "dimmed");
   lastAsciiMode = nextMode;
 
   if (window.hellhoundAsciiStream && typeof window.hellhoundAsciiStream.update === "function") {
@@ -2371,7 +2371,7 @@ function syncBackgroundEngineStates() {
       burst: 1,
       seed: 0,
       paused: isBootingNow,
-      quality: 1
+      quality: compactLayout.matches ? 0.8 : 1
     });
   }
 
