@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en" class="booting">
 <head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)||
+if((window.matchMedia&&window.matchMedia("(max-width: 960px), (prefers-reduced-motion: reduce)").matches)||
    /^#\/.+/.test(window.location.hash||"")||
    /^#(team|doctrine|why|triops|capabilities|domains|contact)/.test(window.location.hash||"")){
   document.documentElement.classList.remove("booting");
 }
 </script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project Hellhound — We build what we think</title>
 <meta name="description" content="Project Hellhound builds autonomous offensive security tools, exploit automation systems, and security engineering frameworks.">
 <meta name="keywords" content="Project Hellhound, TriOps Security, offensive security, bug bounty, autonomous agents, pentesting, OSINT, l4zz3rj0d">
@@ -34,7 +34,7 @@ if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").mat
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <noscript><style>.reveal{opacity:1!important;transform:none!important}html.booting .header-bar nav{opacity:1!important}#boot-overlay{display:none!important}</style></noscript>
-<link rel="stylesheet" href="assets/site.css?v=20261214a">
+<link rel="stylesheet" href="assets/site.css?v=20261228a">
 
 </head>
 <body id="top">
@@ -282,14 +282,14 @@ if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").mat
   <!-- Mobile Navigation Drawer -->
   <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
     <div class="mobile-nav-group">
-      <button class="mobile-nav-group-btn" type="button" onclick="toggleMobileNavGroup(this)" aria-expanded="true">
+      <button class="mobile-nav-group-btn" type="button" onclick="toggleMobileNavGroup(this)" aria-expanded="false">
         <span>Projects &amp; Arsenal</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
       </button>
-      <div class="mobile-nav-group-list open">
+      <div class="mobile-nav-group-list">
         <a class="mobile-nav-link" href="#/projects" onclick="closeMobileNav();">
-          <span class="mobile-nav-link-title">3D Projects Globe</span>
-          <span class="mobile-nav-link-desc">Interactive 3D showcase of all public tools</span>
+          <span class="mobile-nav-link-title">All Projects</span>
+          <span class="mobile-nav-link-desc">Browse public tools and private R&amp;D</span>
         </a>
         <a class="mobile-nav-link" href="#/projects?cat=Private" onclick="closeMobileNav();">
           <span class="mobile-nav-link-title">Private R&amp;D Systems</span>
@@ -393,13 +393,13 @@ if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").mat
       <a class="portal-card" href="#/projects">
         <span class="portal-tag">OPEN-SOURCE ARSENAL &amp; R&amp;D</span>
         <h3>3D Arsenal Globe &amp; Tools</h3>
-        <p>Spin the full-viewport 3D globe of Project Hellhound tools, open technical dossiers, and explore private R&amp;D platforms (Oryn, Ghost ASM, Roxz, Sentinel, Reaper &amp; Bounty Hunter Enterprise).</p>
+        <p>Browse our tools, read technical dossiers, and explore private R&amp;D platforms.</p>
         <span class="portal-cta">Open Projects Page &rarr;</span>
       </a>
       <a class="portal-card" href="#/about">
         <span class="portal-tag">ORGANIZATION &amp; PEOPLE</span>
         <h3>About Us, Doctrine &amp; Leadership</h3>
-        <p>Read our story, meet all three founders with interactive 3D security passes, inspect our glassy architecture doctrine, and see the TriOps Security alliance.</p>
+        <p>Read our story, meet all three founders, explore our architecture principles, and see the TriOps Security alliance.</p>
         <span class="portal-cta">Open About &amp; Leadership &rarr;</span>
       </a>
     </div>
@@ -442,10 +442,12 @@ if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").mat
   <div class="wrap projects-open-header">
     <div>
       <h1>Arsenal &amp; Projects</h1>
-      <p class="lead">Interactive 3D arsenal globe floating openly over Project Hellhound. Drag to rotate, use arrow keys, or click the active node to inspect its full technical dossier.</p>
+      <button type="button" class="btn project-switch" aria-controls="infinite-menu-host" aria-expanded="false">View 3D globe</button>
+      <p class="lead globe-help">Swipe sideways, drag, or use the arrow keys to rotate the globe. Select the center logo to open a project.</p>
     </div>
   </div>
 
+  <div class="wrap project-directory"></div>
   <!-- Transparent Full-Width 3D Sphere Stage directly over #bg-ascii -->
   <div class="projects-globe-stage" id="infinite-menu-host"></div>
 </section>
@@ -780,7 +782,7 @@ if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").mat
           <li><a href="#dossier-X5Sentry" onclick="openDossier('X5Sentry')">X5Sentry</a></li>
           <li><a href="#dossier-Agent389" onclick="openDossier('Agent389')">Agent389</a></li>
           <li><a href="#dossier-JARVIS" onclick="openDossier('JARVIS')">JARVIS</a></li>
-          <li><a href="#/projects">All Projects Globe &rarr;</a></li>
+          <li><a href="#/projects">All Projects &rarr;</a></li>
         </ul>
       </div>
 
@@ -854,10 +856,11 @@ if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").mat
 <script src="assets/magic-bento.js?v=20261214a"></script>
 <script src="assets/magnet.js?v=20261214a"></script>
 <script src="assets/action-search.js?v=20261214a"></script>
-<script src="assets/site.js?v=20261214a"></script>
+<script src="assets/site.js?v=20261228a"></script>
 <script>
   if (typeof window.createMagicBento === 'function') {
     window.createMagicBento(document.getElementById('magic-bento-offense'), {
+      disableAnimations: compactLayout.matches,
       columns: 4,
       rowHeight: 200,
       gap: 12,
@@ -916,6 +919,7 @@ if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").mat
     });
 
     window.createMagicBento(document.getElementById('magic-bento-domains'), {
+      disableAnimations: compactLayout.matches,
       columns: 4,
       rowHeight: 244,
       autoRowHeight: true,
@@ -939,10 +943,10 @@ if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").mat
             <h3 class="mb-domain-title">Web Crawling &amp; Threat Telemetry</h3>
             <p class="mb-domain-desc">Rehydrate modern Single-Page Applications, walk API hierarchies, correlate 300+ OSINT sources, and inspect covert DNS traffic.</p>
             <div class="xbow-domain-tools mb-domain-pills">
-              <button type="button" class="xbow-tool-pill" onclick="openDossier('Hellhound-Spider', this)"><img src="assets/tools/spider.png" alt="">Hellhound Spider</button>
-              <button type="button" class="xbow-tool-pill" onclick="openDossier('JARVIS', this)"><img src="assets/tools/jarvis.png" alt="">JARVIS</button>
-              <button type="button" class="xbow-tool-pill" onclick="openDossier('JARVIS-Mobile', this)"><img src="assets/tools/jarvis-mobile.png" alt="">JARVIS Mobile</button>
-              <button type="button" class="xbow-tool-pill" onclick="openDossier('Spectre', this)"><img src="assets/tools/spectre.png" alt="">Spectre</button>
+              <button type="button" class="xbow-tool-pill" onclick="openDossier('Hellhound-Spider', this)"><img loading="lazy" decoding="async" src="assets/tools/spider.png" alt="">Hellhound Spider</button>
+              <button type="button" class="xbow-tool-pill" onclick="openDossier('JARVIS', this)"><img loading="lazy" decoding="async" src="assets/tools/jarvis.png" alt="">JARVIS</button>
+              <button type="button" class="xbow-tool-pill" onclick="openDossier('JARVIS-Mobile', this)"><img loading="lazy" decoding="async" src="assets/tools/jarvis-mobile.png" alt="">JARVIS Mobile</button>
+              <button type="button" class="xbow-tool-pill" onclick="openDossier('Spectre', this)"><img loading="lazy" decoding="async" src="assets/tools/spectre.png" alt="">Spectre</button>
             </div>
           `
         },
@@ -954,9 +958,9 @@ if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").mat
             <h3 class="mb-domain-title">Autonomous Exploitation Agents</h3>
             <p class="mb-domain-desc">Chain recon outputs into headless browser verification, filter classification state machines, and cross-origin CSRF exploit validation.</p>
             <div class="xbow-domain-tools mb-domain-pills">
-              <button type="button" class="xbow-tool-pill" onclick="openDossier('bounty-hunter', this)"><img src="assets/tools/bounty-hunter.png" alt="">Bounty Hunter (Community)</button>
-              <button type="button" class="xbow-tool-pill" onclick="openDossier('X5Sentry', this)"><img src="assets/tools/x5sentry.png" alt="">X5Sentry</button>
-              <button type="button" class="xbow-tool-pill" onclick="openDossier('CrossForge', this)"><img src="assets/tools/crossforge.png" alt="">CrossForge</button>
+              <button type="button" class="xbow-tool-pill" onclick="openDossier('bounty-hunter', this)"><img loading="lazy" decoding="async" src="assets/tools/bounty-hunter.png" alt="">Bounty Hunter (Community)</button>
+              <button type="button" class="xbow-tool-pill" onclick="openDossier('X5Sentry', this)"><img loading="lazy" decoding="async" src="assets/tools/x5sentry.png" alt="">X5Sentry</button>
+              <button type="button" class="xbow-tool-pill" onclick="openDossier('CrossForge', this)"><img loading="lazy" decoding="async" src="assets/tools/crossforge.png" alt="">CrossForge</button>
             </div>
           `
         },
@@ -968,10 +972,10 @@ if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").mat
             <h3 class="mb-domain-title">Execution, Directory &amp; Training Ranges</h3>
             <p class="mb-domain-desc">Audit host command boundaries with AST verification, fuzz Active Directory LDAP filters, and test chains against multi-tier corporate labs.</p>
             <div class="xbow-domain-tools mb-domain-pills">
-              <button type="button" class="xbow-tool-pill" onclick="openDossier('cmdmap', this)"><img src="assets/tools/cmdmap.png" alt="">CMDMap</button>
-              <button type="button" class="xbow-tool-pill" onclick="openDossier('Agent389', this)"><img src="assets/tools/agent389.png" alt="">Agent389</button>
-              <button type="button" class="xbow-tool-pill" onclick="openDossier('HellCorp', this)"><img src="assets/tools/hellcorp.png" alt="">HellCorp</button>
-              <button type="button" class="xbow-tool-pill" onclick="openDossier('Constant', this)"><img src="assets/tools/constant.png" alt="">Constant</button>
+              <button type="button" class="xbow-tool-pill" onclick="openDossier('cmdmap', this)"><img loading="lazy" decoding="async" src="assets/tools/cmdmap.png" alt="">CMDMap</button>
+              <button type="button" class="xbow-tool-pill" onclick="openDossier('Agent389', this)"><img loading="lazy" decoding="async" src="assets/tools/agent389.png" alt="">Agent389</button>
+              <button type="button" class="xbow-tool-pill" onclick="openDossier('HellCorp', this)"><img loading="lazy" decoding="async" src="assets/tools/hellcorp.png" alt="">HellCorp</button>
+              <button type="button" class="xbow-tool-pill" onclick="openDossier('Constant', this)"><img loading="lazy" decoding="async" src="assets/tools/constant.png" alt="">Constant</button>
             </div>
           `
         },
@@ -983,12 +987,12 @@ if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").mat
             <h3 class="mb-domain-title">Next-Gen Autonomous Systems</h3>
             <p class="mb-domain-desc">Private platforms for autonomous engineering, attack surface mapping, VAPT automation, geospatial OSINT, cloud SSRF, and commercial exploitation.</p>
             <div class="xbow-domain-tools mb-domain-pills">
-              <button type="button" class="xbow-tool-pill" onclick="openDossier('Oryn', this)"><img src="assets/tools/oryn.png" alt="">Oryn</button>
-              <button type="button" class="xbow-tool-pill" onclick="openDossier('Ghost', this)"><img src="assets/tools/ghost.png" alt="">Ghost ASM</button>
-              <button type="button" class="xbow-tool-pill" onclick="openDossier('Roxz', this)"><img src="assets/tools/roxz.png" alt="">Roxz</button>
-              <button type="button" class="xbow-tool-pill" onclick="openDossier('Sentinal', this)"><img src="assets/tools/sentinal.png" alt="">Sentinel</button>
-              <button type="button" class="xbow-tool-pill" onclick="openDossier('Reaper', this)"><img src="assets/tools/reaper.png" alt="">Reaper</button>
-              <button type="button" class="xbow-tool-pill" onclick="openDossier('bounty-hunter-enterprise', this)"><img src="assets/tools/bounty-hunter.png" alt="">Bounty Hunter (Enterprise)</button>
+              <button type="button" class="xbow-tool-pill" onclick="openDossier('Oryn', this)"><img loading="lazy" decoding="async" src="assets/tools/oryn.png" alt="">Oryn</button>
+              <button type="button" class="xbow-tool-pill" onclick="openDossier('Ghost', this)"><img loading="lazy" decoding="async" src="assets/tools/ghost.png" alt="">Ghost ASM</button>
+              <button type="button" class="xbow-tool-pill" onclick="openDossier('Roxz', this)"><img loading="lazy" decoding="async" src="assets/tools/roxz.png" alt="">Roxz</button>
+              <button type="button" class="xbow-tool-pill" onclick="openDossier('Sentinal', this)"><img loading="lazy" decoding="async" src="assets/tools/sentinal.png" alt="">Sentinel</button>
+              <button type="button" class="xbow-tool-pill" onclick="openDossier('Reaper', this)"><img loading="lazy" decoding="async" src="assets/tools/reaper.png" alt="">Reaper</button>
+              <button type="button" class="xbow-tool-pill" onclick="openDossier('bounty-hunter-enterprise', this)"><img loading="lazy" decoding="async" src="assets/tools/bounty-hunter.png" alt="">Bounty Hunter (Enterprise)</button>
             </div>
           `
         }
@@ -996,7 +1000,7 @@ if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").mat
     });
   }
 
-  if (typeof window.attachMagnets === 'function') {
+  if (!compactLayout.matches && typeof window.attachMagnets === 'function') {
     window.attachMagnets('#domains .xbow-tool-pill', {
       padding: 100,
       magnetStrength: 2,
@@ -1008,10 +1012,8 @@ if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").mat
   }
 </script>
 <script type="module">
-import { createLanyard } from './assets/lanyard.js';
-
 let lanyardsMounted = false;
-window.mountLeadershipLanyards = function mountLeadershipLanyards() {
+window.mountLeadershipLanyards = async function mountLeadershipLanyards() {
   if (lanyardsMounted) return;
   const leaders = [
     {
@@ -1038,6 +1040,19 @@ window.mountLeadershipLanyards = function mountLeadershipLanyards() {
   if (!firstHost || firstHost.offsetParent === null) return;
   lanyardsMounted = true;
 
+  if (compactLayout.matches) {
+    for (const leader of leaders) {
+      const portrait = new Image();
+      portrait.loading = 'lazy';
+      portrait.alt = '';
+      portrait.src = leader.photo;
+      document.getElementById(leader.elId).appendChild(portrait);
+    }
+    document.querySelector('.leadership-sub span').hidden = true;
+    return;
+  }
+
+  const { createLanyard } = await import('./assets/lanyard.js');
   leaders.forEach((leader, idx) => {
     const host = document.getElementById(leader.elId);
     if (!host) return;

@@ -390,7 +390,8 @@ const projects = [
   }
 ];
 
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const compactLayout = matchMedia("(max-width: 960px)");
+const reduce = compactLayout.matches || matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* creator avatar builder (legacy / fallback) */
 function avatar(p){
@@ -686,7 +687,8 @@ function renderLiveStars(repo) {
 
 /* letter-by-letter hover text */
 function fx(el){
-  if (el.dataset.fx) return; el.dataset.fx = 1;
+  if (compactLayout.matches || el.dataset.fx) return;
+  el.dataset.fx = 1;
   const text = el.textContent;
   el.setAttribute("aria-label", text);
   el.textContent = "";
@@ -727,7 +729,7 @@ const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.
   }
 }), { threshold: .12 }) : null;
 function watch(el, delay){
-  if (!io) { el.classList.add("in"); return; }
+  if (reduce || !io) { el.classList.add("in"); return; }
   if (ANIME && !reduce) {
     el.dataset.animDelay = String(delay || 0);
   } else {
@@ -2007,7 +2009,7 @@ function createInfiniteMenu(host, opts = {}) {
     if (!drag.active || e.pointerId !== drag.id) return;
     drag.active = false;
     canvas.releasePointerCapture?.(e.pointerId);
-    if (drag.moved < 6 && performance.now() - drag.start < 450) {
+    if (e.type === "pointerup" && drag.moved < 6 && performance.now() - drag.start < 450) {
       const idx = pick(e.clientX, e.clientY);
       if (idx >= 0 && idx === state.front) activate(idx);
       else if (idx >= 0) goTo(idx);
@@ -2176,9 +2178,45 @@ if (globeHost && chipBox) {
   });
 }
 
+// Keep project names and descriptions accessible without starting WebGL.
+const directory = document.querySelector(".project-directory");
+const projectSwitch = document.querySelector(".project-switch");
+function renderDirectory() {
+  directory.replaceChildren();
+  for (const category of cats.slice(1)) {
+    if (active !== "All" && active !== category) continue;
+    const heading = document.createElement("h2");
+    heading.textContent = category;
+    directory.append(heading);
+    for (const project of projects.filter(p => p.cat === category)) {
+      const button = document.createElement("button");
+      button.type = "button";
+      const name = document.createElement("strong");
+      name.textContent = project.name;
+      button.append(name, project.tagline || project.what);
+      button.addEventListener("click", () => openDossier(project.repo, button));
+      directory.append(button);
+    }
+  }
+}
+
+projectSwitch.addEventListener("click", () => {
+  const expanded = globeHost.closest("section").classList.toggle("show-globe");
+  projectSwitch.setAttribute("aria-expanded", String(expanded));
+  projectSwitch.textContent = expanded ? "View project list" : "View 3D globe";
+  window.ensureGlobeMounted();
+});
+compactLayout.addEventListener("change", () => {
+  if (activeSpaView === "projects") window.ensureGlobeMounted();
+});
+
 window.ensureGlobeMounted = function() {
   if (!globeHost) return;
   applyProjectsCategoryFromLocation();
+  if (compactLayout.matches && projectSwitch.getAttribute("aria-expanded") === "false") {
+    renderDirectory();
+    return;
+  }
   if (!infiniteMenuInstance) {
     renderGlobe();
   } else if (typeof infiniteMenuInstance.wake === "function") {
@@ -2291,7 +2329,7 @@ function syncBackgroundEngineStates() {
 (function initBackgroundEngines() {
   const isBootingNow = document.documentElement.classList.contains("booting");
   const heroCv = document.getElementById("hero-ascii");
-  if (heroCv && typeof window.createAsciiStream === "function") {
+  if (!compactLayout.matches && heroCv && typeof window.createAsciiStream === "function") {
     const monoFont = getComputedStyle(document.documentElement).getPropertyValue("--mono").trim() || '"Geist Mono", monospace';
     window.hellhoundAsciiStream = window.createAsciiStream(heroCv, {
       colors: ["#ff1c00", "#ff0800"],
@@ -2809,7 +2847,7 @@ function scrollSectionIntoView(id, instant = false) {
   if (!el) return;
   const headerOffset = window.innerWidth <= 960 ? 72 : 84;
   const targetTop = Math.max(0, el.getBoundingClientRect().top + window.scrollY - headerOffset);
-  window.scrollTo({ top: targetTop, behavior: instant ? "instant" : "smooth" });
+  window.scrollTo({ top: targetTop, behavior: instant || reduce ? "instant" : "smooth" });
 }
 
 function syncRouteFromHash(isInitial = false) {
